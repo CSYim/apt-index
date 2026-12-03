@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="실거래가 지수">
+<title>아파트 실거래가 지수</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 신문 그래픽 데스크처럼 담백하게, 숫자가 먼저
+   IDEA: 증권사 시세판(HTS) — 지수 선·봉과 거래량 막대
+   PICTURE: 지수와 거래량을 한 판에 그린 큰 차트
+   COLOUR and TYPE: 흰 바탕·검정·신호 빨강(상승)·파랑(하락), Archivo 숫자 + Noto Sans KR
+   LAYOUT: 굵은 윗줄, 큰 숫자 줄, 그 아래 차트, 그 아래 구별 표 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#d8d8d8,#3a3a3a);--up:light-dark(#e4002b,#ff4d63);--dn:light-dark(#1f5fbf,#5b9dff);--panel:light-dark(#f6f6f6,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.num{font-family:"Archivo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px,env(safe-area-inset-right)) clamp(20px,4vw,48px) max(5vw,16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:6px solid var(--ink)}
+h1{font:800 clamp(28px,5vw,46px)/1.08 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:14px 0 6px;text-wrap:balance}
+.take{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.take b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpi{padding:12px 12px 12px 0}
+.kpi+.kpi{padding-left:12px;border-left:1px solid var(--line)}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi strong{display:block;font:800 clamp(24px,4.2vw,40px)/1.1 "Archivo","Noto Sans KR",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<header class="band top" id="top">
+  <h1>아파트 실거래가 지수</h1>
+  <p class="take" id="take">자료를 불러오는 중이에요.</p>
+  <div class="kpis">
+    <div class="kpi"><span>지수 <b id="k-month"></b></span><strong class="num" id="k-index">—</strong><em>전월 대비 <b class="num" id="k-mom">—</b></em></div>
+    <div class="kpi"><span>1년 변화</span><strong class="num" id="k-yoy">—</strong><em>12개월 전 대비</em></div>
+    <div class="kpi"><span>거래량</span><strong class="num" id="k-trades">—</strong><em>1년 전 대비 <b class="num" id="k-tyoy">—</b></em></div>
+    <div class="kpi"><span>시가총액</span><strong class="num" id="k-mcap">—</strong><em>그달 거래대금 <b class="num" id="k-value">—</b></em></div>
+  </div>
+</header>
+
+<style>
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0;padding:8px 32px 8px 10px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{font:600 14px "Noto Sans KR",sans-serif;min-height:44px;min-width:44px;padding:0 12px;background:var(--bg);color:var(--ink);border:0;border-left:1px solid var(--line);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+.read{font-size:14px;color:var(--mute);min-height:1.6em;margin:4px 0}
+.read b{color:var(--ink);font-weight:600}
+.fig{position:relative;height:clamp(320px,46vw,460px);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{fill:var(--mute);font:12px "Archivo","Noto Sans KR",sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.5;white-space:nowrap}
+.tip span{color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}
+</style>
+<section class="band" id="chart-band">
+  <div class="ctrl">
+    <select id="region" aria-label="지역"></select>
+    <div class="seg" role="group" aria-label="차트 종류">
+      <button type="button" data-mode="line" aria-pressed="true">선</button>
+      <button type="button" data-mode="month" aria-pressed="false">월봉</button>
+      <button type="button" data-mode="year" aria-pressed="false">연봉</button>
+    </div>
+    <div class="seg" role="group" aria-label="기간">
+      <button type="button" data-period="0" aria-pressed="true">전체</button>
+      <button type="button" data-period="120" aria-pressed="false">10년</button>
+      <button type="button" data-period="60" aria-pressed="false">5년</button>
+      <button type="button" data-period="36" aria-pressed="false">3년</button>
+      <button type="button" data-period="12" aria-pressed="false">1년</button>
+    </div>
+  </div>
+  <div class="read num" id="read"></div>
+  <div class="fig" id="fig" role="img" aria-label="지수와 거래량 차트"></div>
+  <div class="legend"><span id="lg-line"><i style="background:var(--ink)"></i>지수 (2006년 1월 = 100)</span><span id="lg-candle" hidden><i style="background:var(--up)"></i>상승 <i style="background:var(--dn)"></i>하락</span><span><i style="background:var(--soft)"></i>거래량 (건)</span></div>
+</section>
+
+<style>
+h2{font:800 22px/1.2 "Noto Sans KR",sans-serif;margin:0 0 10px;padding-top:10px;border-top:3px solid var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;font-size:13px;color:var(--mute);text-align:right;padding:8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td.u{color:var(--up)}td.d{color:var(--dn)}
+tbody tr{cursor:pointer}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
+details{margin-top:8px;color:var(--mute);font-size:14px}
+summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+details ul{padding-left:18px;margin:0}
+.foot{font-size:13px;color:var(--mute);margin-top:14px}
+.foot a{color:inherit}
+</style>
+<section class="band" id="table-band">
+  <h2 id="t-title">서울 구별 현황</h2>
+  <p class="take" style="margin-bottom:8px">확정 마지막 달 기준, 1년 변화가 큰 순서예요. 줄을 누르면 위 차트가 그 지역으로 바뀌어요.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>지역</th><th>지수</th><th>1년</th><th>최고치 대비</th><th>거래량</th><th>시총 비중</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <details>
+    <summary>지수 만드는 방법</summary>
+    <ul>
+      <li>자료: 국토교통부 아파트 매매 실거래가(2006년 1월부터, 해제된 거래 제외)와 K-apt(공동주택관리정보시스템)의 단지별 면적 구간 세대수.</li>
+      <li>가격 변화: 같은 단지·같은 평형의 연이은 두 거래를 짝지어 월별 가격 변화를 구해요. 층에 따른 가격 차이는 보정하고 직거래와 토지임대부 거래는 빼요. 연쇄 방식이라 새 자료가 들어와도 지난 값이 다시 계산되지 않아요.</li>
+      <li>시가총액 가중: 구 × 크기(전용 85㎡ 이하·초과) 묶음의 전월 시가총액 비중으로 묶음별 가격 변화를 더해요. 시가총액은 세대수 × 대표 면적 × ㎡당 가격이고, K-apt에 없는 소규모·멸실 단지는 같은 구의 거래 회전율로 세대수를 추정해요.</li>
+      <li>거래량: 해제된 거래를 뺀 매매 건수(직거래 포함), 거래대금은 그 합계예요.</li>
+      <li>봉: 월봉은 전월 값에서 그달 값까지, 연봉은 그해 월별 값의 처음·최고·최저·마지막이에요. 한 달에 값이 하나라 월봉에는 꼬리가 없어요.</li>
+      <li>확정치만: 실거래 신고 기한(계약 후 30일)이 지난 달까지만 싣고, 매월 10일께 전전월까지 갱신해요.</li>
+    </ul>
+  </details>
+  <p class="foot">자료 기준 <span id="f-final">—</span> · 갱신 <span id="f-built">—</span> · 출처 <a href="https://www.data.go.kr/data/15126468/openapi.do">국토교통부 실거래가</a>, <a href="https://www.data.go.kr/data/15058453/openapi.do">K-apt 공동주택 기본정보</a></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const F = {
+  idx: (v) => (v == null || isNaN(v)) ? '—' : (Math.round(v * 10) / 10).toFixed(1),
+  pct: (v) => (v == null || isNaN(v)) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%',
+  int: (v) => (v == null || isNaN(v)) ? '—' : Math.round(v).toLocaleString('ko-KR'),
+  mon: (m) => m ? m.slice(0, 4) + '년 ' + (+m.slice(5, 7)) + '월' : '—'
+};
+const pct = (a, b) => (a / b - 1) * 100;
+const S = { region: '서울', mode: 'line', period: 0 };
+let DATA = {}, META = null, clear = null;
+const css = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
+
+function summary(rows) {
+  const n = rows.length, L = rows[n - 1], P = rows[n - 2], Y = rows[n - 13];
+  let pk = rows[0]; for (const r of rows) if (r.i >= pk.i) pk = r;
+  return { L, mom: P ? pct(L.i, P.i) : null, yoy: Y ? pct(L.i, Y.i) : null, tyoy: Y ? pct(L.t, Y.t) : null, pk, fromPk: pct(L.i, pk.i) };
+}
+
+function drawHead() {
+  const s = summary(DATA['서울']);
+  $('k-month').textContent = '(' + F.mon(s.L.m) + ')';
+  $('k-index').textContent = F.idx(s.L.i);
+  $('k-mom').textContent = F.pct(s.mom);
+  $('k-yoy').textContent = F.pct(s.yoy);
+  $('k-trades').textContent = F.int(s.L.t) + '건';
+  $('k-tyoy').textContent = F.pct(s.tyoy);
+  $('k-mcap').textContent = F.int(s.L.c) + '조';
+  $('k-value').textContent = s.L.v.toFixed(1) + '조 원';
+  const t = $('take'); t.replaceChildren();
+  const b = (x) => { const e = document.createElement('b'); e.textContent = x; return e; };
+  t.append('확정된 마지막 달인 ', b(F.mon(s.L.m)), ' 서울 아파트 지수는 ', b(F.idx(s.L.i)), '(2006년 1월 = 100), 1년 전 대비 ', b(F.pct(s.yoy)), '예요. ');
+  if (s.fromPk >= 0) t.append('역대 최고치를 새로 썼어요. ');
+  else t.append('역대 최고치(', b(F.mon(s.pk.m)), ')보다 ', b(F.pct(s.fromPk)), ' 아래예요. ');
+  t.append('그달 거래는 ', b(F.int(s.L.t)), '건이에요.');
+  $('f-final').textContent = F.mon(META.final);
+  $('f-built').textContent = META.built;
+}
+
+function drawTable() {
+  const kids = META.regions.map((r) => r[0]).filter((r) => r !== META.table.parent && DATA[r]);
+  let tot = 0;
+  const rows = kids.map((r) => { const s = summary(DATA[r]); tot += s.L.c; return { r, s }; });
+  rows.sort((a, b) => (b.s.yoy ?? -999) - (a.s.yoy ?? -999));
+  const tb = $('tbody'); tb.replaceChildren();
+  for (const { r, s } of rows) {
+    const tr = tb.insertRow();
+    const cells = [[r, ''], [F.idx(s.L.i), 'num'], [F.pct(s.yoy), 'num ' + (s.yoy > 0 ? 'u' : s.yoy < 0 ? 'd' : '')], [F.pct(s.fromPk), 'num'], [F.int(s.L.t), 'num'], [(s.L.c / tot * 100).toFixed(1) + '%', 'num']];
+    for (const [v, c] of cells) { const td = tr.insertCell(); td.textContent = v; td.className = c; }
+    tr.addEventListener('click', () => { $('region').value = r; S.region = r; draw(); $('chart-band').scrollIntoView?.({ behavior: 'smooth' }); });
+  }
+}
+
+function candles(rows, mode) {
+  if (mode === 'month') return rows.map((d, i) => { const o = i ? rows[i - 1].i : d.i; return { label: d.m, o, c: d.i, h: Math.max(o, d.i), l: Math.min(o, d.i), t: d.t, v: d.v, n: 1 }; });
+  const out = []; let prev = null;
+  for (const d of rows) {
+    const y = d.m.slice(0, 4); let b = out[out.length - 1];
+    if (!b || b.label !== y) { const o = prev ?? d.i; b = { label: y, o, h: o, l: o, c: o, t: 0, v: 0, n: 0 }; out.push(b); }
+    b.h = Math.max(b.h, d.i); b.l = Math.min(b.l, d.i); b.c = d.i; b.t += d.t; b.v += d.v; b.n += 1; prev = d.i;
+  }
+  return out;
+}
+
+function read(parts) {
+  const rd = $('read'); rd.replaceChildren();
+  parts.forEach(([k, v], i) => { if (i) rd.append(' · '); if (k) rd.append(k + ' '); const b = document.createElement('b'); b.textContent = v; rd.append(b); });
+}
+
+function draw() {
+  const fig = $('fig'); fig.replaceChildren();
+  const all = DATA[S.region]; if (!all) return;
+  const W = Math.max(280, fig.clientWidth), H = fig.clientHeight || 380;
+  const narrow = W < 520, m = { l: narrow ? 36 : 44, r: 6, t: 8, b: 22 }, volH = Math.round(H * 0.24), gap = 12;
+  const idxH = H - m.t - m.b - gap - volH;
+  const up = css('--up'), dn = css('--dn'), ink = css('--ink'), soft = css('--soft'), lineC = css('--line'), mute = css('--mute');
+  const svg = d3.select(fig).append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; fig.appendChild(tip);
+  const name = S.region === '서울' ? '서울 전체' : S.region;
+  let pts, x, cx, bw, yI, yV, kind = S.mode;
+  if (kind === 'line') {
+    pts = all.map((d, i) => ({ ...d, mom: i ? pct(d.i, all[i - 1].i) : null }));
+    if (S.period) pts = pts.slice(-S.period);
+    x = d3.scaleBand().domain(pts.map((d) => d.m)).range([m.l, W - m.r]).padding(0.15);
+    yI = d3.scaleLinear().domain(d3.extent(pts, (d) => d.i)).nice().range([m.t + idxH, m.t]);
+  } else {
+    pts = candles(all, kind);
+    if (S.period) pts = pts.slice(-(kind === 'year' ? Math.max(1, S.period / 12) : S.period));
+    x = d3.scaleBand().domain(pts.map((d) => d.label)).range([m.l, W - m.r]).paddingInner(pts.length > 60 ? 0.15 : 0.3).paddingOuter(0.1);
+    yI = d3.scaleLinear().domain([d3.min(pts, (d) => d.l), d3.max(pts, (d) => d.h)]).nice().range([m.t + idxH, m.t]);
+  }
+  const key = (d) => d.m ?? d.label;
+  bw = Math.max(1, x.bandwidth()); cx = (d) => x(key(d)) + x.bandwidth() / 2;
+  yV = d3.scaleLinear().domain([0, d3.max(pts, (d) => d.t) || 1]).nice().range([H - m.b, H - m.b - volH]);
+  fig.setAttribute('aria-label', `${name} 아파트 지수 ${kind === 'line' ? '선' : kind === 'year' ? '연봉' : '월봉'}과 거래량`);
+  for (const [sc, n, f] of [[yI, narrow ? 4 : 5, null], [yV, 2, d3.format('~s')]]) {
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(sc).ticks(n).tickFormat(f).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', lineC));
+  }
+  const labels = pts.map(key), maxT = Math.max(2, Math.floor(W / 70)), dense = labels.length / maxT > 6 && kind !== 'year';
+  let ticks;
+  if (dense) { const ys = Math.ceil(labels.length / maxT / 12); ticks = labels.filter((l) => l.endsWith('-01') && (+l.slice(0, 4)) % ys === 0); }
+  else { const st = Math.ceil(labels.length / maxT); ticks = labels.filter((l, i) => i % st === 0); }
+  const fx = kind === 'year' ? (s) => s : (s) => (dense ? s.slice(0, 4) : s.slice(2, 4) + '.' + s.slice(5, 7));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(fx).tickSizeOuter(0))
+    .call((g) => g.selectAll('line,.domain').style('stroke', mute));
+  const bars = svg.append('g').selectAll('rect').data(pts).join('rect').attr('x', (d) => x(key(d))).attr('width', bw)
+    .attr('y', (d) => yV(d.t)).attr('height', (d) => yV(0) - yV(d.t)).style('fill', soft);
+  if (kind === 'line') {
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', ink).attr('stroke-width', 2).attr('d', d3.line().x(cx).y((d) => yI(d.i)));
+  } else {
+    const g = svg.append('g'), col = (d) => (d.c >= d.o ? up : dn);
+    g.selectAll('line').data(pts).join('line').attr('x1', cx).attr('x2', cx).attr('y1', (d) => yI(d.h)).attr('y2', (d) => yI(d.l)).style('stroke', col);
+    g.selectAll('rect').data(pts).join('rect').attr('x', (d) => x(key(d))).attr('width', bw)
+      .attr('y', (d) => yI(Math.max(d.o, d.c))).attr('height', (d) => Math.max(1, Math.abs(yI(d.o) - yI(d.c)))).style('fill', col);
+  }
+  const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', ink).attr('stroke-width', 1).style('display', 'none');
+  const dot = svg.append('circle').attr('r', 4).style('fill', ink).style('display', 'none');
+  const head = (d) => (kind === 'year' ? d.label + '년' + (d.n < 12 ? ` (${d.n}개월)` : '') : F.mon(key(d)));
+  const lines = (d) => kind === 'line'
+    ? [['지수', F.idx(d.i) + (d.mom == null ? '' : ' (' + F.pct(d.mom) + ')')], ['거래량', F.int(d.t) + '건'], ['거래대금', d.v.toFixed(2) + '조 원']]
+    : [['시', F.idx(d.o)], ['고', F.idx(d.h)], ['저', F.idx(d.l)], ['종', F.idx(d.c) + ' (' + F.pct(pct(d.c, d.o)) + ')'], ['거래량', F.int(d.t) + '건']];
+  const pick = (d, ev) => {
+    guide.attr('x1', cx(d)).attr('x2', cx(d)).style('display', ev ? null : 'none');
+    dot.attr('cx', cx(d)).attr('cy', yI(kind === 'line' ? d.i : d.c)).style('display', ev && kind === 'line' ? null : 'none');
+    bars.style('fill', (b) => (b === d && ev ? mute : soft));
+    read([[name, head(d)], ...lines(d)]);
+    if (!ev || ev.pointerType === 'touch') { tip.hidden = true; return; }
+    tip.replaceChildren();
+    const hd = document.createElement('div'); hd.textContent = head(d); tip.appendChild(hd);
+    for (const [k, v] of lines(d)) { const l = document.createElement('div'), sp = document.createElement('span'); sp.textContent = k + ' '; l.append(sp, v); tip.appendChild(l); }
+    tip.hidden = false;
+    const sx = cx(d) * (fig.clientWidth / W);
+    tip.style.left = Math.min(Math.max(0, sx + 12), fig.clientWidth - tip.offsetWidth) + 'px'; tip.style.top = '6px';
+  };
+  const step = (W - m.l - m.r) / pts.length;
+  const near = (px) => pts[Math.max(0, Math.min(pts.length - 1, Math.floor((px - m.l) / step)))];
+  clear = () => pick(pts[pts.length - 1], null);
+  let drag = false;
+  svg.append('rect').attr('class', 'hit').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointerdown', (ev) => {
+      const [px, py] = d3.pointer(ev), d = near(px);
+      const inCol = Math.abs(px - cx(d)) <= Math.max(bw / 2 + 4, 6);
+      const onPrice = kind === 'line' ? Math.abs(py - yI(d.i)) <= 16 : (py >= yI(d.h) - 14 && py <= yI(d.l) + 14);
+      const onBar = py >= yV(d.t) - 10 && py <= yV(0) + 2;
+      drag = inCol && (onPrice || onBar);
+      if (drag) pick(d, ev); else clear();
+    })
+    .on('pointermove', (ev) => { if (ev.pointerType === 'touch' && !drag) return; pick(near(d3.pointer(ev)[0]), ev); })
+    .on('pointerup pointercancel', () => { drag = false; })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') clear(); });
+  clear();
+}
+
+document.addEventListener('pointerdown', (ev) => { if (!(ev.target.classList && ev.target.classList.contains('hit')) && clear) clear(); }, true);
+for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => {
+  S.mode = b.dataset.mode;
+  for (const o of document.querySelectorAll('[data-mode]')) o.setAttribute('aria-pressed', String(o === b));
+  $('lg-line').hidden = S.mode !== 'line'; $('lg-candle').hidden = S.mode === 'line'; draw();
+});
+for (const b of document.querySelectorAll('[data-period]')) b.addEventListener('click', () => {
+  S.period = +b.dataset.period;
+  for (const o of document.querySelectorAll('[data-period]')) o.setAttribute('aria-pressed', String(o === b));
+  draw();
+});
+$('region').addEventListener('change', (e) => { S.region = e.target.value; draw(); });
+const ro = new ResizeObserver(() => { if (META) draw(); }); ro.observe($('fig'));
+
+Promise.all([fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('data/series.json', { cache: 'no-cache' }).then((r) => r.json())])
+  .then(([meta, recs]) => {
+    META = meta;
+    for (const r of recs) (DATA[r.r] = DATA[r.r] || []).push(r);
+    for (const k in DATA) DATA[k].sort((a, b) => (a.m < b.m ? -1 : 1));
+    const sel = $('region');
+    for (const [v, t] of META.regions) if (DATA[v]) sel.add(new Option(t, v));
+    $('t-title').textContent = META.table.title;
+    drawHead(); drawTable(); draw();
+  })
+  .catch(() => { $('take').textContent = '자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; });
+}
+</script>
+<script>if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }</script>
+</body>
+</html>
