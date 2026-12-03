@@ -1,6 +1,6 @@
 {
   "name": "아파트 실거래가 지수",
-  "short_name": "실거래가 지수",
+  "short_name": "아파트 실거래가 지수",
   "description": "국토교통부 실거래가와 K-apt 세대수로 만든 시가총액 가중 아파트 지수와 거래량",
   "lang": "ko",
   "start_url": "./",
