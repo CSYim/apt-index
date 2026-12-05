@@ -1,0 +1,21 @@
+{
+  "updated": "2026-12-05",
+  "days": [
+    {
+      "date": "2026-12-05",
+      "title": "A dancing robot visits New York",
+      "ko": "뉴욕에 나타난 춤추는 로봇",
+      "items": [
+        {"en": "A humanoid robot named Futurist drew big crowds on New York's Fifth Avenue this week.", "ko": "'퓨처리스트'라는 인간형 로봇이 이번 주 뉴욕 5번가에서 많은 사람들을 불러 모았습니다."},
+        {"en": "The robot danced on the sidewalk and posed for selfies with people passing by.", "ko": "로봇은 인도에서 춤을 추고 지나가는 사람들과 셀카를 찍었습니다."},
+        {"en": "It was built by an American company and costs about eighty-nine thousand dollars.", "ko": "이 로봇은 미국 회사가 만들었고 가격은 약 8만 9천 달러입니다."},
+        {"en": "The company says it can speak dozens of languages and could one day work at hotel front desks.", "ko": "회사는 로봇이 수십 개 언어로 대화할 수 있고 언젠가 호텔 프런트에서 일할 수도 있다고 말합니다."},
+        {"en": "Some people were amazed, but others worried that robots like this could take away jobs.", "ko": "감탄한 사람들도 있었지만, 이런 로봇이 일자리를 빼앗을 수 있다고 걱정하는 사람들도 있었습니다."}
+      ],
+      "sources": [
+        "https://www.euronews.com/video/2026/12/04/us-humanoid-robot-dances-and-takes-selfies-with-new-yorkers",
+        "https://www.africanews.com/2026/12/04/us-humanoid-robot-dances-and-takes-selfies-with-new-yorkers/"
+      ]
+    }
+  ]
+}
