@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     (clip ? fetch(e.request) : fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }))
       .then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return res;
       })
       .catch(() => caches.match(e.request).then(r => r || caches.match('index.html')))
