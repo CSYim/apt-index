@@ -4,8 +4,9 @@ Reads every line the app can speak from ../index.html and ../news.json, synthesi
 missing ones with the Supertonic 2 ONNX model (English + Korean), and writes
 ../audio/<key>.mp3 plus ../audio/index.json. Existing files are kept.
 
-Usage:  python3 -I make_audio.py --model /path/to/supertonic-2   (folder with onnx/ and voice_styles/)
-Needs:  pip install onnxruntime numpy ; ffmpeg on PATH.
+Usage:  python3 -I make_audio.py --model /path/to/supertonic-2 [--verify]   (folder with onnx/ and voice_styles/)
+Needs:  pip install onnxruntime numpy (and faster-whisper for --verify) ; ffmpeg on PATH.
+Verify: each clip is transcribed back; if words are missing it is remade with other settings (best kept).
 Key:    'e' or 'k' + the app's own djb2 hash of the exact text (see hash() in index.html).
 Lines that carry the child's name ({C}/{K}) are skipped on purpose: the name stays off the public site.
 """
@@ -114,7 +115,7 @@ def collect():
 
 
 class Voice:
-    def __init__(self, model_dir, style='F1'):
+    def __init__(self, model_dir, style='F2'):
         import onnxruntime as ort
         onnx = os.path.join(model_dir, 'onnx')
         self.cfg = json.load(open(os.path.join(onnx, 'tts.json')))
@@ -158,6 +159,38 @@ class Voice:
         return np.clip(wav, -1, 1)
 
 
+TRIES = [(1.05, 0), (1.1, 1), (1.0, 2), (1.15, 3), (1.05, 4), (1.1, 5)]
+
+
+def words(t):
+    t = t.lower().replace('’', "'")
+    return re.sub(r"[^a-z0-9' ]+", ' ', t).replace("'", '').split()
+
+
+def hangul(t):
+    return re.sub(r'[^가-힣0-9]', '', unicodedata.normalize('NFC', t))
+
+
+class Checker:
+    def __init__(self):
+        from faster_whisper import WhisperModel
+        self.m = {'en': WhisperModel('base.en', device='cpu', compute_type='int8'),
+                  'ko': WhisperModel('base', device='cpu', compute_type='int8')}
+
+    def score(self, wav, sr, lang, text):
+        import difflib
+        pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
+                              '-f', 'f32le', '-ar', '16000', '-'], input=wav.astype('<f4').tobytes(),
+                             capture_output=True, check=True).stdout
+        a = np.frombuffer(pcm, '<f4')
+        kw = {'language': 'ko'} if lang == 'ko' else {}
+        segs, _ = self.m[lang].transcribe(a, beam_size=1, **kw)
+        heard = ''.join(x.text for x in segs)
+        if lang == 'ko':
+            return difflib.SequenceMatcher(None, hangul(text), hangul(heard)).ratio()
+        return difflib.SequenceMatcher(None, words(text), words(heard)).ratio()
+
+
 def to_mp3(wav, sr, path):
     pcm = (wav * 32767).astype('<i2').tobytes()
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-',
@@ -169,6 +202,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', required=True)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--verify', action='store_true')
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     todo = collect()
@@ -179,11 +213,24 @@ def main():
     print('lines %d, already %d, to make %d' % (len(todo), len(have & {k for k, _, _ in todo}), len(need)), flush=True)
     if need:
         v = Voice(a.model)
+        chk = Checker() if a.verify else None
+        exact = 0
         for i, (k, lang, t) in enumerate(need, 1):
-            wav = v.say(t, lang, 0.95 if lang == 'en' else 1.05, seed=int(js_hash(t), 36) % (2 ** 31))
-            to_mp3(wav, v.sr, os.path.join(OUT, k + '.mp3'))
+            base = int(js_hash(t), 36) % (2 ** 31)
+            best, best_sc = None, -1
+            for speed, s in (TRIES if chk else TRIES[:1]):
+                wav = v.say(t, lang, speed, seed=base + s)
+                sc = chk.score(wav, v.sr, lang, t) if chk else 1
+                if sc > best_sc:
+                    best, best_sc = wav, sc
+                if sc >= (0.999 if lang == 'en' else 0.9):
+                    break
+            exact += best_sc >= (0.999 if lang == 'en' else 0.9)
+            if chk and best_sc < (0.999 if lang == 'en' else 0.9):
+                print('  best %.2f [%s] %s' % (best_sc, lang, t), flush=True)
+            to_mp3(best, v.sr, os.path.join(OUT, k + '.mp3'))
             if i % 50 == 0 or i == len(need):
-                print('%d/%d' % (i, len(need)), flush=True)
+                print('%d/%d (checked ok %d)' % (i, len(need), exact), flush=True)
     files = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.mp3'))
     json.dump({'voice': 'Supertonic 2 F1', 'files': files}, open(os.path.join(OUT, 'index.json'), 'w'), separators=(',', ':'))
     print('index: %d files' % len(files))

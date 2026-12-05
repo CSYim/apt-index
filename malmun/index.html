@@ -959,7 +959,83 @@ cu('tts').then(t=>{if(!t)return;TTS=t;try{t.onState(({state})=>{if(state==='spea
 
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let DICT=null,micMode=SR?'native':'none',LANG_EN=true;
+/* On-device recognition: the page records the microphone itself and Whisper (tiny.en, run in the
+   browser) writes down what was said. Phone browsers' own recognition is unreliable (iPhone home-screen
+   apps, dictation turned off), so this is the default wherever the microphone and WebAssembly exist. */
+const WH={ready:null,asr:null,stream:null,ctx:null,src:null,node:null,rec:null,prog:{}};
+const whOk=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.WebAssembly&&(window.AudioContext||window.webkitAudioContext));
+function whMsg(m){const el=SES?$('#said'):DR?$('#dLive'):null;if(el)el.textContent=m}
+function whLoad(){
+  if(WH.ready)return WH.ready;
+  WH.ready=(async()=>{
+    const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
+    WH.asr=await T.pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{
+      dtype:{encoder_model:'q8',decoder_model_merged:'q8'},device:'wasm',
+      progress_callback:x=>{if(!x||x.status!=='progress'||!x.total)return;WH.prog[x.file]=[x.loaded,x.total];let a=0,b=0;for(const k in WH.prog){a+=WH.prog[k][0];b+=WH.prog[k][1]}if(WH.waiting)whMsg('음성 인식 준비 중… '+Math.round(a/b*100)+'% (처음 한 번만 받아요)')}
+    });
+    return WH.asr;
+  })();
+  WH.ready.catch(()=>{WH.ready=null});
+  return WH.ready;
+}
+function whPrime(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  try{if(!WH.ctx)WH.ctx=new AC();if(WH.ctx.state!=='running')WH.ctx.resume().catch(()=>{})}catch(e){}
+}
+async function whMic(){
+  if(WH.stream&&WH.stream.getTracks().some(t=>t.readyState==='live'))return;
+  WH.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+  whPrime();
+  WH.src=WH.ctx.createMediaStreamSource(WH.stream);
+  WH.an=WH.ctx.createAnalyser();WH.an.fftSize=2048;WH.src.connect(WH.an);
+}
+function whStopMic(){
+  const r=WH.rec;WH.rec=null;
+  if(r){clearInterval(r.iv);try{r.mr&&r.mr.state!=='inactive'&&r.mr.stop()}catch(e){}}
+  try{if(WH.src)WH.src.disconnect()}catch(e){}
+  try{if(WH.stream)WH.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  WH.stream=WH.src=WH.an=null;
+}
+/* The phone's own recorder keeps every bit of audio; a light level check (10x a second) only decides when to stop. */
+function whRecStart(tick){
+  const r={chunks:[],mr:null,voicedMs:0,quiet:0,secs:0,heard:false,last:0,t0:Date.now(),tick};
+  try{const mr=new MediaRecorder(WH.stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data)};mr.start(250);r.mr=mr}catch(e){}
+  const buf=new Float32Array(WH.an?WH.an.fftSize:2048);let prev=Date.now();
+  r.iv=setInterval(()=>{
+    const now=Date.now(),dt=Math.min(300,now-prev);prev=now;
+    if(WH.an){WH.an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i+=2)s+=buf[i]*buf[i];
+      if(Math.sqrt(s/(buf.length/2))>0.012){r.voicedMs+=dt;r.heard=true;r.last=now;r.quiet=0}else if(r.heard)r.quiet+=dt/1000}
+    r.secs=(now-r.t0)/1000;
+    if(r.tick)r.tick(r);
+  },100);
+  WH.rec=r;
+}
+async function whRecTake(){
+  const r=WH.rec;WH.rec=null;
+  if(!r)return null;
+  clearInterval(r.iv);
+  if(!r.mr)return null;
+  const blob=await new Promise(res=>{r.mr.onstop=()=>res(new Blob(r.chunks,{type:r.mr.mimeType||'audio/webm'}));try{r.mr.stop()}catch(e){res(null)}});
+  if(!blob||!blob.size||r.voicedMs<200)return null;
+  const buf=await blob.arrayBuffer();
+  const dec=await new Promise((ok,no)=>{const p=WH.ctx.decodeAudioData(buf,ok,no);if(p&&p.then)p.then(ok,no)});
+  try{
+    const off=new OfflineAudioContext(1,Math.ceil(dec.duration*16000),16000),s=off.createBufferSource();
+    s.buffer=dec;s.connect(off.destination);s.start();
+    return (await off.startRendering()).getChannelData(0);
+  }catch(e){
+    const a=dec.getChannelData(0),ratio=dec.sampleRate/16000,m=Math.floor(a.length/ratio),out=new Float32Array(m);
+    for(let i=0;i<m;i++){const st=Math.floor(i*ratio),en=Math.min(a.length,Math.floor((i+1)*ratio));let sum=0;for(let j=st;j<en;j++)sum+=a[j];out[i]=sum/Math.max(1,en-st)}
+    return out;
+  }
+}
+async function whText(pcm){
+  if(!pcm)return '';
+  WH.waiting=true;if(!WH.asr)whMsg('음성 인식 준비 중… (처음 한 번만 받아요)');else whMsg('알아듣는 중…');
+  try{const asr=await whLoad();const r=await asr(pcm);return String(r&&r.text||'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').trim()}
+  finally{WH.waiting=false}
+}
+let DICT=null,micMode=whOk()?'whisper':SR?'native':'none',LANG_EN=true;
 const dictOpts=()=>LANG_EN?{language:'en'}:undefined;
 const L={on:false,done:true,text:'',partial:'',t:0,max:0,rec:null};
 const canMic=()=>micMode!=='none';
@@ -986,6 +1062,13 @@ function startListen(){
       else toast('마이크를 시작하지 못했어요. 다시 눌러 주세요');
       renderBody();
     });
+  }else if(micMode==='whisper'){
+    whPrime();whLoad();
+    whMic().then(()=>{
+      if(!L.on||L.done)return;
+      whRecStart(r=>{if(!L.on)return;if((r.heard&&r.quiet>1.3)||r.secs>12||(!r.heard&&r.secs>7))stopListen()});
+      const el=$('#said');if(el)el.textContent='듣는 중… 말해 보세요';
+    }).catch(()=>{L.on=false;L.done=true;clearTimeout(L.max);toast('마이크를 쓸 수 없어요. 설정에서 이 앱(브라우저)의 마이크를 허용해 주세요');renderBody()});
   }else if(micMode==='native'){
     try{
       const r=new SR();r.lang='en-US';r.interimResults=true;r.maxAlternatives=1;r.continuous=false;
@@ -1012,6 +1095,11 @@ function stopListen(){
   clearTimeout(L.t);clearTimeout(L.max);
   if(L.done)return;
   if(micMode==='dict'&&DICT){Promise.resolve().then(()=>DICT.stop()).catch(()=>{}).then(finishListen)}
+  else if(micMode==='whisper'){
+    if(L.stopping)return;L.stopping=true;
+    L.on=false;renderBody();
+    whRecTake().then(pcm=>pcm?whText(pcm):'').then(t=>{L.text=t||''}).catch(e=>{console.error('whisper',e&&e.message||e);toast('음성 인식을 불러오지 못했어요. 인터넷 연결을 확인해 주세요')}).then(()=>{L.stopping=false;finishListen()});
+  }
   else if(L.rec){try{L.rec.stop()}catch(e){finishListen()}}
   else finishListen();
 }
@@ -1144,7 +1232,7 @@ function renderToday(){
     cells+='<i class="'+lv+(k===tk()?' td':'')+'" title="'+k+' · '+c+'개"></i>';
   }
   const opt=(cur,v,lab,act)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+lab+'</button>';
-  const micTxt=micMode==='none'?'이 브라우저에서는 음성 인식이 안 돼요. 소리 내어 말한 뒤 스스로 확인하는 방식으로 진행돼요.':'말하기 채점을 쓸 수 있어요. 처음에 마이크 허용을 눌러 주세요.';
+  const micTxt=micMode==='whisper'?'말하기 채점은 폰 안에서 음성을 알아들어요. 처음 쓸 때 인식 모델(약 40MB)을 한 번 받아요.':micMode==='none'?'이 브라우저에서는 음성 인식이 안 돼요. 소리 내어 말한 뒤 스스로 확인하는 방식으로 진행돼요.':'말하기 채점을 쓸 수 있어요. 처음에 마이크 허용을 눌러 주세요.';
   $('#v-today').innerHTML=
    '<div class="hero"><div class="bub"><div class="hlab"><span>오늘의 한 마디</span><span class="streak">'+(st?'연속 '+st+'일':'오늘 첫 학습')+'</span></div>'+
    '<p class="hen">'+hl(hero.en,hero.key)+'</p><p class="hko">'+roleHtml(tr,hero)+' '+esc(hero.ko)+'</p>'+
@@ -1257,7 +1345,7 @@ function startNote(){
 function openStudy(){$('#study').hidden=false;document.body.style.overflow='hidden';renderCard()}
 function closeStudy(){
   if(L.on)stopListen();
-  stopSpeak();
+  stopSpeak();whStopMic();
   const had=SES&&SES.done;
   $('#study').hidden=true;document.body.style.overflow='';SES=null;refresh();
   if(had)toast('연습한 만큼 저장했어요');
@@ -1459,7 +1547,7 @@ function drHeard(text,fin){
 }
 function drMicUi(){
   const b=$('#dMic');if(!b||!DR)return;
-  if(!DICT&&!SR){b.hidden=true;return}
+  if(!DICT&&!SR&&micMode!=='whisper'){b.hidden=true;return}
   b.hidden=false;b.classList.toggle('on',!!DR.micOn);
   b.textContent=DR.micOn?'채점 켜짐':'채점 꺼짐';b.setAttribute('aria-pressed',String(!!DR.micOn));
 }
@@ -1475,6 +1563,11 @@ function nativeWin(on){
 }
 function drMicStart(){
   if(!DR)return;
+  if(micMode==='whisper'){
+    DR.mic=true;DR.micOn=true;drMicUi();whPrime();whLoad();
+    whMic().catch(()=>{if(DR){DR.mic=false;DR.micOn=false;drMicUi()}toast('마이크를 쓸 수 없어 채점 없이 진행해요')});
+    return;
+  }
   if(!DICT){
     if(!SR)return;
     DR.mic=true;DR.micOn=true;drMicUi();
@@ -1494,7 +1587,7 @@ function drMicStart(){
 }
 function drMicStop(){
   if(!DR)return;
-  DR.micOn=false;DR.win=null;nativeWin(false);
+  DR.micOn=false;DR.win=null;nativeWin(false);if(micMode==='whisper')whStopMic();
   if(DICT){try{const r=DICT.stop();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
   drMicUi();
 }
@@ -1507,7 +1600,7 @@ function drPick(){
   const tr=S.meta.track,d=D[tr],T=S[tr],rec=drRec(tr),fc=favCount(tr);
   $('#dTitle').textContent='운전 모드';$('#dCnt').textContent='';
   const on=S.meta.dscore!==false;
-  const scoreRow=(DICT||SR)?'<div class="dtog"><span><b>말하기 채점</b><small>“영어로 말해 보세요” 차례에 말한 것을 듣고 점수를 소리로 알려 줘요. 정확도는 기기 음성 인식에 따라 달라요.</small></span><button type="button" data-act="dscore" aria-pressed="'+on+'">'+(on?'켜짐':'꺼짐')+'</button></div>':'<p class="dp">이 브라우저에서는 음성 인식이 안 돼서 채점 없이 진행돼요.</p>';
+  const scoreRow=(DICT||SR||micMode==='whisper')?'<div class="dtog"><span><b>말하기 채점</b><small>“영어로 말해 보세요” 차례에 말한 것을 듣고 점수를 소리로 알려 줘요. 정확도는 기기 음성 인식에 따라 달라요.</small></span><button type="button" data-act="dscore" aria-pressed="'+on+'">'+(on?'켜짐':'꺼짐')+'</button></div>':'<p class="dp">이 브라우저에서는 음성 인식이 안 돼서 채점 없이 진행돼요.</p>';
   $('#dbody').innerHTML='<p class="dp">소리만으로 진행돼요. 한 주제의 표현을 듣고 따라 말한 다음, 한국어를 듣고 영어로 먼저 말해 봐요. 한 주제가 끝나면 다음 주제로 이어져요.</p><p class="dp dw">출발 전에 시작해 두세요. 화면이 켜진 채 이 앱이 앞에 떠 있어야 소리가 이어져요.</p>'+scoreRow+
     '<button type="button" class="drec" data-act="dgo" data-dth="'+rec+'"><small>이어서 듣기</small><b>'+esc(d.themes[rec].name)+'</b><span>약 '+drMin(d.themes[rec].items.length)+'분 · 다음 주제로 자동으로 이어져요</span></button>'+
     '<div class="dlist">'+d.themes.map((th,i)=>'<button type="button" data-act="dgo" data-dth="'+i+'"><span>'+esc(th.name)+'</span><small>'+th.items.filter(it=>T.srs[it.id]).length+'/'+th.items.length+'</small></button>').join('')+
@@ -1525,7 +1618,7 @@ async function drRun(){
   while(DR&&my===DR.tok){
     if(DR.p>=DR.steps.length){drAdvance();continue}
     const s=DR.steps[DR.p];
-    if(s.listen){DR.res=null;DR.win=DR.micOn?{text:'',partial:'',last:0}:null;if(DR.win&&!DICT)nativeWin(true)}
+    if(s.listen){DR.res=null;DR.win=DR.micOn?{text:'',partial:'',last:0}:null;if(DR.win){if(micMode==='whisper')whRecStart(r=>{if(DR&&DR.win)DR.win.last=r.last});else if(!DICT)nativeWin(true)}}
     drShow(s);
     if(s.t==='say')await sayAwait(s.text,s.lang,s.rate);
     else if(s.t==='fb'){if(DR.res&&DR.res.id===s.it.id){const v=DR.res.r.sc;await sayAwait(v>=85?'좋아요!':v>=55?'거의 맞았어요.':'정답을 들어 보세요.','ko',1.05)}}
@@ -1534,7 +1627,8 @@ async function drRun(){
       if(s.listen&&DR&&my===DR.tok&&DR.win){
         let extra=0;
         while(DR&&my===DR.tok&&DR.win&&Date.now()-DR.win.last<900&&extra<4000){await new Promise(r=>setTimeout(r,300));extra+=300}
-        if(DR&&my===DR.tok&&DR.win&&!DICT){nativeWin(false);await new Promise(r=>setTimeout(r,600))}
+        if(DR&&my===DR.tok&&DR.win&&micMode==='whisper'){let pcm=null;try{pcm=await whRecTake()}catch(e){}let t='';if(pcm){try{t=await Promise.race([whText(pcm),new Promise(r=>setTimeout(()=>r(''),9000))])}catch(e){}}if(DR&&DR.win)DR.win.text=t}
+        else if(DR&&my===DR.tok&&DR.win&&!DICT){nativeWin(false);await new Promise(r=>setTimeout(r,600))}
         if(DR&&my===DR.tok&&DR.win){const said=latin(DR.win.text+' '+DR.win.partial);DR.win=null;if(said)DR.res={id:s.it.id,r:scoreSpeech(s.it.en,said),said}}
       }
     }
@@ -1581,7 +1675,7 @@ function drGo(src,th){
   const tr=S.meta.track;
   if(src==='note'&&!favCount(tr))return;
   DR={tr,src,th:th||0,tok:0,paused:false,p:0,steps:[],mic:false,micOn:false,res:null,win:null};
-  if((DICT||SR)&&S.meta.dscore!==false)drMicStart();
+  if((DICT||SR||micMode==='whisper')&&S.meta.dscore!==false)drMicStart();
   $('#drive .dx').textContent=src==='sh'?'끝내기':'운전 모드 끄기';
   drBuild();drPlay();keepAwake(true);drRun();
 }
@@ -1606,7 +1700,7 @@ const ACT={
   shstudy:()=>{if(PLAYING)shStop();const p=SHP[SHOPEN];if(!p)return;SES={kind:'shadow',tr:S.meta.track,pid:p.id,q:p.items.map(it=>({id:it.id,mode:'shadow'})),i:0,done:0};openStudy()},
   shdrive:()=>{if(PLAYING)shStop();const tr=S.meta.track,i=SH[tr].findIndex(x=>x.id===SHOPEN);if(i<0)return;drOpen();drGo('sh',i)},
   dtog:()=>{if(!DR)return;if(DR.paused){if(DR.mic&&!DR.micOn)drMicStart();keepAwake(true);drRun()}else drPause()},
-  dmic:()=>{if(!DR||(!DICT&&!SR))return;if(DR.micOn){DR.mic=false;drMicStop();S.meta.dscore=false}else{S.meta.dscore=true;drMicStart()}save('meta')},
+  dmic:()=>{if(!DR||(!DICT&&!SR&&micMode!=='whisper'))return;if(DR.micOn){DR.mic=false;drMicStop();S.meta.dscore=false}else{S.meta.dscore=true;drMicStart()}save('meta')},
   dscore:()=>{S.meta.dscore=!(S.meta.dscore!==false);save('meta');drPick()},
   tadd:()=>{TADD=true;renderTopics();const i=$('#tname');if(i)i.focus()},
   tcancel:()=>{TADD=false;renderTopics()},
