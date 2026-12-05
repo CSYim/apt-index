@@ -22,13 +22,11 @@ FIXED_KO = [
     '이번에는 한국어를 듣고, 영어로 먼저 말해 보세요.',
     '수고했어요. 노트 표현을 처음부터 다시 들을게요.',
     '수고했어요. 다음 주제로 넘어갈게요.',
-    '이제 한 문장씩 따라 말해 보세요.',
-    '마지막으로, 들으면서 동시에 따라 말해 보세요.',
-    '수고했어요. 다음 글로 넘어갈게요.',
     '좋아요!', '거의 맞았어요.', '정답을 들어 보세요.',
 ]
+# Shadowing is English only: passage titles plus these cues.
+FIXED_EN = ['Now, repeat after me.', 'Now, speak along with me.', 'Great job! On to the next one.']
 TOPIC_INTRO = '{name}. 표현 {n}개를 배워 볼게요. 들리는 대로 따라 말해 보세요.'
-SH_INTRO = '{ko}. 먼저 전체를 들어 보세요.'
 
 
 def js_hash(s):
@@ -57,9 +55,9 @@ def block(html, name):
 
 def collect():
     html = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
-    for s in FIXED_KO:
+    for s in FIXED_KO + FIXED_EN:
         assert s in html, 'player line changed in index.html: ' + s
-    assert TOPIC_INTRO.split('{n}')[1] in html and SH_INTRO.split('}')[1] in html
+    assert TOPIC_INTRO.split('{n}')[1] in html
     lines = []  # (lang, text)
     add = lambda lang, t: t and lines.append((lang, t))
     for tr in ('kid', 'adult'):
@@ -89,23 +87,21 @@ def collect():
         if not line:
             continue
         if line[0] == '@':
-            p = line[1:].split('|')
-            add('ko', SH_INTRO.format(ko=p[3]))
+            add('en', line[1:].split('|')[2])
             continue
         if '{C}' in line or '{K}' in line:
             continue
-        parts = line.split('|')
-        add('en', parts[0].strip()); add('ko', (parts[1] if len(parts) > 1 else '').strip())
+        add('en', line.split('|')[0].strip())
     news = os.path.join(APP, 'news.json')
     if os.path.exists(news):
         for d in json.load(open(news, encoding='utf-8')).get('days', [])[:14]:
-            date = str(d.get('date', ''))
-            ko = str(d.get('ko', '')) + ' · %d월 %d일' % (int(date[5:7]), int(date[8:10]))
-            add('ko', SH_INTRO.format(ko=ko))
+            add('en', str(d.get('title') or "Today's news"))
             for x in d.get('items', []):
-                add('en', str(x.get('en', ''))); add('ko', str(x.get('ko', '')))
+                add('en', str(x.get('en', '')))
     for s in FIXED_KO:
         add('ko', s)
+    for s in FIXED_EN:
+        add('en', s)
     seen, out = set(), []
     for lang, t in lines:
         k = key(lang, t)
