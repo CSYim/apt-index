@@ -962,22 +962,32 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* On-device recognition: the page records the microphone itself and Whisper (tiny.en, run in the
    browser) writes down what was said. Phone browsers' own recognition is unreliable (iPhone home-screen
    apps, dictation turned off), so this is the default wherever the microphone and WebAssembly exist. */
-const WH={ready:null,asr:null,stream:null,ctx:null,src:null,node:null,rec:null,prog:{}};
+const WH={ready:null,asr:null,stream:null,ctx:null,src:null,node:null,rec:null,prog:{},worker:null,seq:0,cb:{},busy:false};
 const whOk=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.WebAssembly&&(window.AudioContext||window.webkitAudioContext));
 function whMsg(m){const el=SES?$('#said'):DR?$('#dLive'):null;if(el)el.textContent=m}
+/* Recognition runs in a separate worker (asr-worker.js) so captions never freeze the page. */
+function whWorker(){
+  if(WH.worker)return WH.worker;
+  const w=new Worker('asr-worker.js',{type:'module'});
+  w.onmessage=e=>{
+    const d=e.data||{};
+    if(d.type==='progress'){WH.prog[d.file]=[d.loaded,d.total];let a=0,b=0;for(const k in WH.prog){a+=WH.prog[k][0];b+=WH.prog[k][1]}if(WH.waiting)whMsg('음성 인식 준비 중… '+Math.round(a/b*100)+'% (처음 한 번만 받아요)');return}
+    const cb=WH.cb[d.id];if(!cb)return;delete WH.cb[d.id];
+    if(d.type==='error')cb.no(new Error(d.error));else cb.ok(d);
+  };
+  w.onerror=()=>{for(const k in WH.cb)WH.cb[k].no(new Error('worker'));WH.cb={};WH.worker=null;WH.ready=null;WH.asr=null};
+  WH.worker=w;return w;
+}
+function whCall(msg,transfer){
+  return new Promise((ok,no)=>{const id=++WH.seq;WH.cb[id]={ok,no};try{whWorker().postMessage(Object.assign({id},msg),transfer||[])}catch(err){delete WH.cb[id];no(err)}});
+}
 function whLoad(){
   if(WH.ready)return WH.ready;
-  WH.ready=(async()=>{
-    const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
-    WH.asr=await T.pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{
-      dtype:{encoder_model:'q8',decoder_model_merged:'q8'},device:'wasm',
-      progress_callback:x=>{if(!x||x.status!=='progress'||!x.total)return;WH.prog[x.file]=[x.loaded,x.total];let a=0,b=0;for(const k in WH.prog){a+=WH.prog[k][0];b+=WH.prog[k][1]}if(WH.waiting)whMsg('음성 인식 준비 중… '+Math.round(a/b*100)+'% (처음 한 번만 받아요)')}
-    });
-    return WH.asr;
-  })();
+  WH.ready=whCall({type:'load'}).then(()=>{WH.asr=true;return true});
   WH.ready.catch(()=>{WH.ready=null});
   return WH.ready;
 }
+function whRun(pcm){return whCall({type:'run',pcm},[pcm.buffer]).then(d=>whClean(d.text))}
 function whPrime(){
   const AC=window.AudioContext||window.webkitAudioContext;
   try{if(!WH.ctx)WH.ctx=new AC();if(WH.ctx.state!=='running')WH.ctx.resume().catch(()=>{})}catch(e){}
@@ -1011,7 +1021,7 @@ function whStopMic(){
 /* Records with the phone's recorder (plus raw samples). A level check 10x a second learns the room's
    noise in the first 0.4 s, then decides when speech started and stopped. */
 function whRecStart(tick){
-  const r={chunks:[],pcm:[],mr:null,voicedMs:0,quiet:0,secs:0,heard:false,last:0,level:0,peak:0,floor:1,thr:0.008,t0:Date.now(),tick};
+  const r={chunks:[],pcm:[],mr:null,voicedMs:0,quiet:0,secs:0,heard:false,last:0,level:0,peak:0,floor:1,thr:0.008,t0:Date.now(),tick,partial:'',lastPartial:0,onPartial:null};
   try{const mr=new MediaRecorder(WH.stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data)};mr.start();r.mr=mr}catch(e){}
   const buf=new Float32Array(WH.an?WH.an.fftSize:2048);let prev=Date.now();
   r.iv=setInterval(()=>{
@@ -1024,9 +1034,21 @@ function whRecStart(tick){
       else if(rms>r.thr){r.voicedMs+=dt;r.heard=true;r.last=now;r.quiet=0}else if(r.heard)r.quiet+=dt/1000;
     }
     r.secs=(now-r.t0)/1000;
+    /* live captions: re-read what has been said so far, one pass at a time */
+    if(r.heard&&WH.asr&&!WH.busy&&WH.ctx&&r.pcm.length&&now-r.lastPartial>500&&r.secs<14){
+      WH.busy=true;r.lastPartial=now;
+      const p=whFlat(r.pcm.slice(),WH.ctx.sampleRate);whGain(p);
+      whRun(p).then(t=>{if(WH.rec===r){r.partial=t;if(r.onPartial)r.onPartial(r)}}).catch(()=>{}).then(()=>{WH.busy=false});
+    }
     if(r.tick)r.tick(r);
   },100);
   WH.rec=r;
+}
+const whClean=t=>{t=String(t||'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();return /^(you|thank you|thanks|bye)[.!]?$/i.test(t)?'':t};
+function whGain(pcm){
+  let pk=0;for(let i=0;i<pcm.length;i+=8)pk=Math.max(pk,Math.abs(pcm[i]));
+  if(pk>0.003&&pk<0.3){const g=Math.min(20,0.5/pk);for(let i=0;i<pcm.length;i++)pcm[i]*=g}
+  return pk;
 }
 function whFlat(list,rate){
   let n=0;list.forEach(b=>n+=b.length);
@@ -1056,16 +1078,14 @@ async function whRecTake(){
   }
   if((!pcm||pcm.length<4000)&&r.pcm.length&&WH.ctx)pcm=whFlat(r.pcm,WH.ctx.sampleRate);
   if(!pcm||pcm.length<6400){WH.why=WH.why||'short';return null}
-  let pk=0;for(let i=0;i<pcm.length;i+=8)pk=Math.max(pk,Math.abs(pcm[i]));
-  if(pk<0.003){WH.why='silent';return null}
   /* quiet microphones: bring the loudest part up to a normal level before recognition */
-  if(pk<0.3){const g=Math.min(20,0.5/pk);for(let i=0;i<pcm.length;i++)pcm[i]*=g}
+  if(whGain(pcm)<0.003){WH.why='silent';return null}
   return pcm;
 }
 async function whText(pcm){
   if(!pcm)return '';
   WH.waiting=true;if(!WH.asr)whMsg('음성 인식 준비 중… (처음 한 번만 받아요)');else whMsg('알아듣는 중…');
-  try{const asr=await whLoad();const r=await asr(pcm);return String(r&&r.text||'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').trim()}
+  try{await whLoad();const t0=Date.now();while(WH.busy&&Date.now()-t0<5000)await new Promise(r=>setTimeout(r,50));WH.busy=true;try{return await whRun(pcm)}finally{WH.busy=false}}
   finally{WH.waiting=false}
 }
 let DICT=null,micMode=whOk()?'whisper':SR?'native':'none',LANG_EN=true;
@@ -1084,7 +1104,7 @@ cu('dictation').then(d=>{
 function startListen(){
   if(L.on){stopListen();return}
   stopSpeak();
-  Object.assign(L,{on:true,done:false,text:'',partial:''});
+  Object.assign(L,{on:true,done:false,text:'',partial:'',early:''});
   if(micMode==='dict'){
     let p;try{p=DICT.start(dictOpts())}catch(e){p=Promise.reject(e)}
     Promise.resolve(p).catch(e=>{
@@ -1099,7 +1119,8 @@ function startListen(){
     whPrime();whLoad();
     whMic().then(()=>{
       if(!L.on||L.done)return;
-      whRecStart(r=>{if(!L.on)return;const el=$('#said');if(el)el.textContent='듣는 중… 다 말하면 마이크를 한 번 더 눌러도 돼요  '+'▮'.repeat(Math.min(10,Math.round(Math.sqrt(r.level/Math.max(r.thr,0.004))*3)));if((r.heard&&r.quiet>1.5)||r.secs>12||(!r.heard&&r.secs>8))stopListen()});
+      whRecStart(r=>{if(!L.on)return;const el=$('#said');if(el)el.innerHTML='듣는 중… '+(r.partial?'<q>'+esc(r.partial)+'</q>':'말해 보세요')+' '+'▮'.repeat(Math.min(10,Math.round(Math.sqrt(r.level/Math.max(r.thr,0.004))*3)));if((r.heard&&r.quiet>1.5)||r.secs>12||(!r.heard&&r.secs>8))stopListen()});
+      if(WH.rec)WH.rec.onPartial=r=>{const it=cur();if(L.on&&it&&scoreSpeech(it.en,r.partial).sc>=100){L.early=r.partial;stopListen()}};
       const el=$('#said');if(el)el.textContent='듣는 중… 말해 보세요';
     }).catch(()=>{L.on=false;L.done=true;clearTimeout(L.max);toast('마이크를 쓸 수 없어요. 설정에서 이 앱(브라우저)의 마이크를 허용해 주세요');renderBody()});
   }else if(micMode==='native'){
@@ -1131,7 +1152,7 @@ function stopListen(){
   else if(micMode==='whisper'){
     if(L.stopping)return;L.stopping=true;
     L.on=false;renderBody();
-    whRecTake().then(pcm=>{whRelease();return pcm?whText(pcm):''}).then(t=>{L.text=t||''}).catch(e=>{const m=String(e&&e.message||e).slice(0,80);console.error('whisper',m);WH.why='load';toast('음성 인식을 불러오지 못했어요 ('+m+')')}).then(()=>{L.stopping=false;finishListen()});
+    whRecTake().then(pcm=>{whRelease();return L.early?L.early:pcm?whText(pcm):''}).then(t=>{L.text=t||''}).catch(e=>{const m=String(e&&e.message||e).slice(0,80);console.error('whisper',m);WH.why='load';toast('음성 인식을 불러오지 못했어요 ('+m+')')}).then(()=>{L.stopping=false;finishListen()});
   }
   else if(L.rec){try{L.rec.stop()}catch(e){finishListen()}}
   else finishListen();
@@ -1651,16 +1672,17 @@ async function drRun(){
   while(DR&&my===DR.tok){
     if(DR.p>=DR.steps.length){drAdvance();continue}
     const s=DR.steps[DR.p];
-    if(s.listen){DR.res=null;DR.win=DR.micOn?{text:'',partial:'',last:0}:null;if(DR.win){if(micMode==='whisper'){const w=DR.win;whMic().then(()=>{if(DR&&DR.win===w&&!w.closed)whRecStart(r=>{if(DR&&DR.win)DR.win.last=r.last});else whRelease()}).catch(()=>{})}else if(!DICT)nativeWin(true)}}
+    if(s.listen){DR.res=null;DR.win=DR.micOn?{text:'',partial:'',last:0}:null;if(DR.win){if(micMode==='whisper'){const w=DR.win;whMic().then(()=>{if(DR&&DR.win===w&&!w.closed){whRecStart(r=>{if(DR&&DR.win===w){w.last=r.last;const l=$('#dLive');if(l&&r.partial)l.innerHTML='듣는 중… <q>'+esc(r.partial)+'</q>'}});if(WH.rec)WH.rec.onPartial=r=>{if(DR&&DR.win===w&&s.it&&scoreSpeech(s.it.en,r.partial).sc>=100)w.early=r.partial}}else whRelease()}).catch(()=>{})}else if(!DICT)nativeWin(true)}}
     drShow(s);
     if(s.t==='say')await sayAwait(s.text,s.lang,s.rate);
     else if(s.t==='fb'){if(DR.res&&DR.res.id===s.it.id){const v=DR.res.r.sc;await sayAwait(v>=85?'좋아요!':v>=55?'거의 맞았어요.':'정답을 들어 보세요.','ko',1.05)}}
     else{
-      await new Promise(r=>setTimeout(r,s.ms));
+      if(s.listen&&DR.win){const t0=Date.now();while(DR&&my===DR.tok&&DR.win&&!DR.win.early&&Date.now()-t0<s.ms)await new Promise(r=>setTimeout(r,150))}
+      else await new Promise(r=>setTimeout(r,s.ms));
       if(s.listen&&DR&&my===DR.tok&&DR.win){
         let extra=0;
-        while(DR&&my===DR.tok&&DR.win&&Date.now()-DR.win.last<900&&extra<4000){await new Promise(r=>setTimeout(r,300));extra+=300}
-        if(DR&&my===DR.tok&&DR.win&&micMode==='whisper'){DR.win.closed=true;let pcm=null;try{pcm=await whRecTake()}catch(e){}whRelease();let t='';if(pcm){try{t=await Promise.race([whText(pcm),new Promise(r=>setTimeout(()=>r(''),9000))])}catch(e){}}if(DR&&DR.win)DR.win.text=t}
+        while(DR&&my===DR.tok&&DR.win&&!DR.win.early&&Date.now()-DR.win.last<900&&extra<4000){await new Promise(r=>setTimeout(r,300));extra+=300}
+        if(DR&&my===DR.tok&&DR.win&&micMode==='whisper'){DR.win.closed=true;let pcm=null;try{pcm=await whRecTake()}catch(e){}whRelease();let t=DR.win.early||'';if(pcm&&!t){try{t=await Promise.race([whText(pcm),new Promise(r=>setTimeout(()=>r(''),9000))])}catch(e){}}if(DR&&DR.win)DR.win.text=t}
         else if(DR&&my===DR.tok&&DR.win&&!DICT){nativeWin(false);await new Promise(r=>setTimeout(r,600))}
         if(DR&&my===DR.tok&&DR.win){const said=latin(DR.win.text+' '+DR.win.partial);DR.win=null;if(said)DR.res={id:s.it.id,r:scoreSpeech(s.it.en,said),said}}
       }
