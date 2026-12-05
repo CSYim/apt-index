@@ -878,13 +878,19 @@ function devSay(text,lang,rate){
   });
 }
 let ttsHold=0,ssUnlocked=false;
+/* Voice files (audio/<key>.mp3) play as media, which phones allow even in silent mode.
+   Lines without a file (my own expressions, lines with the child's name) use the device voice. */
+const AEL=new Audio();AEL.preload='auto';AEL.setAttribute('playsinline','');
+let AUD=null;
+try{fetch('audio/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files))AUD=new Set(j.files)}).catch(()=>{})}catch(e){}
+const audKey=(text,lang)=>(lang==='ko'?'k':'e')+hash(text);
 /* iPhone mutes web speech in silent mode unless media is playing: one silent clip on the first tap
    switches the page to media playback, so the device voice can be heard. */
 let mediaUnlocked=false;
 const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAADgAABm0ALCwsLCwsLDw8PDw8PDxNTU1NTU1NXV1dXV1dXW1tbW1tbW19fX19fX19jo6Ojo6Ojp6enp6enp6erq6urq6urr6+vr6+vr7Pz8/Pz8/P39/f39/f3+/v7+/v7+//////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDaQAAAAAAAAZtL+ircQAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
 function unlockMedia(){
   if(mediaUnlocked)return;mediaUnlocked=true;
-  try{const a=new Audio(SILENT);a.setAttribute('playsinline','');const p=a.play();if(p&&p.catch)p.catch(()=>{mediaUnlocked=false})}catch(e){mediaUnlocked=false}
+  try{if(AEL.paused){AEL.src=SILENT;const p=AEL.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
   try{const ss=window.speechSynthesis;if(ss&&ss.getVoices)ss.getVoices()}catch(e){}
 }
 document.addEventListener('touchend',unlockMedia,true);
@@ -903,6 +909,20 @@ function playLine(text,lang,rate){
     let fin=false,wd=0;
     const cap=setTimeout(()=>end(),Math.max(2500,text.length*(lang==='ko'?190:95)/rate)+6000);
     function end(){if(fin)return;fin=true;clearTimeout(cap);clearTimeout(wd);res()}
+    const ak=audKey(text,lang);
+    if(AUD&&AUD.has(ak)){
+      const my=++spk.n;
+      const toDevice=()=>{AEL.onended=AEL.onerror=null;if(my===spk.n)devSay(text,lang,rate).then(end);else end()};
+      try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}
+      AEL.onended=()=>{AEL.onended=AEL.onerror=null;end()};
+      AEL.onerror=toDevice;
+      AEL.onloadedmetadata=()=>{try{AEL.playbackRate=rate}catch(e){}};
+      AEL.src='audio/'+ak+'.mp3';
+      try{AEL.defaultPlaybackRate=rate;AEL.playbackRate=rate;AEL.preservesPitch=true}catch(e){}
+      let p;try{p=AEL.play()}catch(e){p=Promise.reject(e)}
+      if(p&&p.catch)p.catch(toDevice);
+      return;
+    }
     const useTTS=TTS&&ttsOk&&Date.now()>ttsHold&&!(DR&&DR.micOn);
     if(!useTTS){spk.n++;devSay(text,lang,rate).then(end);return}
     const my=++spk.n;spk.started=false;let fell=false;
@@ -931,6 +951,7 @@ function speak(text,slow){
 }
 function stopSpeak(){
   spk.n++;
+  try{AEL.pause()}catch(e){}
   try{if(TTS){const r=TTS.stop();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}
 }
