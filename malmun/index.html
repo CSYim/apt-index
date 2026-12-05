@@ -995,12 +995,18 @@ async function whMic(){
     WH.node.onaudioprocess=ev=>{const r=WH.rec;if(r)r.pcm.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
   }catch(err){WH.node=null}
 }
+/* iPhone switches to call mode (quiet earpiece sound) while the microphone is open, so it is
+   opened only while listening and released right after. */
+function whRelease(){
+  try{if(WH.node){WH.node.onaudioprocess=null;WH.node.disconnect()}if(WH.src)WH.src.disconnect();if(WH.an)WH.an.disconnect()}catch(e){}
+  try{if(WH.stream)WH.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  WH.stream=WH.src=WH.an=WH.node=null;
+  try{if(WH.ctx&&WH.ctx.state==='running')WH.ctx.suspend().catch(()=>{})}catch(e){}
+}
 function whStopMic(){
   const r=WH.rec;WH.rec=null;
   if(r){clearInterval(r.iv);try{r.mr&&r.mr.state!=='inactive'&&r.mr.stop()}catch(e){}}
-  try{if(WH.node){WH.node.onaudioprocess=null;WH.node.disconnect()}if(WH.src)WH.src.disconnect()}catch(e){}
-  try{if(WH.stream)WH.stream.getTracks().forEach(t=>t.stop())}catch(e){}
-  WH.stream=WH.src=WH.an=WH.node=null;
+  whRelease();
 }
 /* Records with the phone's recorder (plus raw samples). A level check 10x a second learns the room's
    noise in the first 0.4 s, then decides when speech started and stopped. */
@@ -1125,7 +1131,7 @@ function stopListen(){
   else if(micMode==='whisper'){
     if(L.stopping)return;L.stopping=true;
     L.on=false;renderBody();
-    whRecTake().then(pcm=>pcm?whText(pcm):'').then(t=>{L.text=t||''}).catch(e=>{const m=String(e&&e.message||e).slice(0,80);console.error('whisper',m);WH.why='load';toast('음성 인식을 불러오지 못했어요 ('+m+')')}).then(()=>{L.stopping=false;finishListen()});
+    whRecTake().then(pcm=>{whRelease();return pcm?whText(pcm):''}).then(t=>{L.text=t||''}).catch(e=>{const m=String(e&&e.message||e).slice(0,80);console.error('whisper',m);WH.why='load';toast('음성 인식을 불러오지 못했어요 ('+m+')')}).then(()=>{L.stopping=false;finishListen()});
   }
   else if(L.rec){try{L.rec.stop()}catch(e){finishListen()}}
   else finishListen();
@@ -1592,7 +1598,7 @@ function drMicStart(){
   if(!DR)return;
   if(micMode==='whisper'){
     DR.mic=true;DR.micOn=true;drMicUi();whPrime();whLoad();
-    whMic().catch(()=>{if(DR){DR.mic=false;DR.micOn=false;drMicUi()}toast('마이크를 쓸 수 없어 채점 없이 진행해요')});
+    whMic().then(()=>whRelease()).catch(()=>{if(DR){DR.mic=false;DR.micOn=false;drMicUi()}toast('마이크를 쓸 수 없어 채점 없이 진행해요')});
     return;
   }
   if(!DICT){
@@ -1645,7 +1651,7 @@ async function drRun(){
   while(DR&&my===DR.tok){
     if(DR.p>=DR.steps.length){drAdvance();continue}
     const s=DR.steps[DR.p];
-    if(s.listen){DR.res=null;DR.win=DR.micOn?{text:'',partial:'',last:0}:null;if(DR.win){if(micMode==='whisper')whRecStart(r=>{if(DR&&DR.win)DR.win.last=r.last});else if(!DICT)nativeWin(true)}}
+    if(s.listen){DR.res=null;DR.win=DR.micOn?{text:'',partial:'',last:0}:null;if(DR.win){if(micMode==='whisper'){const w=DR.win;whMic().then(()=>{if(DR&&DR.win===w&&!w.closed)whRecStart(r=>{if(DR&&DR.win)DR.win.last=r.last});else whRelease()}).catch(()=>{})}else if(!DICT)nativeWin(true)}}
     drShow(s);
     if(s.t==='say')await sayAwait(s.text,s.lang,s.rate);
     else if(s.t==='fb'){if(DR.res&&DR.res.id===s.it.id){const v=DR.res.r.sc;await sayAwait(v>=85?'좋아요!':v>=55?'거의 맞았어요.':'정답을 들어 보세요.','ko',1.05)}}
@@ -1654,7 +1660,7 @@ async function drRun(){
       if(s.listen&&DR&&my===DR.tok&&DR.win){
         let extra=0;
         while(DR&&my===DR.tok&&DR.win&&Date.now()-DR.win.last<900&&extra<4000){await new Promise(r=>setTimeout(r,300));extra+=300}
-        if(DR&&my===DR.tok&&DR.win&&micMode==='whisper'){let pcm=null;try{pcm=await whRecTake()}catch(e){}let t='';if(pcm){try{t=await Promise.race([whText(pcm),new Promise(r=>setTimeout(()=>r(''),9000))])}catch(e){}}if(DR&&DR.win)DR.win.text=t}
+        if(DR&&my===DR.tok&&DR.win&&micMode==='whisper'){DR.win.closed=true;let pcm=null;try{pcm=await whRecTake()}catch(e){}whRelease();let t='';if(pcm){try{t=await Promise.race([whText(pcm),new Promise(r=>setTimeout(()=>r(''),9000))])}catch(e){}}if(DR&&DR.win)DR.win.text=t}
         else if(DR&&my===DR.tok&&DR.win&&!DICT){nativeWin(false);await new Promise(r=>setTimeout(r,600))}
         if(DR&&my===DR.tok&&DR.win){const said=latin(DR.win.text+' '+DR.win.partial);DR.win=null;if(said)DR.res={id:s.it.id,r:scoreSpeech(s.it.en,said),said}}
       }
