@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "days": [
+    {
+      "date": "2026-12-06",
+      "title": "Oxford names its word of the year",
+      "ko": "옥스퍼드가 뽑은 올해의 단어",
+      "items": [
+        {"en": "Oxford University Press has picked slopaganda as its word of the year.", "ko": "옥스퍼드대학교 출판부가 '슬롭파간다'를 올해의 단어로 골랐습니다."},
+        {"en": "The word mixes slop, meaning poor-quality content made by AI, with propaganda.", "ko": "이 단어는 AI가 만든 질 낮은 콘텐츠를 뜻하는 '슬롭'에 '프로파간다(선전)'를 섞어 만든 말입니다."},
+        {"en": "It describes low-quality propaganda made with AI and shared widely on social media.", "ko": "이 말은 AI로 만들어져 소셜 미디어에서 널리 퍼지는 질 낮은 선전물을 가리킵니다."},
+        {"en": "Oxford says people used the word far more often this year than they did last year.", "ko": "옥스퍼드는 사람들이 올해 이 단어를 작년보다 훨씬 더 자주 썼다고 밝혔습니다."},
+        {"en": "Other words on the shortlist included doomerism and microdrama, a very short drama watched on a phone.", "ko": "최종 후보에는 '둠머리즘'과 휴대폰으로 보는 아주 짧은 드라마인 '마이크로드라마' 같은 단어도 있었습니다."}
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/world/20261201/slopaganda-is-oxfords-word-of-the-year-reflecting-concern-about-flood-of-ai-generated-content",
+        "https://www.iflscience.com/you-have-seen-examples-of-the-2026-oxford-word-of-the-year-even-if-youve-never-heard-of-it-85340"
+      ]
+    },
     {
       "date": "2026-12-05",
       "title": "A dancing robot visits New York",
