@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "days": [
+    {
+      "date": "2026-12-07",
+      "title": "Waves power a floating data center",
+      "ko": "파도로 움직이는 바다 위 데이터센터",
+      "items": [
+        {"en": "An American startup has built a giant floating data center that runs on the power of ocean waves.", "ko": "미국의 한 스타트업이 바다 위에 떠서 파도의 힘으로 움직이는 거대한 데이터센터를 만들었습니다."},
+        {"en": "Waves push seawater up a pipe, and the stored water then spins a turbine to make electricity.", "ko": "파도가 바닷물을 관 위로 밀어 올리면, 모아 둔 물이 터빈을 돌려 전기를 만듭니다."},
+        {"en": "The computers on board handle AI requests, and the answers are sent back by satellite.", "ko": "플랫폼에 실린 컴퓨터가 AI 요청을 처리하고, 그 답은 위성을 통해 돌려보냅니다."},
+        {"en": "The platform is about fifty meters long and is now going through final checks.", "ko": "이 플랫폼은 길이가 약 50미터이고, 지금 마지막 점검을 받고 있습니다."},
+        {"en": "After the checks, it will soon head out into the Pacific Ocean to be tested at sea.", "ko": "점검이 끝나면 곧 태평양으로 나가 바다에서 시험을 받을 예정입니다."}
+      ],
+      "sources": [
+        "https://www.techzine.eu/news/infrastructure/146313/wave-powered-floating-data-center-ready-for-open-sea-testing/",
+        "https://www.gadgetreview.com/?p=436475"
+      ]
+    },
     {
       "date": "2026-12-06",
       "title": "Oxford names its word of the year",
