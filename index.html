@@ -89,6 +89,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--up);outline-of
 .tip span{color:var(--mute)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}
+.legend i.dash{height:0;border-top:2px dashed var(--ink);background:none}
 </style>
 <section class="band" id="chart-band">
   <div class="ctrl">
@@ -119,7 +120,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--up);outline-of
   </div>
   <div class="read num" id="read"></div>
   <div class="fig" id="fig" role="img" aria-label="지수와 거래량 차트"></div>
-  <div class="legend"><span id="lg-line"><i style="background:var(--ink)"></i>지수 (서울 2006년 1월 = 100)</span><span id="lg-candle" hidden><i style="background:var(--up)"></i>상승 <i style="background:var(--dn)"></i>하락</span><span><i style="background:var(--soft)"></i>거래량 (건)</span><span id="lg-j" hidden><i style="background:var(--jl)"></i>전세가 (매매와 같은 눈금)</span><span id="lg-r" hidden><i style="background:var(--jr)"></i>전세가율 (오른쪽 %)</span></div>
+  <div class="legend"><span id="lg-line"><i style="background:var(--ink)"></i>지수 (서울 2006년 1월 = 100)</span><span id="lg-candle" hidden><i style="background:var(--up)"></i>상승 <i style="background:var(--dn)"></i>하락</span><span><i style="background:var(--soft)"></i>거래량 (건)</span><span id="lg-j" hidden><i style="background:var(--jl)"></i>전세가 (매매와 같은 눈금)</span><span id="lg-r" hidden><i style="background:var(--jr)"></i>전세가율 (오른쪽 %)</span><span id="lg-z" hidden><i class="dash"></i>점선·빈 막대 = 잠정치(신고 기한 전, 바뀔 수 있음)</span></div>
 </section>
 
 <style>
@@ -154,12 +155,12 @@ details ul{padding-left:18px;margin:0}
       <li>가격 변화: 같은 단지·같은 평형의 연이은 두 거래를 짝지어 월별 가격 변화를 구해요. 층에 따른 가격 차이는 보정하고 직거래와 토지임대부 거래는 빼요. 연쇄 방식이라 새 자료가 들어와도 지난 값이 다시 계산되지 않아요.</li>
       <li>시가총액 가중: 시군구 × 크기(전용 85㎡ 이하·초과) 묶음의 전월 시가총액 비중으로 묶음별 가격 변화를 더해요. 시가총액은 세대수 × 대표 면적 × ㎡당 가격이고, K-apt에 없는 소규모·멸실 단지는 같은 지역의 거래 회전율로 세대수를 추정해요. 거래가 적은 달은 시군구 → 시도 → 전국 흐름 쪽으로 끌어당겨 안정시켜요.</li>
       <li>기준: 서울 2006년 1월 = 100. 다른 지역은 2006년 1월 ㎡당 가격(시가총액 ÷ 전용면적 합)이 서울의 몇 %였는지에서 출발해, 지역끼리 같은 눈금으로 비교할 수 있어요. 지수는 같은 집의 가격 변화를 따라가므로, 새 아파트가 많이 들어선 지역은 지금 값의 차이가 실제 평균 ㎡당 가격 차이보다 크게 보일 수 있어요.</li>
+      <li>확정치와 잠정치: 계약일부터 30일인 신고 기한(마지막 날이 주말·공휴일이면 다음 평일)이 지난 달은 확정치예요. 보통 다음다음 달 1~2일에 확정돼요. 끝났지만 아직 기한 전인 달은 그때까지 신고된 거래로 계산한 잠정치로, 차트에 점선과 빈 막대로 보여 주고 확정되면 실선으로 바뀌어요. 요약 칸과 표는 확정치 기준이에요.</li>
       <li>여러 지역 묶어 보기: 고른 지역들의 월간 변화를 전월 시가총액 비중으로 가중해 이어 붙여요(시 전체·도 전체 지수와 같은 방식). 고른 묶음은 이 기기에 기억돼요.</li>
       <li>평균 시세: 그달 시가총액 ÷ 전용면적 합을 전용 3.3㎡(1평)당으로 바꾼 값이에요. 거래된 집만이 아니라 그 지역 아파트 전체의 추정 시세 평균이라, 새 아파트가 들어서면 함께 올라가요.</li>
       <li>거래량: 해제된 거래를 뺀 매매 건수(직거래 포함), 거래대금은 그 합계예요.</li>
       <li>봉: 월봉은 전월 값에서 그달 값까지, 연봉은 그해 월별 값의 처음·최고·최저·마지막이에요. 한 달에 값이 하나라 월봉에는 꼬리가 없어요.</li>
       <li>전세: 순수 전세 계약(월세 0)만 쓰고, 2021년 6월 이후 갱신 계약(5% 상한)은 빼요. 같은 단지·평형의 연이은 전세 계약으로 전세 시가총액 가중 지수를 만들고, 첫 달(2011년 1월)을 그달 매매 지수 × 전세가율에서 시작해 매매 선과 같은 눈금에 그려요. 전세가율은 같은 단지·평형의 전세 시가총액 ÷ 매매 시가총액이에요.</li>
-      <li>확정치만: 실거래 신고 기한(계약 후 30일)이 지난 달까지만 싣고, 매월 10일께 전전월까지 갱신해요.</li>
     </ul>
   </details>
   <p class="foot">자료 기준 <span id="f-final">—</span> · 갱신 <span id="f-built">—</span> · 출처 <a href="https://www.data.go.kr/data/15126468/openapi.do">국토교통부 실거래가</a>, <a href="https://www.data.go.kr/data/15058453/openapi.do">K-apt 공동주택 기본정보</a></p>
@@ -180,8 +181,8 @@ const S = { region: '서울', city: '서울', mode: 'line', period: 0, jeonse: f
 let DATA = {}, META = null, clear = null;
 const css = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
 
-function summary(rows) {
-  const n = rows.length, L = rows[n - 1], P = rows[n - 2], Y = rows[n - 13];
+function summary(all) {
+  const rows = all.filter((r) => !r.z), n = rows.length, L = rows[n - 1], P = rows[n - 2], Y = rows[n - 13];
   let pk = rows[0]; for (const r of rows) if (r.i >= pk.i) pk = r;
   return { L, mom: P ? pct(L.i, P.i) : null, yoy: Y ? pct(L.i, Y.i) : null, tyoy: Y ? pct(L.t, Y.t) : null, pk, fromPk: pct(L.i, pk.i) };
 }
@@ -208,6 +209,11 @@ function drawHead() {
   else t.append('역대 최고치(', b(F.mon(s.pk.m)), ')보다 ', b(F.pct(s.fromPk)), ' 아래예요. ');
   t.append('그달 거래는 ', b(F.int(s.L.t)), '건이에요.');
   if (s.L.q != null) t.append(' 전세가율은 ', b(s.L.q.toFixed(1) + '%'), '예요.');
+  const zs = DATA[reg].filter((r) => r.z);
+  if (zs.length) {
+    const z = zs[zs.length - 1], due = (META.prov_due || {})[z.m];
+    t.append(' ', b(F.mon(z.m)), ' 잠정치는 ', b(F.idx(z.i)), `(전월 대비 ${F.pct(pct(z.i, (DATA[reg].filter((r) => r.m < z.m).pop() || z).i))})로, 지금까지 신고된 `, b(F.int(z.t)), '건으로 계산했어요' + (due ? ` — ${+due.slice(5, 7)}월 ${+due.slice(8, 10)}일 신고 마감 뒤 확정돼요.` : '.'));
+  }
   $('f-final').textContent = F.mon(META.final);
   $('f-built').textContent = META.built;
 }
@@ -230,12 +236,12 @@ function drawTable() {
 }
 
 function candles(rows, mode) {
-  if (mode === 'month') return rows.map((d, i) => { const o = i ? rows[i - 1].i : d.i; return { label: d.m, o, c: d.i, h: Math.max(o, d.i), l: Math.min(o, d.i), t: d.t, v: d.v, n: 1, j: d.j, q: d.q }; });
+  if (mode === 'month') return rows.map((d, i) => { const o = i ? rows[i - 1].i : d.i; return { label: d.m, o, c: d.i, h: Math.max(o, d.i), l: Math.min(o, d.i), t: d.t, v: d.v, n: 1, j: d.j, q: d.q, z: d.z }; });
   const out = []; let prev = null;
   for (const d of rows) {
     const y = d.m.slice(0, 4); let b = out[out.length - 1];
     if (!b || b.label !== y) { const o = prev ?? d.i; b = { label: y, o, h: o, l: o, c: o, t: 0, v: 0, n: 0 }; out.push(b); }
-    b.h = Math.max(b.h, d.i); b.l = Math.min(b.l, d.i); b.c = d.i; b.t += d.t; b.v += d.v; b.n += 1; prev = d.i; b.j = d.j; b.q = d.q;
+    b.h = Math.max(b.h, d.i); b.l = Math.min(b.l, d.i); b.c = d.i; b.t += d.t; b.v += d.v; b.n += 1; prev = d.i; b.j = d.j; b.q = d.q; if (d.z) b.z = 1;
   }
   return out;
 }
@@ -284,18 +290,31 @@ function draw() {
   svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(fx).tickSizeOuter(0))
     .call((g) => g.selectAll('line,.domain').style('stroke', mute));
   const bars = svg.append('g').selectAll('rect').data(pts).join('rect').attr('x', (d) => x(key(d))).attr('width', bw)
-    .attr('y', (d) => yV(d.t)).attr('height', (d) => yV(0) - yV(d.t)).style('fill', soft);
+    .attr('y', (d) => yV(d.t)).attr('height', (d) => yV(0) - yV(d.t)).style('fill', (d) => (d.z ? 'none' : soft))
+    .style('stroke', (d) => (d.z ? mute : 'none')).attr('stroke-dasharray', '2 2');
+  const hasZ = pts.some((d) => d.z); $('lg-z').hidden = !hasZ;
+  const fin = pts.filter((d) => !d.z), zline = hasZ ? pts.slice(Math.max(0, pts.findIndex((d) => d.z) - 1)) : [];
   if (kind === 'line') {
-    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', ink).attr('stroke-width', 2).attr('d', d3.line().x(cx).y((d) => yI(d.i)));
+    svg.append('path').datum(fin).attr('fill', 'none').style('stroke', ink).attr('stroke-width', 2).attr('d', d3.line().x(cx).y((d) => yI(d.i)));
+    if (hasZ) {
+      svg.append('path').datum(zline).attr('fill', 'none').style('stroke', ink).attr('stroke-width', 2).attr('stroke-dasharray', '4 3').attr('d', d3.line().x(cx).y((d) => yI(d.i)));
+      svg.append('g').selectAll('circle').data(pts.filter((d) => d.z)).join('circle').attr('cx', cx).attr('cy', (d) => yI(d.i)).attr('r', 3.5)
+        .style('fill', css('--bg')).style('stroke', ink).attr('stroke-width', 1.5);
+    }
   } else {
     const g = svg.append('g'), col = (d) => (d.c >= d.o ? up : dn);
-    g.selectAll('line').data(pts).join('line').attr('x1', cx).attr('x2', cx).attr('y1', (d) => yI(d.h)).attr('y2', (d) => yI(d.l)).style('stroke', col);
+    g.selectAll('line').data(pts).join('line').attr('x1', cx).attr('x2', cx).attr('y1', (d) => yI(d.h)).attr('y2', (d) => yI(d.l)).style('stroke', col)
+      .attr('stroke-dasharray', (d) => (d.z ? '2 2' : null));
     g.selectAll('rect').data(pts).join('rect').attr('x', (d) => x(key(d))).attr('width', bw)
-      .attr('y', (d) => yI(Math.max(d.o, d.c))).attr('height', (d) => Math.max(1, Math.abs(yI(d.o) - yI(d.c)))).style('fill', col);
+      .attr('y', (d) => yI(Math.max(d.o, d.c))).attr('height', (d) => Math.max(1, Math.abs(yI(d.o) - yI(d.c))))
+      .style('fill', (d) => (d.z ? css('--bg') : col(d))).style('stroke', (d) => (d.z ? col(d) : 'none')).attr('stroke-width', 1.5).attr('stroke-dasharray', (d) => (d.z ? '3 2' : null));
   }
   if (showJ) {
-    svg.append('path').datum(pts.filter((d) => d.j != null)).attr('fill', 'none').style('stroke', css('--jl')).attr('stroke-width', 1.8)
+    const jp = pts.filter((d) => d.j != null), jz = jp.findIndex((d) => d.z);
+    svg.append('path').datum(jz < 0 ? jp : jp.slice(0, jz)).attr('fill', 'none').style('stroke', css('--jl')).attr('stroke-width', 1.8)
       .attr('stroke-dasharray', '5 3').attr('d', d3.line().x(cx).y((d) => yI(d.j)));
+    if (jz > 0) svg.append('path').datum(jp.slice(jz - 1)).attr('fill', 'none').style('stroke', css('--jl')).attr('stroke-width', 1.8).attr('opacity', 0.45)
+      .attr('stroke-dasharray', '2 3').attr('d', d3.line().x(cx).y((d) => yI(d.j)));
   }
   let yR = null;
   if (showR) {
@@ -304,15 +323,18 @@ function draw() {
       yR = d3.scaleLinear().domain(d3.extent(rp, (d) => d.q)).nice().range([m.t + idxH, m.t]);
       svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yR).ticks(narrow ? 4 : 5).tickFormat((v) => v + '%'))
         .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').remove());
-      svg.append('path').datum(rp).attr('fill', 'none').style('stroke', css('--jr')).attr('stroke-width', 1.6).attr('d', d3.line().x(cx).y((d) => yR(d.q)));
+      const rz = rp.findIndex((d) => d.z);
+      svg.append('path').datum(rz < 0 ? rp : rp.slice(0, rz)).attr('fill', 'none').style('stroke', css('--jr')).attr('stroke-width', 1.6).attr('d', d3.line().x(cx).y((d) => yR(d.q)));
+      if (rz > 0) svg.append('path').datum(rp.slice(rz - 1)).attr('fill', 'none').style('stroke', css('--jr')).attr('stroke-width', 1.6).attr('stroke-dasharray', '4 3')
+        .attr('d', d3.line().x(cx).y((d) => yR(d.q)));
     }
   }
   const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', ink).attr('stroke-width', 1).style('display', 'none');
   const dot = svg.append('circle').attr('r', 4).style('fill', ink).style('display', 'none');
-  const head = (d) => (kind === 'year' ? d.label + '년' + (d.n < 12 ? ` (${d.n}개월)` : '') : F.mon(key(d)));
+  const head = (d) => (kind === 'year' ? d.label + '년' + (d.n < 12 ? ` (${d.n}개월)` : '') : F.mon(key(d))) + (d.z ? ' 잠정' : '');
   const extra = (d) => [...(showJ && d.j != null ? [['전세', F.idx(d.j)]] : []), ...(showR && d.q != null ? [['전세가율', d.q.toFixed(1) + '%']] : [])];
   const lines = (d) => (kind === 'line'
-    ? [['지수', F.idx(d.i) + (d.mom == null ? '' : ' (' + F.pct(d.mom) + ')')], ['거래량', F.int(d.t) + '건'], ['거래대금', d.v.toFixed(2) + '조 원']]
+    ? [['지수', F.idx(d.i) + (d.mom == null ? '' : ' (' + F.pct(d.mom) + ')')], ['거래량', F.int(d.t) + '건' + (d.z ? ' (신고 중)' : '')], ['거래대금', d.v.toFixed(2) + '조 원']]
     : [['시', F.idx(d.o)], ['고', F.idx(d.h)], ['저', F.idx(d.l)], ['종', F.idx(d.c) + ' (' + F.pct(pct(d.c, d.o)) + ')'], ['거래량', F.int(d.t) + '건']]).concat(extra(d));
   const pick = (d, ev) => {
     guide.attr('x1', cx(d)).attr('x2', cx(d)).style('display', ev ? null : 'none');
@@ -420,7 +442,7 @@ function drawPick() {
 }
 function combine(parts) {
   const L = parts.map((k) => new Map(DATA[k].map((d) => [d.m, d])));
-  const months = [...new Set(parts.flatMap((k) => DATA[k].map((d) => d.m)))].sort();
+  const months = DATA[parts[0]].map((d) => d.m).filter((m) => L.every((x) => x.has(m)));  // 모든 지역에 있는 달만(잠정 달 포함)
   const SE = new Map((DATA['서울'] || []).map((d) => [d.m, d]));
   const out = []; let raw = 100, jraw = null;
   months.forEach((m, n) => {
@@ -433,6 +455,7 @@ function combine(parts) {
       raw *= w > 0 ? s / w : k ? s0 / k : 1;
     }
     const rec = { r: '', m, raw, t, v, c, p: ar > 0 ? c / ar : null, q: qok && c > 0 ? qc / c : null };
+    if (cur.some((d) => d && d.z)) rec.z = 1;
     if (rec.q != null && cur.every((d) => d && d.j != null)) {  // 전세: 전월 전세 시가총액(≈전세가율×시가총액) 가중
       if (jraw == null) jraw = 1;
       else { let w = 0, s = 0; cur.forEach((d, i) => { const p = prv[i]; if (!p || p.j == null || !(p.j > 0)) return; const wt = (p.q || 0) * p.c; w += wt; s += wt * d.j / p.j; }); jraw *= w > 0 ? s / w : 1; }
