@@ -1,5 +1,5 @@
 // 오프라인 캐시: 라이브러리·아이콘은 캐시 우선, 화면·자료(data/)는 네트워크 우선(실패하면 마지막 것). 캐시 정리는 apt-index- 것만(같은 주소의 말문 앱 캐시는 건드리지 않음)
-const CACHE = 'apt-index-v8';
+const CACHE = 'apt-index-v9';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png',
   'data/meta.json', 'data/series.json', 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'];
 self.addEventListener('install', (e) => {
