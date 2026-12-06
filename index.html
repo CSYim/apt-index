@@ -100,7 +100,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--up);outline-of
   </div>
   <div class="read num" id="read"></div>
   <div class="fig" id="fig" role="img" aria-label="지수와 거래량 차트"></div>
-  <div class="legend"><span id="lg-line"><i style="background:var(--ink)"></i>지수 (2006년 1월 = 100)</span><span id="lg-candle" hidden><i style="background:var(--up)"></i>상승 <i style="background:var(--dn)"></i>하락</span><span><i style="background:var(--soft)"></i>거래량 (건)</span><span id="lg-j" hidden><i style="background:var(--jl)"></i>전세가 (매매와 같은 눈금)</span><span id="lg-r" hidden><i style="background:var(--jr)"></i>전세가율 (오른쪽 %)</span></div>
+  <div class="legend"><span id="lg-line"><i style="background:var(--ink)"></i>지수 (서울 2006년 1월 = 100)</span><span id="lg-candle" hidden><i style="background:var(--up)"></i>상승 <i style="background:var(--dn)"></i>하락</span><span><i style="background:var(--soft)"></i>거래량 (건)</span><span id="lg-j" hidden><i style="background:var(--jl)"></i>전세가 (매매와 같은 눈금)</span><span id="lg-r" hidden><i style="background:var(--jr)"></i>전세가율 (오른쪽 %)</span></div>
 </section>
 
 <style>
@@ -134,6 +134,7 @@ details ul{padding-left:18px;margin:0}
       <li>자료: 국토교통부 아파트 매매 실거래가(2006년 1월부터, 해제된 거래 제외)와 K-apt(공동주택관리정보시스템)의 단지별 면적 구간 세대수.</li>
       <li>가격 변화: 같은 단지·같은 평형의 연이은 두 거래를 짝지어 월별 가격 변화를 구해요. 층에 따른 가격 차이는 보정하고 직거래와 토지임대부 거래는 빼요. 연쇄 방식이라 새 자료가 들어와도 지난 값이 다시 계산되지 않아요.</li>
       <li>시가총액 가중: 시군구 × 크기(전용 85㎡ 이하·초과) 묶음의 전월 시가총액 비중으로 묶음별 가격 변화를 더해요. 시가총액은 세대수 × 대표 면적 × ㎡당 가격이고, K-apt에 없는 소규모·멸실 단지는 같은 지역의 거래 회전율로 세대수를 추정해요. 거래가 적은 달은 시군구 → 시도 → 전국 흐름 쪽으로 끌어당겨 안정시켜요.</li>
+      <li>기준: 서울 2006년 1월 = 100. 다른 지역은 2006년 1월 ㎡당 가격(시가총액 ÷ 전용면적 합)이 서울의 몇 %였는지에서 출발해, 지역끼리 같은 눈금으로 비교할 수 있어요. 지수는 같은 집의 가격 변화를 따라가므로, 새 아파트가 많이 들어선 지역은 지금 값의 차이가 실제 평균 ㎡당 가격 차이보다 크게 보일 수 있어요.</li>
       <li>거래량: 해제된 거래를 뺀 매매 건수(직거래 포함), 거래대금은 그 합계예요.</li>
       <li>봉: 월봉은 전월 값에서 그달 값까지, 연봉은 그해 월별 값의 처음·최고·최저·마지막이에요. 한 달에 값이 하나라 월봉에는 꼬리가 없어요.</li>
       <li>전세: 순수 전세 계약(월세 0)만 쓰고, 2021년 6월 이후 갱신 계약(5% 상한)은 빼요. 같은 단지·평형의 연이은 전세 계약으로 전세 시가총액 가중 지수를 만들고, 첫 달(2011년 1월)을 그달 매매 지수 × 전세가율에서 시작해 매매 선과 같은 눈금에 그려요. 전세가율은 같은 단지·평형의 전세 시가총액 ÷ 매매 시가총액이에요.</li>
@@ -178,7 +179,7 @@ function drawHead() {
   $('k-value').textContent = s.L.v.toFixed(1) + '조 원';
   const t = $('take'); t.replaceChildren();
   const b = (x) => { const e = document.createElement('b'); e.textContent = x; return e; };
-  t.append('확정된 마지막 달인 ', b(F.mon(s.L.m)), ` ${city} 아파트 지수는 `, b(F.idx(s.L.i)), '(2006년 1월 = 100), 1년 전 대비 ', b(F.pct(s.yoy)), '예요. ');
+  t.append('확정된 마지막 달인 ', b(F.mon(s.L.m)), ` ${city} 아파트 지수는 `, b(F.idx(s.L.i)), '(서울 2006년 1월 = 100), 1년 전 대비 ', b(F.pct(s.yoy)), '예요. ');
   if (s.fromPk >= 0) t.append('역대 최고치를 새로 썼어요. ');
   else t.append('역대 최고치(', b(F.mon(s.pk.m)), ')보다 ', b(F.pct(s.fromPk)), ' 아래예요. ');
   t.append('그달 거래는 ', b(F.int(s.L.t)), '건이에요.');
