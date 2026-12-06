@@ -971,7 +971,7 @@ function whWorker(){
   const w=new Worker('asr-worker.js',{type:'module'});
   w.onmessage=e=>{
     const d=e.data||{};
-    if(d.type==='progress'){WH.prog[d.file]=[d.loaded,d.total];let a=0,b=0;for(const k in WH.prog){a+=WH.prog[k][0];b+=WH.prog[k][1]}if(WH.waiting)whMsg('음성 인식 준비 중… '+Math.round(a/b*100)+'% (처음 한 번만 받아요)');return}
+    if(d.type==='progress'){WH.prog[d.file]=[d.loaded,d.total];let a=0,b=0;for(const k in WH.prog){a+=WH.prog[k][0];b+=WH.prog[k][1]}if(WH.waiting)whMsg('음성 인식 준비 중… '+Math.round(a/b*100)+'% (처음 한 번만, 약 80MB)');return}
     const cb=WH.cb[d.id];if(!cb)return;delete WH.cb[d.id];
     if(d.type==='error')cb.no(new Error(d.error));else cb.ok(d);
   };
@@ -987,7 +987,7 @@ function whLoad(){
   WH.ready.catch(()=>{WH.ready=null});
   return WH.ready;
 }
-function whRun(pcm){return whCall({type:'run',pcm},[pcm.buffer]).then(d=>whClean(d.text))}
+function whRun(pcm,kind){return whCall({type:'run',kind:kind||'final',pcm},[pcm.buffer]).then(d=>d.type==='skip'?null:whClean(d.text))}
 function whPrime(){
   const AC=window.AudioContext||window.webkitAudioContext;
   try{if(!WH.ctx)WH.ctx=new AC();if(WH.ctx.state!=='running')WH.ctx.resume().catch(()=>{})}catch(e){}
@@ -1038,7 +1038,7 @@ function whRecStart(tick){
     if(r.heard&&WH.asr&&!WH.busy&&WH.ctx&&r.pcm.length&&now-r.lastPartial>500&&r.secs<14){
       WH.busy=true;r.lastPartial=now;
       const p=whFlat(r.pcm.slice(),WH.ctx.sampleRate);whGain(p);
-      whRun(p).then(t=>{if(WH.rec===r){r.partial=t;if(r.onPartial)r.onPartial(r)}}).catch(()=>{}).then(()=>{WH.busy=false});
+      whRun(p,'partial').then(t=>{if(t!=null&&WH.rec===r){r.partial=t;if(r.onPartial)r.onPartial(r)}}).catch(()=>{}).then(()=>{WH.busy=false});
     }
     if(r.tick)r.tick(r);
   },100);
@@ -1084,8 +1084,12 @@ async function whRecTake(){
 }
 async function whText(pcm){
   if(!pcm)return '';
-  WH.waiting=true;if(!WH.asr)whMsg('음성 인식 준비 중… (처음 한 번만 받아요)');else whMsg('알아듣는 중…');
-  try{await whLoad();const t0=Date.now();while(WH.busy&&Date.now()-t0<5000)await new Promise(r=>setTimeout(r,50));WH.busy=true;try{return await whRun(pcm)}finally{WH.busy=false}}
+  WH.waiting=true;if(!WH.asr)whMsg('음성 인식 준비 중… (처음 한 번만, 약 80MB)');else whMsg('알아듣는 중…');
+  try{
+    await whLoad();
+    /* the worker runs this before any waiting caption; one retry covers a passing hiccup */
+    try{return (await whRun(pcm.slice(0)))||''}catch(e){await new Promise(r=>setTimeout(r,300));return (await whRun(pcm))||''}
+  }
   finally{WH.waiting=false}
 }
 let DICT=null,micMode=whOk()?'whisper':SR?'native':'none',LANG_EN=true;
@@ -1288,7 +1292,7 @@ function renderToday(){
     cells+='<i class="'+lv+(k===tk()?' td':'')+'" title="'+k+' · '+c+'개"></i>';
   }
   const opt=(cur,v,lab,act)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+lab+'</button>';
-  const micTxt=micMode==='whisper'?'말하기 채점은 폰 안에서 음성을 알아들어요. 처음 쓸 때 인식 모델(약 40MB)을 한 번 받아요.':micMode==='none'?'이 브라우저에서는 음성 인식이 안 돼요. 소리 내어 말한 뒤 스스로 확인하는 방식으로 진행돼요.':'말하기 채점을 쓸 수 있어요. 처음에 마이크 허용을 눌러 주세요.';
+  const micTxt=micMode==='whisper'?'말하기 채점은 폰 안에서 음성을 알아들어요. 처음 쓸 때 인식 모델(약 80MB)을 한 번 받아요. 와이파이에서 받으면 좋아요.':micMode==='none'?'이 브라우저에서는 음성 인식이 안 돼요. 소리 내어 말한 뒤 스스로 확인하는 방식으로 진행돼요.':'말하기 채점을 쓸 수 있어요. 처음에 마이크 허용을 눌러 주세요.';
   $('#v-today').innerHTML=
    '<div class="hero"><div class="bub"><div class="hlab"><span>오늘의 한 마디</span><span class="streak">'+(st?'연속 '+st+'일':'오늘 첫 학습')+'</span></div>'+
    '<p class="hen">'+hl(hero.en,hero.key)+'</p><p class="hko">'+roleHtml(tr,hero)+' '+esc(hero.ko)+'</p>'+
