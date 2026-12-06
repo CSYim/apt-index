@@ -375,6 +375,6 @@ Promise.all([fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()
   .catch(() => { $('take').textContent = '자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; });
 }
 </script>
-<script>if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }</script>
+<script>if ('serviceWorker' in navigator) { try { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } }); navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {}); } catch (e) {} }</script>
 </body>
 </html>
