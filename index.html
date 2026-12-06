@@ -63,6 +63,17 @@ h1{font:800 clamp(28px,5vw,46px)/1.08 "Noto Sans KR",sans-serif;letter-spacing:-
 .pick{display:flex;gap:8px;flex:1 1 100%;max-width:520px}
 .pick select{flex:1 1 0;min-width:0}
 .pick select#sub{flex-grow:1.4}
+.pk{border:1px solid var(--ink);padding:12px;margin:0 0 12px;max-width:520px}
+.pk h3{font:700 15px "Noto Sans KR",sans-serif;margin:0 0 2px}
+.pk p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.pk .lst{max-height:320px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+.pk label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;cursor:pointer}
+.pk label.all{grid-column:1/-1;font-weight:700}
+.pk input{width:18px;height:18px;accent-color:var(--ink)}
+.pk .chosen{font-size:13px;margin:8px 0;min-height:18px}
+.pk .btns{display:flex;gap:8px}
+.pk .btns button{font:600 14px "Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.pk .btns button.go{background:var(--ink);color:var(--bg)}
 select{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0;padding:8px 32px 8px 10px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .seg{display:inline-flex;border:1px solid var(--ink)}
 .seg button{font:600 14px "Noto Sans KR",sans-serif;min-height:44px;min-width:44px;padding:0 12px;background:var(--bg);color:var(--ink);border:0;border-left:1px solid var(--line);cursor:pointer}
@@ -98,6 +109,13 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--up);outline-of
       <button type="button" data-period="36" aria-pressed="false">3년</button>
       <button type="button" data-period="12" aria-pressed="false">1년</button>
     </div>
+  </div>
+  <div class="pk" id="pk" hidden>
+    <h3>여러 지역 묶어 보기</h3>
+    <p>고른 지역을 시가총액 가중으로 묶어 하나의 지수로 봐요. 위에서 도시를 바꾸면 다른 도시 지역도 더 고를 수 있어요.</p>
+    <div class="lst" id="pk-list"></div>
+    <div class="chosen" id="pk-chosen"></div>
+    <div class="btns"><button type="button" class="go" id="pk-go">묶어 보기</button><button type="button" id="pk-clear">모두 해제</button><button type="button" id="pk-close">닫기</button></div>
   </div>
   <div class="read num" id="read"></div>
   <div class="fig" id="fig" role="img" aria-label="지수와 거래량 차트"></div>
@@ -136,6 +154,7 @@ details ul{padding-left:18px;margin:0}
       <li>가격 변화: 같은 단지·같은 평형의 연이은 두 거래를 짝지어 월별 가격 변화를 구해요. 층에 따른 가격 차이는 보정하고 직거래와 토지임대부 거래는 빼요. 연쇄 방식이라 새 자료가 들어와도 지난 값이 다시 계산되지 않아요.</li>
       <li>시가총액 가중: 시군구 × 크기(전용 85㎡ 이하·초과) 묶음의 전월 시가총액 비중으로 묶음별 가격 변화를 더해요. 시가총액은 세대수 × 대표 면적 × ㎡당 가격이고, K-apt에 없는 소규모·멸실 단지는 같은 지역의 거래 회전율로 세대수를 추정해요. 거래가 적은 달은 시군구 → 시도 → 전국 흐름 쪽으로 끌어당겨 안정시켜요.</li>
       <li>기준: 서울 2006년 1월 = 100. 다른 지역은 2006년 1월 ㎡당 가격(시가총액 ÷ 전용면적 합)이 서울의 몇 %였는지에서 출발해, 지역끼리 같은 눈금으로 비교할 수 있어요. 지수는 같은 집의 가격 변화를 따라가므로, 새 아파트가 많이 들어선 지역은 지금 값의 차이가 실제 평균 ㎡당 가격 차이보다 크게 보일 수 있어요.</li>
+      <li>여러 지역 묶어 보기: 고른 지역들의 월간 변화를 전월 시가총액 비중으로 가중해 이어 붙여요(시 전체·도 전체 지수와 같은 방식). 고른 묶음은 이 기기에 기억돼요.</li>
       <li>평균 시세: 그달 시가총액 ÷ 전용면적 합을 전용 3.3㎡(1평)당으로 바꾼 값이에요. 거래된 집만이 아니라 그 지역 아파트 전체의 추정 시세 평균이라, 새 아파트가 들어서면 함께 올라가요.</li>
       <li>거래량: 해제된 거래를 뺀 매매 건수(직거래 포함), 거래대금은 그 합계예요.</li>
       <li>봉: 월봉은 전월 값에서 그달 값까지, 연봉은 그해 월별 값의 처음·최고·최저·마지막이에요. 한 달에 값이 하나라 월봉에는 꼬리가 없어요.</li>
@@ -169,7 +188,7 @@ function summary(rows) {
 
 const groupOf = (r) => { for (const g of META.groups) if (g.name === r || g.items.some((x) => x[0] === r)) return g.name; return META.groups[0].name; };
 function drawHead() {
-  const reg = S.region, city = reg === S.city || reg.startsWith(S.city + ' ') ? reg : S.city + ' ' + reg;
+  const reg = S.region, city = COMBO && reg === COMBO.key ? reg.replace('묶음: ', '') + ' 묶음' : reg === S.city || reg.startsWith(S.city + ' ') ? reg : S.city + ' ' + reg;
   const s = summary(DATA[reg]);
   $('k-month').textContent = '(' + F.mon(s.L.m) + ')';
   $('k-index').textContent = F.idx(s.L.i);
@@ -195,7 +214,7 @@ function drawHead() {
 
 function drawTable() {
   const g = META.groups.find((x) => x.name === S.city);
-  let kids = (g ? g.items.map((x) => x[0]) : []).filter((r) => DATA[r]);
+  let kids = (g ? g.items.filter((x) => !x[2]).map((x) => x[0]) : []).filter((r) => DATA[r]);
   if (kids.length < 2) { kids = META.groups.map((x) => x.name).filter((r) => DATA[r]); $('t-title').textContent = '도시별 현황'; }
   else $('t-title').textContent = S.city === '서울' ? '서울 구별 현황' : `${S.city} 시군구별 현황`;
   let tot = 0;
@@ -347,19 +366,109 @@ function fillSub() {
   const items = (g ? g.items : []).filter(([v]) => DATA[v]);
   sub.replaceChildren(new Option('전체', S.city));
   for (const [v, t] of items) sub.appendChild(new Option(t, v));
-  sub.hidden = !items.length;
+  if (COMBO) sub.appendChild(new Option(COMBO.key, COMBO.key));
+  if (items.length || COMBO) sub.appendChild(new Option('＋ 여러 지역 묶어 보기…', '__pick'));
+  sub.hidden = !items.length && !COMBO;
 }
 function setRegion(r) {
   S.region = r;
-  const c = groupOf(r);
-  if (c !== S.city) { S.city = c; fillSub(); drawTable(); }
+  const c = COMBO && r === COMBO.key ? S.city : groupOf(r);
+  if (c !== S.city) { S.city = c; fillSub(); drawTable(); if (!$('pk').hidden) drawPick(); }
   drawHead();
   $('city').value = S.city; $('sub').value = r;
   $('jseg').hidden = !DATA[r].some((d) => d.j != null);  // 전세 자료가 아직 없는 지역은 전세 버튼 숨김
   draw();
 }
 $('city').addEventListener('change', (e) => setRegion(e.target.value));
-$('sub').addEventListener('change', (e) => setRegion(e.target.value));
+$('sub').addEventListener('change', (e) => {
+  if (e.target.value !== '__pick') return setRegion(e.target.value);
+  e.target.value = S.region;
+  PICK.clear();
+  if (COMBO && S.region === COMBO.key) COMBO.parts.forEach((x) => PICK.add(x));
+  else if (S.region !== S.city) bases(S.region).forEach((x) => PICK.add(x));
+  $('pk').hidden = false; drawPick();
+});
+
+// ── 여러 지역 묶어 보기: 고른 기본 지역(구·군, 구가 없는 시)을 전월 시가총액 가중으로 묶어 새 지수를 만듦
+const PICK = new Set(); let COMBO = null;
+const LABEL = {};
+function bases(v) {  // 항목 하나 → 기본 지역 목록(시 전체는 그 구들, 도시는 그 도시의 기본 지역)
+  const g = META.groups.find((x) => x.name === v);
+  if (g) return g.items.length ? g.items.filter((x) => !x[2]).map((x) => x[0]).filter((r) => DATA[r]) : [v];
+  for (const gg of META.groups) { const it = gg.items.find((x) => x[0] === v); if (it) return it[2] ? it[2].filter((r) => DATA[r]) : [v]; }
+  return [v];
+}
+function drawPick() {
+  const list = $('pk-list'); list.replaceChildren();
+  const g = META.groups.find((x) => x.name === S.city);
+  const box = (v, text, cls) => {
+    const b = bases(v), on = b.length && b.every((x) => PICK.has(x));
+    const lb = document.createElement('label'); if (cls) lb.className = cls;
+    const ip = document.createElement('input'); ip.type = 'checkbox'; ip.checked = on;
+    ip.addEventListener('change', () => { b.forEach((x) => (on ? PICK.delete(x) : PICK.add(x))); drawPick(); });
+    lb.append(ip, text); list.appendChild(lb);
+  };
+  if (S.city === '수도권' || S.city === '전국') {
+    const p = document.createElement('p'); p.textContent = '수도권·전국은 묶음에 넣을 수 없어요. 위에서 도시를 골라 주세요.'; list.appendChild(p);
+  } else if (g && g.items.length) {
+    box(S.city, S.city + ' 전체', 'all');
+    for (const [v, t] of g.items) if (DATA[v]) box(v, t);
+  } else box(S.city, S.city + ' 전체', 'all');
+  const names = [...PICK].map((x) => LABEL[x] || x);
+  $('pk-chosen').textContent = names.length ? `고른 곳 ${names.length}개: ${names.join(' · ')}` : '아직 고른 곳이 없어요.';
+  $('pk-go').disabled = !names.length;
+}
+function combine(parts) {
+  const L = parts.map((k) => new Map(DATA[k].map((d) => [d.m, d])));
+  const months = [...new Set(parts.flatMap((k) => DATA[k].map((d) => d.m)))].sort();
+  const SE = new Map((DATA['서울'] || []).map((d) => [d.m, d]));
+  const out = []; let raw = 100, jraw = null;
+  months.forEach((m, n) => {
+    const cur = L.map((x) => x.get(m)), prv = n ? L.map((x) => x.get(months[n - 1])) : [];
+    let t = 0, v = 0, c = 0, ar = 0, qc = 0, qok = true;
+    for (const d of cur) { if (!d) { qok = false; continue; } t += d.t; v += d.v; c += d.c; if (d.p) ar += d.c / d.p; if (d.q != null) qc += d.q * d.c; else qok = false; }
+    if (n) {  // 매매: 전월 시가총액 가중 평균 변화율
+      let w = 0, s = 0, k = 0, s0 = 0;
+      cur.forEach((d, i) => { const p = prv[i]; if (!d || !p || !(p.i > 0)) return; const r = d.i / p.i; k++; s0 += r; if (p.c > 0) { w += p.c; s += p.c * r; } });
+      raw *= w > 0 ? s / w : k ? s0 / k : 1;
+    }
+    const rec = { r: '', m, raw, t, v, c, p: ar > 0 ? c / ar : null, q: qok && c > 0 ? qc / c : null };
+    if (rec.q != null && cur.every((d) => d && d.j != null)) {  // 전세: 전월 전세 시가총액(≈전세가율×시가총액) 가중
+      if (jraw == null) jraw = 1;
+      else { let w = 0, s = 0; cur.forEach((d, i) => { const p = prv[i]; if (!p || p.j == null || !(p.j > 0)) return; const wt = (p.q || 0) * p.c; w += wt; s += wt * d.j / p.j; }); jraw *= w > 0 ? s / w : 1; }
+      rec.jraw = jraw;
+    }
+    out.push(rec);
+  });
+  // 눈금: 처음으로 ㎡당 가격이 잡히는 달에 서울 대비 ㎡당 가격 비율로 맞춤(다른 지역과 같은 방식)
+  const a = out.find((d) => d.p && SE.get(d.m) && SE.get(d.m).p);
+  const f = a ? SE.get(a.m).i * (a.p / SE.get(a.m).p) / a.raw : 1;
+  const j0 = out.find((d) => d.jraw != null), jb = j0 ? j0.raw * f * (j0.q / 100) : null;  // 전세 첫 달 = 매매 지수 × 전세가율
+  for (const d of out) {
+    d.i = d.raw * f;
+    if (d.jraw != null) d.j = jb * d.jraw;
+    delete d.raw; delete d.jraw; if (d.p == null) delete d.p; if (d.q == null) delete d.q;
+  }
+  return out;
+}
+function makeCombo(parts, go) {
+  const names = parts.map((x) => LABEL[x] || x);
+  const key = '묶음: ' + (names.length <= 3 ? names.join('·') : names.slice(0, 2).join('·') + ` 외 ${names.length - 2}곳`);
+  if (COMBO && DATA[COMBO.key]) delete DATA[COMBO.key];
+  COMBO = { key, parts }; DATA[key] = combine(parts);
+  try { localStorage.setItem('aptidx-combo', JSON.stringify(parts)); } catch (e) {}
+  fillSub();
+  if (go) setRegion(key);
+}
+$('pk-go').addEventListener('click', () => {
+  const parts = [...PICK];
+  if (!parts.length) return;
+  $('pk').hidden = true;
+  if (parts.length === 1) return setRegion(parts[0]);
+  makeCombo(parts, true);
+});
+$('pk-clear').addEventListener('click', () => { PICK.clear(); drawPick(); });
+$('pk-close').addEventListener('click', () => { $('pk').hidden = true; });
 const ro = new ResizeObserver(() => { if (META) draw(); }); ro.observe($('fig'));
 
 Promise.all([fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('data/series.json', { cache: 'no-cache' }).then((r) => r.json())])
@@ -368,7 +477,9 @@ Promise.all([fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()
     for (const r of recs) (DATA[r.r] = DATA[r.r] || []).push(r);
     for (const k in DATA) DATA[k].sort((a, b) => (a.m < b.m ? -1 : 1));
     for (const g of META.groups) if (DATA[g.name]) $('city').appendChild(new Option(g.name, g.name));
+    for (const g of META.groups) { LABEL[g.name] = g.name; for (const [v, t] of g.items) LABEL[v] = v.includes(' ') ? v : t; }
     S.region = S.city = META.default || META.groups[0].name;
+    try { const pc = JSON.parse(localStorage.getItem('aptidx-combo') || 'null'); if (Array.isArray(pc) && pc.length > 1 && pc.every((x) => DATA[x])) makeCombo(pc, false); } catch (e) {}
     fillSub(); $('city').value = S.city; $('sub').value = S.region;
     $('jseg').hidden = !DATA[S.region].some((d) => d.j != null);
     drawHead(); drawTable(); draw();
