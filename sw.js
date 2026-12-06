@@ -1,5 +1,5 @@
 // 오프라인 캐시: 화면·라이브러리는 캐시 우선, 자료(data/)는 네트워크 우선(실패하면 마지막 자료)
-const CACHE = 'apt-index-v5';
+const CACHE = 'apt-index-v6';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png',
   'data/meta.json', 'data/series.json', 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'];
 self.addEventListener('install', (e) => {

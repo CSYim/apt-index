@@ -38,13 +38,13 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 h1{font:800 clamp(28px,5vw,46px)/1.08 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:14px 0 6px;text-wrap:balance}
 .take{color:var(--mute);margin:0 0 18px;max-width:62ch}
 .take b{color:var(--ink);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .kpi{padding:12px 12px 12px 0}
 .kpi+.kpi{padding-left:12px;border-left:1px solid var(--line)}
 .kpi span{display:block;font-size:13px;color:var(--mute)}
 .kpi strong{display:block;font:800 clamp(24px,4.2vw,40px)/1.1 "Archivo","Noto Sans KR",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.kpi:nth-child(2),.kpi:nth-child(4){padding-left:0;border-left:0}.kpi:nth-child(n+2){border-top:1px solid var(--line)}}
 </style>
 <header class="band top" id="top">
   <h1>아파트 실거래가 지수</h1>
@@ -52,6 +52,7 @@ h1{font:800 clamp(28px,5vw,46px)/1.08 "Noto Sans KR",sans-serif;letter-spacing:-
   <div class="kpis">
     <div class="kpi"><span>지수 <b id="k-month"></b></span><strong class="num" id="k-index">—</strong><em>전월 대비 <b class="num" id="k-mom">—</b></em></div>
     <div class="kpi"><span>1년 변화</span><strong class="num" id="k-yoy">—</strong><em>12개월 전 대비</em></div>
+    <div class="kpi"><span>평균 시세 (3.3㎡당)</span><strong class="num" id="k-ppm">—</strong><em id="k-ppm-sub">전용면적 기준</em></div>
     <div class="kpi"><span>거래량</span><strong class="num" id="k-trades">—</strong><em>1년 전 대비 <b class="num" id="k-tyoy">—</b></em></div>
     <div class="kpi"><span>시가총액</span><strong class="num" id="k-mcap">—</strong><em>그달 거래대금 <b class="num" id="k-value">—</b></em></div>
   </div>
@@ -135,6 +136,7 @@ details ul{padding-left:18px;margin:0}
       <li>가격 변화: 같은 단지·같은 평형의 연이은 두 거래를 짝지어 월별 가격 변화를 구해요. 층에 따른 가격 차이는 보정하고 직거래와 토지임대부 거래는 빼요. 연쇄 방식이라 새 자료가 들어와도 지난 값이 다시 계산되지 않아요.</li>
       <li>시가총액 가중: 시군구 × 크기(전용 85㎡ 이하·초과) 묶음의 전월 시가총액 비중으로 묶음별 가격 변화를 더해요. 시가총액은 세대수 × 대표 면적 × ㎡당 가격이고, K-apt에 없는 소규모·멸실 단지는 같은 지역의 거래 회전율로 세대수를 추정해요. 거래가 적은 달은 시군구 → 시도 → 전국 흐름 쪽으로 끌어당겨 안정시켜요.</li>
       <li>기준: 서울 2006년 1월 = 100. 다른 지역은 2006년 1월 ㎡당 가격(시가총액 ÷ 전용면적 합)이 서울의 몇 %였는지에서 출발해, 지역끼리 같은 눈금으로 비교할 수 있어요. 지수는 같은 집의 가격 변화를 따라가므로, 새 아파트가 많이 들어선 지역은 지금 값의 차이가 실제 평균 ㎡당 가격 차이보다 크게 보일 수 있어요.</li>
+      <li>평균 시세: 그달 시가총액 ÷ 전용면적 합을 전용 3.3㎡(1평)당으로 바꾼 값이에요. 거래된 집만이 아니라 그 지역 아파트 전체의 추정 시세 평균이라, 새 아파트가 들어서면 함께 올라가요.</li>
       <li>거래량: 해제된 거래를 뺀 매매 건수(직거래 포함), 거래대금은 그 합계예요.</li>
       <li>봉: 월봉은 전월 값에서 그달 값까지, 연봉은 그해 월별 값의 처음·최고·최저·마지막이에요. 한 달에 값이 하나라 월봉에는 꼬리가 없어요.</li>
       <li>전세: 순수 전세 계약(월세 0)만 쓰고, 2021년 6월 이후 갱신 계약(5% 상한)은 빼요. 같은 단지·평형의 연이은 전세 계약으로 전세 시가총액 가중 지수를 만들고, 첫 달(2011년 1월)을 그달 매매 지수 × 전세가율에서 시작해 매매 선과 같은 눈금에 그려요. 전세가율은 같은 단지·평형의 전세 시가총액 ÷ 매매 시가총액이에요.</li>
@@ -177,6 +179,9 @@ function drawHead() {
   $('k-tyoy').textContent = F.pct(s.tyoy);
   $('k-mcap').textContent = F.int(s.L.c) + '조';
   $('k-value').textContent = s.L.v.toFixed(1) + '조 원';
+  const pp = s.L.p != null ? s.L.p * 3.3058 : null, sl = DATA['서울'] && DATA['서울'][DATA['서울'].length - 1];
+  $('k-ppm').textContent = pp == null ? '—' : pp >= 10000 ? (pp / 10000).toFixed(2) + '억' : F.int(pp) + '만';
+  $('k-ppm-sub').textContent = city === '서울' || !sl || !sl.p || s.L.p == null ? '전용면적 기준' : `전용 기준 · 서울의 ${Math.round(s.L.p / sl.p * 100)}%`;
   const t = $('take'); t.replaceChildren();
   const b = (x) => { const e = document.createElement('b'); e.textContent = x; return e; };
   t.append('확정된 마지막 달인 ', b(F.mon(s.L.m)), ` ${city} 아파트 지수는 `, b(F.idx(s.L.i)), '(서울 2006년 1월 = 100), 1년 전 대비 ', b(F.pct(s.yoy)), '예요. ');
