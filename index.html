@@ -169,8 +169,8 @@ function summary(rows) {
 
 const groupOf = (r) => { for (const g of META.groups) if (g.name === r || g.items.some((x) => x[0] === r)) return g.name; return META.groups[0].name; };
 function drawHead() {
-  const city = S.city;
-  const s = summary(DATA[city]);
+  const reg = S.region, city = reg === S.city || reg.startsWith(S.city + ' ') ? reg : S.city + ' ' + reg;
+  const s = summary(DATA[reg]);
   $('k-month').textContent = '(' + F.mon(s.L.m) + ')';
   $('k-index').textContent = F.idx(s.L.i);
   $('k-mom').textContent = F.pct(s.mom);
@@ -181,7 +181,7 @@ function drawHead() {
   $('k-value').textContent = s.L.v.toFixed(1) + '조 원';
   const pp = s.L.p != null ? s.L.p * 3.3058 : null, sl = DATA['서울'] && DATA['서울'][DATA['서울'].length - 1];
   $('k-ppm').textContent = pp == null ? '—' : pp >= 10000 ? (pp / 10000).toFixed(2) + '억' : F.int(pp) + '만';
-  $('k-ppm-sub').textContent = city === '서울' || !sl || !sl.p || s.L.p == null ? '전용면적 기준' : `전용 기준 · 서울의 ${Math.round(s.L.p / sl.p * 100)}%`;
+  $('k-ppm-sub').textContent = reg === '서울' || !sl || !sl.p || s.L.p == null ? '전용면적 기준' : `전용 기준 · 서울의 ${Math.round(s.L.p / sl.p * 100)}%`;
   const t = $('take'); t.replaceChildren();
   const b = (x) => { const e = document.createElement('b'); e.textContent = x; return e; };
   t.append('확정된 마지막 달인 ', b(F.mon(s.L.m)), ` ${city} 아파트 지수는 `, b(F.idx(s.L.i)), '(서울 2006년 1월 = 100), 1년 전 대비 ', b(F.pct(s.yoy)), '예요. ');
@@ -352,7 +352,8 @@ function fillSub() {
 function setRegion(r) {
   S.region = r;
   const c = groupOf(r);
-  if (c !== S.city) { S.city = c; fillSub(); drawHead(); drawTable(); }
+  if (c !== S.city) { S.city = c; fillSub(); drawTable(); }
+  drawHead();
   $('city').value = S.city; $('sub').value = r;
   draw();
 }
