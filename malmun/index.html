@@ -50,6 +50,7 @@ mark{background:var(--mk);color:inherit;border-radius:6px;padding:0 .12em;-webki
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/></symbol>
 <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10.5L6 19.5V16H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.2h8M8 12.3h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 8.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -126,6 +127,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   <section id="v-today" class="view"></section>
   <section id="v-topics" class="view" hidden></section>
   <section id="v-shadow" class="view" hidden></section>
+  <section id="v-ai" class="view" hidden></section>
   <section id="v-note" class="view" hidden></section>
 </main>
 
@@ -178,6 +180,7 @@ input[type=search],.addf input{width:100%;font-size:16px;min-height:48px;border-
   <button type="button" data-tab="today" aria-current="page"><svg><use href="#i-sun"/></svg>오늘</button>
   <button type="button" data-tab="topics"><svg><use href="#i-grid"/></svg>주제별</button>
   <button type="button" data-tab="shadow"><svg><use href="#i-wave"/></svg>쉐도잉</button>
+  <button type="button" data-tab="ai"><svg><use href="#i-chat"/></svg>AI 대화</button>
   <button type="button" data-tab="note"><svg><use href="#i-book"/></svg>노트</button>
   <button type="button" data-act="dopen"><svg><use href="#i-car"/></svg>운전 모드</button>
 </nav>
@@ -225,6 +228,56 @@ input[type=search],.addf input{width:100%;font-size:16px;min-height:48px;border-
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{background:none;border:0;color:var(--bg);font-weight:800;text-decoration:underline;min-height:32px}
 </style>
+<style>
+#chat{position:fixed;inset:0;z-index:32;background:var(--bg);display:flex;flex-direction:column}
+#chat[hidden]{display:none}
+.ctop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px;max-width:720px;width:100%;margin:0 auto;border-bottom:1px solid var(--line)}
+.ctop b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clog{flex:1;overflow:auto;max-width:720px;width:100%;margin:0 auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;border-radius:22px;padding:12px 16px}
+.msg.ai{align-self:flex-start;background:var(--tint);border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--pri);color:var(--priInk);border-bottom-right-radius:6px}
+.msg .en,.fix .en{font-family:Nunito,"IBM Plex Sans KR",sans-serif;font-weight:800;font-size:19px;line-height:1.35;margin:0}
+.msg .ko,.fix .ko{color:var(--mute);font-size:14.5px;margin:4px 0 0}
+.mt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mt button{min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13.5px;padding:0 12px;display:inline-flex;align-items:center;gap:4px}
+.mt svg{width:18px;height:18px}
+.mt button.on{background:var(--pri);border-color:var(--pri);color:var(--priInk)}
+.fix{align-self:flex-end;width:min(92%,520px);background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--acc);border-radius:16px;padding:12px 14px}
+.fxl{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--acc)}
+.why{margin:6px 0 0;font-size:14.5px}
+.frep{margin:8px 0 0;font:800 16px/1.4 Nunito,"IBM Plex Sans KR",sans-serif;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fok{align-self:flex-end;font-size:13.5px;font-weight:700;color:var(--mute);display:flex;gap:8px;align-items:center}
+.fok button{border:0;background:none;color:var(--pri);font-weight:800;text-decoration:underline;min-height:36px}
+.typing{display:flex;gap:5px;padding:16px 18px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.cfoot{border-top:1px solid var(--line);background:var(--card);padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.cfoot[hidden]{display:none}
+.cfin{max-width:688px;margin:0 auto}
+.clive{min-height:24px;text-align:center;color:var(--mute);font-size:15px;margin:0 0 8px}
+.clive q{color:var(--ink);quotes:"“" "”"}
+.crow{display:flex;align-items:center;gap:12px}
+.crow .mic{width:66px;height:66px;flex:none}
+.crow .mic svg{width:30px;height:30px}
+.cform{flex:1;display:flex;gap:8px}
+.cform input{flex:1;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.csend{min-height:48px;border-radius:14px;border:0;background:var(--tint);font-weight:700;padding:0 14px}
+.csum h2{font-size:24px;margin:6px 0 4px}
+.csum .row{align-items:flex-start}
+.csum .was{margin:0 0 2px;color:var(--mute);font-size:14px;text-decoration:line-through}
+.csum .acts{margin-top:18px}
+</style>
+<div id="chat" hidden role="dialog" aria-modal="true" aria-label="AI 대화">
+  <div class="ctop"><button type="button" class="ib" data-act="cend" aria-label="대화 끝내기"><svg><use href="#i-x"/></svg></button><b id="cTitle"></b></div>
+  <div class="clog" id="clog" aria-live="polite"></div>
+  <div class="cfoot" id="cfoot"><div class="cfin">
+    <p class="clive" id="cLive"></p>
+    <div class="crow"><button type="button" class="mic" id="cMic" data-act="cmic" aria-label="말하기"><svg><use href="#i-mic"/></svg></button>
+    <form id="cform" class="cform"><input id="cin" autocomplete="off" autocapitalize="off" placeholder="또는 영어로 입력" aria-label="영어로 입력"><button type="submit" class="csend">보내기</button></form></div>
+  </div></div>
+</div>
 <div id="study" hidden role="dialog" aria-modal="true" aria-label="학습">
   <div class="sbar">
     <button type="button" class="ib" data-act="close" aria-label="학습 닫기"><svg><use href="#i-x"/></svg></button>
@@ -964,7 +1017,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
    apps, dictation turned off), so this is the default wherever the microphone and WebAssembly exist. */
 const WH={ready:null,asr:null,stream:null,ctx:null,src:null,node:null,rec:null,prog:{},worker:null,seq:0,cb:{},busy:false};
 const whOk=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.WebAssembly&&(window.AudioContext||window.webkitAudioContext));
-function whMsg(m){const el=SES?$('#said'):DR?$('#dLive'):null;if(el)el.textContent=m}
+function whMsg(m){const el=SES?$('#said'):DR?$('#dLive'):CH?$('#cLive'):null;if(el)el.textContent=m}
 /* Recognition runs in a separate worker (asr-worker.js) so captions never freeze the page. */
 function whWorker(){
   if(WH.worker)return WH.worker;
@@ -1209,7 +1262,7 @@ function scoreSpeech(en,said){
 
 /* ---------- helpers ---------- */
 const item=(tr,id)=>D[tr].byId[id]||SHBY[id]||S[tr].custom.find(c=>c.id===id);
-const thName=(tr,it)=>it.custom?'내 표현':it.sh?(SHP[it.pid]?SHP[it.pid].title:'쉐도잉'):((D[tr].themes[it.th]||{}).name||'');
+const thName=(tr,it)=>it.custom?(it.ai?'AI 대화':'내 표현'):it.sh?(SHP[it.pid]?SHP[it.pid].title:'쉐도잉'):((D[tr].themes[it.th]||{}).name||'');
 function hl(en,key){
   if(!key)return esc(en);
   const i=en.toLowerCase().indexOf(key.toLowerCase());
@@ -1258,12 +1311,231 @@ function toast(msg,act,fn){
   if(act)$('#tAct').onclick=()=>{fn();t.classList.remove('on')};
 }
 
+/* ---------- AI conversation ----------
+   Claude is called straight from this phone with the user's own API key. The key is kept only in this
+   device's storage (never in the code or the public repository), so no relay server is needed. */
+const AIK='malmun-ai',AI_MODEL='claude-sonnet-5-5';
+const AI=(()=>{let a={key:'',use:{}};try{const j=JSON.parse(localStorage.getItem(AIK)||'null');if(j&&typeof j==='object')a=Object.assign(a,j)}catch(e){}if(!a.use||typeof a.use!=='object')a.use={};return a})();
+const aiStore=()=>{try{localStorage.setItem(AIK,JSON.stringify(AI))}catch(e){}};
+const monthKey=()=>tk().slice(0,7);
+const aiMonth=()=>AI.use[monthKey()]||(AI.use[monthKey()]={i:0,o:0,n:0});
+/* Sonnet 5.5: $2 per million tokens in, $10 out; shown in won at about 1,450 won per dollar */
+const aiWon=()=>{const x=AI.use[monthKey()];return x?Math.round((x.i*2+x.o*10)/1e6*1450):0};
+let AIKEYEDIT=false,CH=null,ssPrimed=false;
+async function aiFetch(body){
+  let r;
+  try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':AI.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
+  catch(e){throw Object.assign(new Error('network'),{kind:'net'})}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){
+    const m=(j&&j.error&&j.error.message)||('HTTP '+r.status);
+    const kind=r.status===401||r.status===403?'key':/credit|balance|billing/i.test(m)?'credit':r.status===429?'rate':(r.status===529||r.status>=500)?'busy':'other';
+    throw Object.assign(new Error(m),{kind});
+  }
+  if(j&&j.usage){const x=aiMonth();x.i+=j.usage.input_tokens||0;x.o+=j.usage.output_tokens||0;aiStore()}
+  return j;
+}
+const aiErr=e=>({net:'인터넷 연결을 확인해 주세요',key:'API 키가 맞지 않아요. AI 대화 탭에서 키를 다시 넣어 주세요',credit:'API 크레딧이 모자라요. Claude 콘솔에서 확인해 주세요',rate:'요청이 잠깐 많았어요. 조금 뒤에 다시 해 주세요',busy:'Claude가 잠깐 붐벼요. 조금 뒤에 다시 해 주세요'})[e&&e.kind]||('AI 답을 받지 못했어요 ('+String(e&&e.message||e).slice(0,80)+')');
+const AI_TOOL={name:'respond',description:"Give feedback on the learner's last message, then say your next line.",input_schema:{type:'object',properties:{better:{type:'string'},better_ko:{type:'string'},why_ko:{type:'string'},reply:{type:'string'},reply_ko:{type:'string'}},required:['better','better_ko','why_ko','reply','reply_ko']}};
+const AI_RULES=`Always answer by calling the respond tool.
+- better: if the learner's last message has a grammar mistake, a wrong or unnatural word, or phrasing a native speaker would not use, rewrite the whole message as natural, correct spoken English that keeps their meaning and stays at their level. Change only what is needed. If it is already natural, or this is the opening turn, use "". If they used Korean, put how to say it in English.
+- The learner's message comes from speech recognition on a phone. Ignore punctuation, capitalisation, filler words and words that look like misheard sound-alikes; never correct those.
+- why_ko: when better is not empty, explain the key change in 1-2 short, friendly Korean sentences (존댓말). Otherwise "".
+- better_ko: the Korean meaning of better, or "".
+- reply: your next spoken line in English. Keep it short (at most 2 sentences, about 25 words) and easy to follow, react to what they said, and usually end with one question so they keep talking. Do not repeat the correction in the reply.
+- reply_ko: a natural Korean translation of reply.`;
+function aiSys(tr,ti){
+  const th=ti>=0?D[tr].themes[ti]:null,its=th?th.items.slice(0,14):[];
+  const learn=its.filter(it=>!it.child).map(it=>'- '+it.en).join('\n'),kidSays=its.filter(it=>it.child).map(it=>'- '+it.en).join('\n');
+  let role;
+  if(tr==='kid'){
+    role='You are role-playing '+CHILD.c+', a cheerful 5-year-old girl in Korea who goes to an English kindergarten. The learner is her parent, practising everyday English to use with her at home. Talk exactly like a 5-year-old: very short, simple sentences, sometimes silly or curious. '+
+      (th?'Scene: "'+th.name+'" (the scene name is in Korean). Stay in this scene.':'Chat about anything a 5-year-old would bring up at home.')+
+      (learn?'\nExpressions the parent is learning (create natural chances to use them; never list them):\n'+learn:'')+(kidSays?'\nThings the child might say in this scene:\n'+kidSays:'');
+  }else{
+    role='You are a friendly native English speaker having a spoken conversation with a Korean adult who is practising English speaking (beginner to intermediate). '+
+      (th?'Topic: "'+th.name+'" (the topic name is in Korean). Turn it into a realistic everyday situation or role-play and stay in it.':'Have a casual chat: ask about their day, work, family, plans and interests.')+
+      (learn?'\nExpressions the learner is studying (create natural chances to use them; never list them):\n'+learn:'');
+  }
+  return role+'\n\n'+AI_RULES;
+}
+async function aiCall(msgs,sys){
+  let m=msgs.slice(-30);while(m.length&&m[0].role!=='user')m=m.slice(1);
+  const body={model:AI_MODEL,max_tokens:800,system:sys,tools:[AI_TOOL],tool_choice:{type:'tool',name:'respond'},messages:m};
+  let j;
+  try{j=await aiFetch(body)}
+  catch(e){if(e.kind!=='busy'&&e.kind!=='net')throw e;await new Promise(r=>setTimeout(r,1500));j=await aiFetch(body)}
+  const c=(j&&j.content)||[],tu=c.find(x=>x.type==='tool_use'),x=(tu&&tu.input)||{};
+  const s=v=>String(v||'').trim();
+  if(!s(x.reply)){const t=c.find(y=>y.type==='text');if(t&&s(t.text))return {better:'',better_ko:'',why_ko:'',reply:s(t.text),reply_ko:''};throw Object.assign(new Error('빈 답'),{kind:'other'})}
+  return {better:s(x.better),better_ko:s(x.better_ko),why_ko:s(x.why_ko),reply:s(x.reply),reply_ko:s(x.reply_ko)};
+}
+/* phones only let speech start inside a tap; one silent line in the tap lets later replies be heard */
+function ssPrime(){
+  if(ssPrimed)return;ssPrimed=true;
+  try{const ss=window.speechSynthesis;if(ss){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-US';ss.speak(u)}}catch(e){}
+}
+function renderAI(){
+  const tr=S.meta.track,d=D[tr],kid=tr==='kid',K=esc(CHILD.k);
+  let h='<div class="wrap ph"><h1>AI 대화</h1><p class="sub">'+(kid?'AI가 5살 '+K+' 역할을 해요. 영어로 말을 걸면 '+K+'처럼 대답하고, 엄마·아빠 문장이 어색하면 바로 고쳐 줘요.':'영어로 자유롭게 말하면 AI가 대답하고, 어색한 문장은 바로 더 자연스럽게 고쳐 줘요.')+'</p>';
+  if(!AI.key||AIKEYEDIT){
+    h+='<form id="aikeyf" class="addf"><label for="aikey">Claude API 키</label><input id="aikey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…"><div class="acts">'+(AI.key?'<button type="button" class="btn gh" data-act="aikeycancel">취소</button>':'')+'<button type="submit" class="btn pri">키 저장</button></div>'+
+      '<p class="note">처음 한 번만 넣으면 돼요. console.anthropic.com에서 API Keys → Create Key로 만든 키를 붙여넣으세요. 키는 이 폰에만 저장되고 다른 곳에 올라가지 않아요.</p></form>';
+  }else{
+    const x=AI.use[monthKey()];
+    h+='<button type="button" class="shc" data-ai="-1"><span><b>'+(kid?K+'와 자유 대화':'자유 대화')+'</b><small>'+(kid?'오늘 있었던 일, 놀이, 좋아하는 것':'오늘 하루, 일, 취미, 계획')+'</small></span><em>시작</em></button>'+
+      '<div class="blk"><h2>주제로 대화</h2>'+d.themes.map((th,i)=>'<button type="button" class="shc" data-ai="'+i+'"><span><b>'+esc(th.name)+(th.mine?'<span class="mine">내 주제</span>':'')+'</b><small>'+esc(th.items.slice(0,2).map(it=>it.en).join(' · '))+'</small></span><em>시작</em></button>').join('')+'</div>'+
+      '<p class="note">고친 문장은 별을 누르거나 대화를 끝낼 때 노트에 담아 복습할 수 있어요. 이번 달 대화 '+(x?x.n:0)+'번 · API 요금 약 '+aiWon().toLocaleString()+'원.</p>'+
+      '<button type="button" class="back" data-act="aikeyedit">API 키 바꾸기</button>';
+  }
+  $('#v-ai').innerHTML=h+'</div>';
+}
+function aiStart(ti){
+  if(!AI.key){setTab('ai');return}
+  ssPrime();unlockMedia();
+  const tr=S.meta.track,th=ti>=0?D[tr].themes[ti]:null;
+  CH={tr,ti,name:th?th.name:(tr==='kid'?CHILD.k+'와 자유 대화':'자유 대화'),sys:aiSys(tr,ti),msgs:[],turns:[],busy:false,rec:null,end:false,err0:'',seen:-1};
+  aiMonth().n++;aiStore();
+  $('#chat').hidden=false;document.body.style.overflow='hidden';
+  renderChat();aiTurn(null);
+}
+async function aiTurn(text){
+  const c=CH;if(!c||c.busy)return;
+  let me=null;
+  if(text!=null){me={who:'me',en:text};c.turns.push(me)}
+  c.err0='';
+  c.msgs.push({role:'user',content:text==null?'(Start the conversation now with your first line.)':text});
+  c.busy=true;renderChat();
+  try{
+    const x=await aiCall(c.msgs,c.sys);
+    if(CH!==c)return;
+    c.msgs.push({role:'assistant',content:x.reply});
+    if(me){
+      if(x.better&&norm(x.better).join(' ')!==norm(text).join(' '))me.fix={en:x.better,ko:x.better_ko,why:x.why_ko,hl:scoreSpeech(x.better,text),rep:null,saved:false};
+      else me.good=true;
+    }
+    c.turns.push({who:'ai',en:x.reply,ko:x.reply_ko,open:false});
+    c.busy=false;renderChat();
+    if(!c.rec)playLine(x.reply,'en',S.meta.rate||1);
+  }catch(e){
+    if(CH!==c)return;
+    c.msgs.pop();c.busy=false;
+    const m=aiErr(e);
+    if(me)me.err=m;else c.err0=m;
+    renderChat();toast(m);
+  }
+}
+function fixHtml(t,i){
+  const f=t.fix,r=f.hl,c=CH,rec=c.rec&&c.rec.mode==='fix'&&c.rec.i===i;
+  const en=r.words.map((w,k)=>r.ok[k]?esc(w):'<mark>'+esc(w)+'</mark>').join(' ');
+  const rep=f.rep?'<p class="frep"><span>'+colored(f.rep.res)+'</span><span class="pill'+(f.rep.res.sc<80?' lo':'')+'">'+f.rep.res.sc+'점</span></p>':'';
+  return '<div class="fix"><p class="fxl">더 자연스럽게</p><p class="en">'+en+'</p>'+(f.ko?'<p class="ko">'+esc(f.ko)+'</p>':'')+(f.why?'<p class="why">'+esc(f.why)+'</p>':'')+rep+
+    '<div class="mt"><button type="button" data-act="cfsay" data-i="'+i+'" aria-label="고친 문장 듣기">'+icon('i-spk')+'</button>'+
+    (micMode==='whisper'?'<button type="button" data-act="cfrec" data-i="'+i+'" class="'+(rec?'on':'')+'"'+(c.busy||(c.rec&&!rec)?' disabled':'')+'>'+icon(rec?'i-stop':'i-mic')+(rec?'멈추기':'따라 말하기')+'</button>':'')+
+    '<button type="button" data-act="cfsave" data-i="'+i+'"'+(f.saved?' disabled':'')+'>'+icon('i-star')+(f.saved?'노트에 담음':'노트에 담기')+'</button></div></div>';
+}
+function renderChat(){
+  const c=CH;if(!c)return;
+  $('#cTitle').textContent=c.name;
+  const log=$('#clog');
+  if(c.end){
+    const fixes=c.turns.filter(t=>t.fix),mine=c.turns.filter(t=>t.who==='me'&&!t.err).length;
+    log.innerHTML='<div class="csum"><h2>대화 요약</h2><p class="sub" style="margin:0">내가 말한 문장 '+mine+'개 · 고친 표현 '+fixes.length+'개</p>'+
+      (fixes.length?fixes.map(t=>{const i=c.turns.indexOf(t);return '<div class="row"><div class="rt"><p class="was">'+esc(t.en)+'</p><p class="ren">'+esc(t.fix.en)+'</p><p class="rko">'+esc(t.fix.ko)+'</p></div><button type="button" class="ib" data-act="cfsay" data-i="'+i+'" aria-label="듣기">'+icon('i-spk')+'</button><button type="button" class="ib star'+(t.fix.saved?' on':'')+'" data-act="cfsave" data-i="'+i+'" aria-label="노트에 담기" aria-pressed="'+t.fix.saved+'">'+icon('i-star')+'</button></div>'}).join(''):'<p class="empty">고칠 문장이 없었어요. 아주 자연스러웠어요!</p>')+
+      '<div class="acts">'+(fixes.some(t=>!t.fix.saved)?'<button type="button" class="btn pri" data-act="csaveall">모두 노트에 담기</button>':'')+'<button type="button" class="btn gh" data-act="cclose">닫기</button></div></div>';
+    log.scrollTop=0;chatFoot();return;
+  }
+  let h='';
+  c.turns.forEach((t,i)=>{
+    if(t.who==='ai'){
+      h+='<div class="msg ai"><p class="en">'+esc(t.en)+'</p>'+(t.open&&t.ko?'<p class="ko">'+esc(t.ko)+'</p>':'')+
+        '<div class="mt"><button type="button" data-act="csay" data-i="'+i+'" aria-label="다시 듣기">'+icon('i-spk')+'</button>'+(t.ko?'<button type="button" data-act="cko" data-i="'+i+'">'+(t.open?'뜻 숨기기':'뜻 보기')+'</button>':'')+'</div></div>';
+    }else{
+      h+='<div class="msg me"><p class="en">'+esc(t.en)+'</p></div>';
+      if(t.err)h+='<div class="fok">'+esc(t.err)+' <button type="button" data-act="cretry" data-i="'+i+'">다시 보내기</button></div>';
+      else if(t.fix)h+=fixHtml(t,i);
+      else if(t.good)h+='<div class="fok">자연스러워요 👍</div>';
+    }
+  });
+  if(c.busy)h+='<div class="msg ai typing" role="status" aria-label="AI가 답하는 중"><i></i><i></i><i></i></div>';
+  if(c.err0&&!c.busy)h+='<div class="fok" style="align-self:flex-start">'+esc(c.err0)+' <button type="button" data-act="cretry0">다시 시작</button></div>';
+  log.innerHTML=h;
+  const n=c.turns.length+(c.busy?1:0);
+  if(n!==c.seen){c.seen=n;log.scrollTop=log.scrollHeight}
+  chatFoot();
+}
+function chatFoot(){
+  const c=CH;if(!c)return;
+  $('#cfoot').hidden=!!c.end;
+  const m=$('#cMic'),rt=!!(c.rec&&c.rec.mode==='turn');
+  m.hidden=micMode!=='whisper';
+  m.classList.toggle('on',rt);m.innerHTML=icon(rt?'i-stop':'i-mic');m.setAttribute('aria-label',rt?'말하기 멈추기':'말하기');
+  m.disabled=(!rt&&(c.busy||!!c.rec));
+  if(!c.rec)$('#cLive').textContent=c.busy?'':micMode==='whisper'?'마이크를 누르고 영어로 말해 보세요':'영어로 입력해 보세요';
+}
+function chatRec(mode,i){
+  const c=CH;if(!c)return;
+  if(c.rec){chatRecStop();return}
+  if(micMode!=='whisper'){toast('이 브라우저에서는 말하기를 쓸 수 없어요. 글로 입력해 주세요');return}
+  if(c.busy)return;
+  ssPrime();stopSpeak();whPrime();whLoad();
+  const rc={mode,i,stopping:false,early:''};c.rec=rc;
+  if(mode==='fix')renderChat();else chatFoot();
+  $('#cLive').textContent='마이크 켜는 중…';
+  whMic().then(()=>{
+    if(CH!==c||c.rec!==rc)return;
+    whRecStart(r=>{
+      if(CH!==c||c.rec!==rc||rc.stopping)return;
+      $('#cLive').innerHTML='듣는 중… '+(r.partial?'<q>'+esc(r.partial)+'</q>':'말해 보세요')+' '+'▮'.repeat(Math.min(10,Math.round(Math.sqrt(r.level/Math.max(r.thr,0.004))*3)));
+      if((r.heard&&r.quiet>1.6)||r.secs>30||(!r.heard&&r.secs>8))chatRecStop();
+    });
+    if(mode==='fix'&&WH.rec)WH.rec.onPartial=r=>{const t=c.turns[i];if(c.rec===rc&&t&&t.fix&&scoreSpeech(t.fix.en,r.partial).sc>=100){rc.early=r.partial;chatRecStop()}};
+  }).catch(()=>{if(c.rec===rc)c.rec=null;whRelease();renderChat();toast('마이크를 쓸 수 없어요. 설정에서 이 앱(브라우저)의 마이크를 허용해 주세요')});
+}
+function chatRecStop(){
+  const c=CH;if(!c||!c.rec||c.rec.stopping)return;
+  const rc=c.rec;rc.stopping=true;
+  $('#cLive').textContent='알아듣는 중…';
+  whRecTake().then(pcm=>{whRelease();return rc.early?rc.early:pcm?whText(pcm):''}).then(t=>{
+    if(CH!==c)return;
+    c.rec=null;t=String(t||'').trim();
+    if(!t){renderChat();toast(WH.why==='silent'?'마이크에 소리가 거의 안 들어왔어요. 마이크 권한과 마이크 구멍을 확인해 주세요':WH.why==='decode'?'녹음을 읽지 못했어요. 한 번 더 눌러 말해 보세요':'잘 안 들렸어요. 다시 눌러 말해 보세요');return}
+    if(rc.mode==='turn'){aiTurn(t);return}
+    const tt=c.turns[rc.i];if(tt&&tt.fix)tt.fix.rep={said:t,res:scoreSpeech(tt.fix.en,t)};
+    renderChat();
+  }).catch(e=>{
+    if(CH!==c)return;
+    c.rec=null;whRelease();renderChat();
+    toast('음성 인식을 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+')');
+  });
+}
+function aiSaveFix(t){
+  if(!CH||!t||!t.fix)return false;
+  const T=S[CH.tr],id='a'+hash(t.fix.en);
+  if(!T.custom.find(x=>x.id===id))T.custom.push({id,en:t.fix.en,ko:t.fix.ko||'',key:'',custom:true,ai:true,th:-1});
+  if(!T.fav[id])T.fav[id]=Date.now();
+  t.fix.saved=true;return true;
+}
+function aiEnd(){
+  const c=CH;if(!c)return;
+  if(c.rec){whStopMic();c.rec=null}
+  stopSpeak();
+  if(c.end||!c.turns.some(t=>t.who==='me'&&!t.err)){closeChat();return}
+  c.end=true;renderChat();
+}
+function closeChat(){
+  if(CH&&CH.rec)whStopMic();
+  stopSpeak();
+  $('#chat').hidden=true;document.body.style.overflow='';CH=null;
+  if(!SES)refresh();
+}
+
 /* ---------- views ---------- */
 let TAB='today',OPEN=-1,NQ='',ADD=false,TADD=false,SHOPEN=null,PLAYTOK=0,PLAYING=false,SES=null,CS={};
 function refresh(){
   document.body.dataset.track=S.meta.track;
   document.querySelectorAll('[data-tr]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tr===S.meta.track)));
-  if(TAB==='today')renderToday();else if(TAB==='topics')renderTopics();else if(TAB==='shadow')renderShadow();else renderNote();
+  if(TAB==='today')renderToday();else if(TAB==='topics')renderTopics();else if(TAB==='shadow')renderShadow();else if(TAB==='ai')renderAI();else renderNote();
 }
 function syncText(){
   return {cloud:'계정에 자동 저장돼요. 폰과 노트북에서 이어서 할 수 있어요.',loading:'저장된 기록을 불러오는 중이에요.',slow:'저장소 연결이 늦어지고 있어요. 이 기기에는 저장돼요.',error:'저장소에 연결하지 못했어요. 이 기기에는 저장돼요.',local:'기록은 이 기기에 저장돼요. 로그인이 없어서 폰과 노트북 기록은 따로 쌓여요.'}[SYNC];
@@ -1367,7 +1639,7 @@ function renderNoteList(){
 function setTab(t){
   TAB=t;
   if(PLAYING)shStop();
-  ['today','topics','shadow','note'].forEach(v=>{$('#v-'+v).hidden=v!==t});
+  ['today','topics','shadow','ai','note'].forEach(v=>{$('#v-'+v).hidden=v!==t});
   document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   refresh();window.scrollTo(0,0);
 }
@@ -1782,6 +2054,19 @@ const ACT={
     OPEN=-1;rebuildD(tr);save(tr);renderTopics();
     toast('주제를 삭제했어요','되돌리기',()=>{T.topics.splice(Math.min(idx,T.topics.length),0,tp);T.focus=oldFocus;rebuildD(tr);save(tr);if(TAB==='topics')renderTopics()});
   },
+  aikeyedit:()=>{AIKEYEDIT=true;renderAI();const i=$('#aikey');if(i)i.focus()},
+  aikeycancel:()=>{AIKEYEDIT=false;renderAI()},
+  cend:aiEnd,
+  cclose:closeChat,
+  cmic:()=>chatRec('turn'),
+  csay:b=>{const t=CH&&CH.turns[+b.dataset.i];if(t)playLine(t.en,'en',S.meta.rate||1)},
+  cko:b=>{const t=CH&&CH.turns[+b.dataset.i];if(t){t.open=!t.open;renderChat()}},
+  cfsay:b=>{const t=CH&&CH.turns[+b.dataset.i];if(t&&t.fix)playLine(t.fix.en,'en',S.meta.rate||1)},
+  cfrec:b=>chatRec('fix',+b.dataset.i),
+  cfsave:b=>{const t=CH&&CH.turns[+b.dataset.i];if(t&&t.fix&&!t.fix.saved&&aiSaveFix(t)){save(CH.tr);renderChat();toast('노트에 담았어요')}},
+  csaveall:()=>{if(!CH)return;let n=0;CH.turns.forEach(t=>{if(t.fix&&!t.fix.saved&&aiSaveFix(t))n++});if(n){save(CH.tr);toast('노트에 '+n+'개 담았어요')}renderChat()},
+  cretry:b=>{const c=CH;if(!c||c.busy)return;const i=+b.dataset.i,t=c.turns[i];if(!t)return;c.turns.splice(i,1);aiTurn(t.en)},
+  cretry0:()=>{if(CH&&!CH.busy)aiTurn(null)},
   dprev:()=>drJump(-1),
   dnext:()=>drJump(1),
   start:()=>startDaily(0),
@@ -1828,10 +2113,33 @@ document.addEventListener('click',e=>{
   else if(ds.fav)toggleFav(S.meta.track,ds.fav,b);
   else if(ds.th!=null){const i=+ds.th;OPEN=OPEN===i?-1:i;renderTopics()}
   else if(ds.focus!=null){const tr=S.meta.track,T=S[tr],i=+ds.focus;T.focus=T.focus===i?null:i;save(tr);renderTopics();toast(T.focus===i?'새 표현을 이 주제에서 먼저 배워요':'주제 순서대로 배워요')}
+  else if(ds.ai!=null)aiStart(+ds.ai);
   else if(ds.act&&ACT[ds.act])ACT[ds.act](b);
 });
 document.addEventListener('input',e=>{if(e.target.id==='nq'){NQ=e.target.value;renderNoteList()}});
 document.addEventListener('submit',e=>{
+  if(e.target.id==='cform'){
+    e.preventDefault();
+    const v=$('#cin').value.trim().replace(/\s+/g,' ');
+    if(!v||!CH||CH.busy||CH.rec)return;
+    $('#cin').value='';$('#cin').blur();ssPrime();stopSpeak();aiTurn(v);
+    return;
+  }
+  if(e.target.id==='aikeyf'){
+    e.preventDefault();
+    const k=$('#aikey').value.replace(/\s+/g,'');
+    if(!/^sk-ant-/.test(k)){toast('sk-ant- 로 시작하는 키를 붙여넣어 주세요');return}
+    const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='확인 중…';
+    const old=AI.key;AI.key=k;
+    const done=msg=>{aiStore();AIKEYEDIT=false;if(TAB==='ai')renderAI();toast(msg)};
+    aiFetch({model:AI_MODEL,max_tokens:1,messages:[{role:'user',content:'hi'}]})
+      .then(()=>done('연결됐어요. 주제를 골라 대화를 시작하세요'))
+      .catch(err=>{
+        if(err.kind==='key'){AI.key=old;btn.disabled=false;btn.textContent='키 저장';toast('키가 맞지 않아요. 다시 확인해 주세요');return}
+        done(err.kind==='credit'?'키는 저장했어요. 다만 API 크레딧이 모자라요':'키를 저장했어요. 연결은 대화할 때 다시 확인해요');
+      });
+    return;
+  }
   if(e.target.id==='topf'){
     e.preventDefault();
     const name=$('#tname').value.trim(),tr=S.meta.track,T=S[tr],tid='t'+Date.now().toString(36);
@@ -1855,8 +2163,9 @@ document.addEventListener('submit',e=>{
   T.custom.push({id,en,ko,key:'',custom:true,th:-1});T.fav[id]=Date.now();
   save(tr);ADD=false;renderNote();toast('노트에 추가했어요');
 });
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#drive').hidden)drClose();else if(SES)closeStudy()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(CH){aiEnd();return}if(!$('#drive').hidden)drClose();else if(SES)closeStudy()});
 document.addEventListener('visibilitychange',()=>{
+  if(CH){if(document.hidden&&CH.rec){whStopMic();CH.rec=null;renderChat()}return}
   if(DR){if(document.hidden)drPause();return}
   if(!document.hidden&&!SES)refresh();
 });
