@@ -187,9 +187,14 @@ function summary(all) {
   return { L, mom: P ? pct(L.i, P.i) : null, yoy: Y ? pct(L.i, Y.i) : null, tyoy: Y ? pct(L.t, Y.t) : null, pk, fromPk: pct(L.i, pk.i) };
 }
 
-const groupOf = (r) => { for (const g of META.groups) if (g.name === r || g.items.some((x) => x[0] === r)) return g.name; return META.groups[0].name; };
+const groupOf = (r) => {  // 지금 도시 안에 있으면 그 도시 유지(광주 구는 광주·전남광주 두 곳에 있음)
+  const cur = META.groups.find((g) => g.name === S.city);
+  if (cur && r !== cur.name && cur.items.some((x) => x[0] === r)) return cur.name;
+  for (const g of META.groups) if (g.name === r || g.items.some((x) => x[0] === r)) return g.name;
+  return META.groups[0].name;
+};
 function drawHead() {
-  const reg = S.region, city = COMBO && reg === COMBO.key ? reg.replace('묶음: ', '') + ' 묶음' : reg === S.city || reg.startsWith(S.city + ' ') ? reg : S.city + ' ' + reg;
+  const reg = S.region, city = COMBO && reg === COMBO.key ? reg.replace('묶음: ', '') + ' 묶음' : reg === S.city || reg.includes(' ') ? reg : S.city + ' ' + reg;
   const s = summary(DATA[reg]);
   $('k-month').textContent = '(' + F.mon(s.L.m) + ')';
   $('k-index').textContent = F.idx(s.L.i);
@@ -221,10 +226,14 @@ function drawHead() {
 function drawTable() {
   const g = META.groups.find((x) => x.name === S.city);
   let kids = (g ? g.items.filter((x) => !x[2]).map((x) => x[0]) : []).filter((r) => DATA[r]);
-  if (kids.length < 2) { kids = META.groups.map((x) => x.name).filter((r) => DATA[r]); $('t-title').textContent = '도시별 현황'; }
+  if (kids.length < 2) {  // 전국·수도권·세종: 도시별 표(전국·수도권 같은 묶음 줄은 빼서 비중이 겹치지 않게)
+    const top = S.city === '수도권' ? ['서울', '인천', '경기'] : META.groups.map((x) => x.name).filter((r) => r !== '전국' && r !== '수도권');
+    kids = top.filter((r) => DATA[r]); $('t-title').textContent = S.city === '수도권' ? '수도권 도시별 현황' : '도시별 현황';
+  }
   else $('t-title').textContent = S.city === '서울' ? '서울 구별 현황' : `${S.city} 시군구별 현황`;
   let tot = 0;
   const rows = kids.map((r) => { const s = summary(DATA[r]); tot += s.L.c; return { r, s }; });
+  if (S.city !== '수도권' && $('t-title').textContent === '도시별 현황' && DATA['전국']) tot = summary(DATA['전국']).L.c;  // 광주는 전남광주 안에 있어 합이 겹치므로 전국 시가총액 기준
   rows.sort((a, b) => (b.s.yoy ?? -999) - (a.s.yoy ?? -999));
   const tb = $('tbody'); tb.replaceChildren();
   for (const { r, s } of rows) {
@@ -494,9 +503,26 @@ $('pk-clear').addEventListener('click', () => { PICK.clear(); drawPick(); });
 $('pk-close').addEventListener('click', () => { $('pk').hidden = true; });
 const ro = new ResizeObserver(() => { if (META) draw(); }); ro.observe($('fig'));
 
+function decode(x) {  // 열 형식 → 레코드(옛 형식 배열도 그대로 받음)
+  if (Array.isArray(x)) return x;
+  const out = [];
+  for (const [name, d] of Object.entries(x.r)) {
+    const n = d.i.length, z0 = n - (d.z || 0);
+    for (let k = 0; k < n; k++) {
+      const r = { r: name, m: x.m[d.s + k], i: d.i[k], t: d.t[k], v: d.v[k], c: d.c[k] };
+      if (d.p && d.p[k] != null) r.p = d.p[k];
+      if (d.j && d.j[k] != null) r.j = d.j[k];
+      if (d.q && d.q[k] != null) r.q = d.q[k];
+      if (k >= z0) r.z = 1;
+      out.push(r);
+    }
+  }
+  return out;
+}
 Promise.all([fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('data/series.json', { cache: 'no-cache' }).then((r) => r.json())])
-  .then(([meta, recs]) => {
+  .then(([meta, raw]) => {
     META = meta;
+    const recs = decode(raw);
     for (const r of recs) (DATA[r.r] = DATA[r.r] || []).push(r);
     for (const k in DATA) DATA[k].sort((a, b) => (a.m < b.m ? -1 : 1));
     for (const g of META.groups) if (DATA[g.name]) $('city').appendChild(new Option(g.name, g.name));
