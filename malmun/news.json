@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "days": [
+    {
+      "date": "2026-12-09",
+      "title": "A huge sea forest off Brazil",
+      "ko": "브라질 앞바다의 거대한 바다 숲",
+      "items": [
+        {"en": "Scientists in Brazil have mapped a giant forest of seaweed that grows on the sea floor.", "ko": "브라질의 과학자들이 바다 밑바닥에서 자라는 거대한 해조류 숲의 지도를 만들었습니다."},
+        {"en": "It covers more than fourteen thousand square kilometers, and the real size may be even bigger.", "ko": "이 숲은 1만 4천 제곱킬로미터가 넘고, 실제 크기는 그보다 더 클 수도 있습니다."},
+        {"en": "The forest lies in warm tropical water, off the eastern coast of Brazil.", "ko": "이 숲은 브라질 동쪽 해안 앞의 따뜻한 열대 바다에 있습니다."},
+        {"en": "A team from three Brazilian universities spent nearly ten years finding and mapping the forest.", "ko": "브라질의 대학 세 곳 연구진이 거의 10년을 들여 이 숲을 찾고 지도로 그렸습니다."},
+        {"en": "The researchers say ecosystems like this must be found first, so that people can then protect them.", "ko": "연구진은 이런 생태계를 먼저 찾아내야 사람들이 지킬 수 있다고 말합니다."}
+      ],
+      "sources": [
+        "https://www.aljazeera.com/news/2026/12/8/brazilian-scientists-discover-worlds-largest-tropical-marine-forest",
+        "https://www.natureworldnews.com/articles/74308/20261208/scientists-map-worlds-largest-known-tropical-marine-forest-off-brazil-covering-least-14500-km2.htm"
+      ]
+    },
     {
       "date": "2026-12-08",
       "title": "Electric cars beat petrol in Europe",
