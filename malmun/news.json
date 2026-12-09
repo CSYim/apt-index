@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "days": [
+    {
+      "date": "2026-12-10",
+      "title": "Two probes prepare to split at Mercury",
+      "ko": "수성에서 둘로 갈라질 준비를 하는 탐사선",
+      "items": [
+        {"en": "Two space probes that flew to Mercury together were set to split apart late on December ninth.", "ko": "수성까지 함께 날아간 우주 탐사선 두 대가 12월 9일 늦은 밤(유럽 시간)에 서로 분리될 예정이었습니다."},
+        {"en": "One probe belongs to the European Space Agency, and the other belongs to Japan's space agency.", "ko": "한 대는 유럽우주국 소속이고, 다른 한 대는 일본 우주기관 소속입니다."},
+        {"en": "For about eight years, the two probes had traveled as one spacecraft.", "ko": "약 8년 동안 두 탐사선은 하나의 우주선처럼 함께 이동해 왔습니다."},
+        {"en": "To separate them, a blade cuts the wires that hold them together, and a spring pushes them apart.", "ko": "분리하려면 칼날이 둘을 붙잡고 있는 전선을 자르고, 스프링이 둘을 밀어냅니다."},
+        {"en": "If the plan works, this will be the first mission with two spacecraft circling Mercury at once.", "ko": "계획이 성공하면, 수성 둘레를 두 대의 우주선이 동시에 도는 첫 임무가 됩니다."}
+      ],
+      "sources": [
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
+        "https://cosmicherald.com/article/bepicolombo-mpo-mio-orbiters-separate-mercury-december-2026"
+      ]
+    },
     {
       "date": "2026-12-09",
       "title": "A huge sea forest off Brazil",
