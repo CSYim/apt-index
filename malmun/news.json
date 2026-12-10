@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "days": [
+    {
+      "date": "2026-12-11",
+      "title": "El Niño remains strong this winter",
+      "ko": "올겨울에도 강하게 이어지는 엘니뇨",
+      "items": [
+        {"en": "On Thursday, American weather forecasters said a very strong El Niño is still happening in the Pacific Ocean.", "ko": "목요일, 미국 기상 예보관들은 매우 강한 엘니뇨가 태평양에서 여전히 이어지고 있다고 밝혔습니다."},
+        {"en": "El Niño means a large part of the Pacific is warmer than usual, which can change weather worldwide.", "ko": "엘니뇨는 태평양의 넓은 지역이 평소보다 따뜻해지는 현상으로, 전 세계 날씨를 바꿀 수 있습니다."},
+        {"en": "They also say there is more than an eighty percent chance that it will stay strong through March.", "ko": "또 내년 3월까지 강한 상태로 이어질 가능성이 80퍼센트를 넘는다고 말합니다."},
+        {"en": "Experts once thought it would probably break the record, but they now say the chance is about one in four.", "ko": "전문가들은 한때 기록을 깰 가능성이 높다고 봤지만, 지금은 그 가능성이 약 4분의 1이라고 말합니다."},
+        {"en": "It should peak within a month or two, and the ocean is likely to return to normal by late spring.", "ko": "엘니뇨는 한두 달 안에 정점을 찍고, 늦은 봄에는 바다가 평소 상태로 돌아올 가능성이 큽니다."}
+      ],
+      "sources": [
+        "https://snowbrains.com/noaa-el-nino-update-december-2026/",
+        "https://rollingout.com/2026/12/10/super-el-nino-2027-tornado-south/"
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Two probes prepare to split at Mercury",
