@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "days": [
+    {
+      "date": "2026-12-12",
+      "title": "Geminid meteors will peak this weekend",
+      "ko": "이번 주말 절정을 맞는 쌍둥이자리 유성우",
+      "items": [
+        {"en": "The Geminids, one of the best meteor showers of the year, will peak on the night of December thirteenth.", "ko": "올해 가장 볼만한 유성우 가운데 하나인 쌍둥이자리 유성우가 12월 13일 밤에 절정을 이룹니다."},
+        {"en": "Unlike many meteor showers, the Geminids come from an asteroid, not from a comet.", "ko": "여러 유성우와 달리, 쌍둥이자리 유성우는 혜성이 아니라 소행성에서 비롯됩니다."},
+        {"en": "Under dark, clear skies, people may see as many as fifty meteors an hour.", "ko": "어둡고 맑은 하늘에서는 한 시간에 최대 50개 정도의 유성을 볼 수 있습니다."},
+        {"en": "This year, a thin crescent Moon sets early, so the night sky stays dark for watching.", "ko": "올해는 가느다란 초승달이 일찍 져서 밤하늘이 어두운 채로 남아 관측하기 좋습니다."},
+        {"en": "Experts suggest getting away from city lights and giving your eyes about thirty minutes to adjust.", "ko": "전문가들은 도시 불빛에서 벗어나고, 눈이 어둠에 적응하도록 30분쯤 기다리라고 조언합니다."}
+      ],
+      "sources": [
+        "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
+        "https://space.com/stargazing/meteor-showers/the-geminid-meteor-shower-has-begun-what-to-expect-from-one-of-the-best-shooting-star-displays-of-2026"
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "El Niño remains strong this winter",
