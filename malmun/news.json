@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "days": [
+    {
+      "date": "2026-12-13",
+      "title": "Dog breeds have medieval roots",
+      "ko": "중세까지 거슬러 올라가는 개 품종의 뿌리",
+      "items": [
+        {"en": "Scientists studied DNA from ancient dogs that lived in Spain, Germany, and Hungary over thousands of years.", "ko": "과학자들이 스페인, 독일, 헝가리에서 수천 년에 걸쳐 살았던 고대 개들의 DNA를 연구했습니다."},
+        {"en": "For a very long time, dogs across Europe had very similar DNA, with no clear groups like today's breeds.", "ko": "아주 오랫동안 유럽 전역의 개들은 DNA가 매우 비슷했고, 오늘날의 품종 같은 뚜렷한 무리는 없었습니다."},
+        {"en": "About eight hundred years ago, though, the family lines behind some modern breeds began to appear.", "ko": "그런데 약 800년 전부터 일부 현대 품종의 바탕이 된 혈통들이 나타나기 시작했습니다."},
+        {"en": "A dog from medieval Barcelona had DNA close to the modern Spanish greyhound.", "ko": "중세 바르셀로나의 개는 오늘날의 스페인 그레이하운드와 가까운 DNA를 가지고 있었습니다."},
+        {"en": "Today's breeds were formed much later, in the nineteenth century, but their roots are far older.", "ko": "오늘날의 품종은 훨씬 나중인 19세기에 만들어졌지만, 그 뿌리는 훨씬 더 오래되었습니다."}
+      ],
+      "sources": [
+        "https://press.uni-mainz.de/genetic-roots-of-todays-dog-breeds-reach-back-to-the-middle-ages/",
+        "https://www.yahoo.com/news/science/articles/roots-modern-dog-breeds-back-160000420.html"
+      ]
+    },
     {
       "date": "2026-12-12",
       "title": "Geminid meteors will peak this weekend",
