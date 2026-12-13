@@ -52,7 +52,7 @@ h1{font:800 clamp(28px,5vw,46px)/1.08 "Noto Sans KR",sans-serif;letter-spacing:-
   <div class="kpis">
     <div class="kpi"><span>지수 <b id="k-month"></b></span><strong class="num" id="k-index">—</strong><em>전월 대비 <b class="num" id="k-mom">—</b></em></div>
     <div class="kpi"><span>1년 변화</span><strong class="num" id="k-yoy">—</strong><em>12개월 전 대비</em></div>
-    <div class="kpi"><span>평균 시세 (3.3㎡당)</span><strong class="num" id="k-ppm">—</strong><em id="k-ppm-sub">전용면적 기준</em></div>
+    <div class="kpi"><span>평균 시세 (3.3㎡당)</span><strong class="num" id="k-ppm">—</strong><em id="k-ppm-sub">공급면적 기준</em></div>
     <div class="kpi"><span>거래량</span><strong class="num" id="k-trades">—</strong><em>1년 전 대비 <b class="num" id="k-tyoy">—</b></em></div>
     <div class="kpi"><span>시가총액</span><strong class="num" id="k-mcap">—</strong><em>그달 거래대금 <b class="num" id="k-value">—</b></em></div>
   </div>
@@ -157,7 +157,7 @@ details ul{padding-left:18px;margin:0}
       <li>기준: 서울 2006년 1월 = 100. 다른 지역은 2006년 1월 ㎡당 가격(시가총액 ÷ 전용면적 합)이 서울의 몇 %였는지에서 출발해, 지역끼리 같은 눈금으로 비교할 수 있어요. 지수는 같은 집의 가격 변화를 따라가므로, 새 아파트가 많이 들어선 지역은 지금 값의 차이가 실제 평균 ㎡당 가격 차이보다 크게 보일 수 있어요.</li>
       <li>확정치와 잠정치: 계약일부터 30일인 신고 기한(마지막 날이 주말·공휴일이면 다음 평일)이 지난 달은 확정치예요. 보통 다음다음 달 1~2일에 확정돼요. 끝났지만 아직 기한 전인 달은 그때까지 신고된 거래로 계산한 잠정치로, 차트에 점선과 빈 막대로 보여 주고 확정되면 실선으로 바뀌어요. 요약 칸과 표는 확정치 기준이에요.</li>
       <li>여러 지역 묶어 보기: 고른 지역들의 월간 변화를 전월 시가총액 비중으로 가중해 이어 붙여요(시 전체·도 전체 지수와 같은 방식). 고른 묶음은 이 기기에 기억돼요.</li>
-      <li>평균 시세: 그달 시가총액 ÷ 전용면적 합을 전용 3.3㎡(1평)당으로 바꾼 값이에요. 거래된 집만이 아니라 그 지역 아파트 전체의 추정 시세 평균이라, 새 아파트가 들어서면 함께 올라가요.</li>
+      <li>평균 시세: 그달 시가총액 ÷ 공급면적 합을 공급 3.3㎡(1평)당으로 바꾼 값이에요(흔히 말하는 평당 가격). 실거래 자료에는 전용면적만 있어서, 공급면적은 단지마다 K-apt의 관리비부과면적 ÷ 전용면적 비율(보통 1.2~1.4배)로 구해요. 이 비율이 없거나 맞지 않는 단지(관리비를 전용면적으로 매기는 단지 등)와 K-apt에 없는 단지는 준공 연대·면적대가 비슷한 단지의 중앙값을 써요. 거래된 집만이 아니라 그 지역 아파트 전체의 추정 시세 평균이라, 새 아파트가 들어서면 함께 올라가요.</li>
       <li>거래량: 해제된 거래를 뺀 매매 건수(직거래 포함), 거래대금은 그 합계예요.</li>
       <li>봉: 월봉은 전월 값에서 그달 값까지, 연봉은 그해 월별 값의 처음·최고·최저·마지막이에요. 한 달에 값이 하나라 월봉에는 꼬리가 없어요.</li>
       <li>전세: 순수 전세 계약(월세 0)만 쓰고, 2021년 6월 이후 갱신 계약(5% 상한)은 빼요. 같은 단지·평형의 연이은 전세 계약으로 전세 시가총액 가중 지수를 만들고, 첫 달(2011년 1월)을 그달 매매 지수 × 전세가율에서 시작해 매매 선과 같은 눈금에 그려요. 전세가율은 같은 단지·평형의 전세 시가총액 ÷ 매매 시가총액이에요.</li>
@@ -204,9 +204,10 @@ function drawHead() {
   $('k-tyoy').textContent = F.pct(s.tyoy);
   $('k-mcap').textContent = F.int(s.L.c) + '조';
   $('k-value').textContent = s.L.v.toFixed(1) + '조 원';
-  const pp = s.L.p != null ? s.L.p * 3.3058 : null, sl = DATA['서울'] && DATA['서울'][DATA['서울'].length - 1];
+  const sl = DATA['서울'] && DATA['서울'].filter((d) => !d.z).slice(-1)[0], gk = s.L.g != null ? 'g' : 'p';  // 공급 기준(g), 없으면 전용(p)
+  const pp = s.L[gk] != null ? s.L[gk] * 3.3058 : null, bas = gk === 'g' ? '공급' : '전용';
   $('k-ppm').textContent = pp == null ? '—' : pp >= 10000 ? (pp / 10000).toFixed(2) + '억' : F.int(pp) + '만';
-  $('k-ppm-sub').textContent = reg === '서울' || !sl || !sl.p || s.L.p == null ? '전용면적 기준' : `전용 기준 · 서울의 ${Math.round(s.L.p / sl.p * 100)}%`;
+  $('k-ppm-sub').textContent = reg === '서울' || !sl || sl[gk] == null || pp == null ? bas + '면적 기준' : `${bas} 기준 · 서울의 ${Math.round(s.L[gk] / sl[gk] * 100)}%`;
   const t = $('take'); t.replaceChildren();
   const b = (x) => { const e = document.createElement('b'); e.textContent = x; return e; };
   t.append('확정된 마지막 달인 ', b(F.mon(s.L.m)), ` ${city} 아파트 지수는 `, b(F.idx(s.L.i)), '(서울 2006년 1월 = 100), 1년 전 대비 ', b(F.pct(s.yoy)), '예요. ');
@@ -456,14 +457,14 @@ function combine(parts) {
   const out = []; let raw = 100, jraw = null;
   months.forEach((m, n) => {
     const cur = L.map((x) => x.get(m)), prv = n ? L.map((x) => x.get(months[n - 1])) : [];
-    let t = 0, v = 0, c = 0, ar = 0, qc = 0, qok = true;
-    for (const d of cur) { if (!d) { qok = false; continue; } t += d.t; v += d.v; c += d.c; if (d.p) ar += d.c / d.p; if (d.q != null) qc += d.q * d.c; else qok = false; }
+    let t = 0, v = 0, c = 0, ar = 0, ag = 0, gok = true, qc = 0, qok = true;
+    for (const d of cur) { if (!d) { qok = false; continue; } t += d.t; v += d.v; c += d.c; if (d.p) ar += d.c / d.p; if (d.g) ag += d.c / d.g; else gok = false; if (d.q != null) qc += d.q * d.c; else qok = false; }
     if (n) {  // 매매: 전월 시가총액 가중 평균 변화율
       let w = 0, s = 0, k = 0, s0 = 0;
       cur.forEach((d, i) => { const p = prv[i]; if (!d || !p || !(p.i > 0)) return; const r = d.i / p.i; k++; s0 += r; if (p.c > 0) { w += p.c; s += p.c * r; } });
       raw *= w > 0 ? s / w : k ? s0 / k : 1;
     }
-    const rec = { r: '', m, raw, t, v, c, p: ar > 0 ? c / ar : null, q: qok && c > 0 ? qc / c : null };
+    const rec = { r: '', m, raw, t, v, c, p: ar > 0 ? c / ar : null, g: gok && ag > 0 ? c / ag : null, q: qok && c > 0 ? qc / c : null };
     if (cur.some((d) => d && d.z)) rec.z = 1;
     if (rec.q != null && cur.every((d) => d && d.j != null)) {  // 전세: 전월 전세 시가총액(≈전세가율×시가총액) 가중
       if (jraw == null) jraw = 1;
@@ -479,7 +480,7 @@ function combine(parts) {
   for (const d of out) {
     d.i = d.raw * f;
     if (d.jraw != null) d.j = jb * d.jraw;
-    delete d.raw; delete d.jraw; if (d.p == null) delete d.p; if (d.q == null) delete d.q;
+    delete d.raw; delete d.jraw; if (d.p == null) delete d.p; if (d.g == null) delete d.g; if (d.q == null) delete d.q;
   }
   return out;
 }
@@ -511,6 +512,7 @@ function decode(x) {  // 열 형식 → 레코드(옛 형식 배열도 그대로
     for (let k = 0; k < n; k++) {
       const r = { r: name, m: x.m[d.s + k], i: d.i[k], t: d.t[k], v: d.v[k], c: d.c[k] };
       if (d.p && d.p[k] != null) r.p = d.p[k];
+      if (d.g && d.g[k] != null) r.g = d.g[k];
       if (d.j && d.j[k] != null) r.j = d.j[k];
       if (d.q && d.q[k] != null) r.q = d.q[k];
       if (k >= z0) r.z = 1;
