@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "days": [
+    {
+      "date": "2026-12-14",
+      "title": "A lake returns to Death Valley",
+      "ko": "데스밸리에 다시 나타난 호수",
+      "items": [
+        {"en": "In early December, a big storm brought heavy rain to Death Valley, one of the driest places in America.", "ko": "12월 초, 큰 폭풍이 미국에서 가장 건조한 곳 중 하나인 데스밸리에 많은 비를 내렸습니다."},
+        {"en": "In just two days, the park received about eighty percent of its usual rain for a whole year.", "ko": "단 이틀 만에 이 공원에는 보통 1년 동안 내리는 비의 약 80퍼센트가 내렸습니다."},
+        {"en": "The water flowed into Badwater Basin, and an ancient lake called Lake Manly appeared again.", "ko": "물이 배드워터 분지로 흘러들면서 맨리 호수라는 고대의 호수가 다시 나타났습니다."},
+        {"en": "The lake is very shallow, so it may shrink in dry weather or grow if more rain comes.", "ko": "호수는 아주 얕아서 날씨가 건조하면 줄어들 수 있고, 비가 더 오면 커질 수 있습니다."},
+        {"en": "The park has reopened the road to Badwater Basin, but many other roads are still closed.", "ko": "공원 측은 배드워터 분지로 가는 도로를 다시 열었지만, 다른 많은 도로는 아직 닫혀 있습니다."}
+      ],
+      "sources": [
+        "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995",
+        "https://newsweek.com/satellite-images-show-death-valleys-lake-reappearing-after-historic-rain-12808332"
+      ]
+    },
     {
       "date": "2026-12-13",
       "title": "Dog breeds have medieval roots",
