@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "days": [
+    {
+      "date": "2026-12-15",
+      "title": "Rainforests could help Britain fight floods",
+      "ko": "우림이 영국의 홍수를 줄여 줄 수 있다",
+      "items": [
+        {"en": "Researchers at the University of Leeds studied whether bringing back Britain's rainforests could help reduce river floods.", "ko": "리즈대학교 연구진은 영국의 우림을 되살리면 강 홍수를 줄이는 데 도움이 될지 알아보았습니다."},
+        {"en": "They made a computer model of the River Duddon area in the Lake District to test this idea.", "ko": "연구진은 이 생각을 시험하려고 레이크 디스트릭트에 있는 더던강 일대의 컴퓨터 모델을 만들었습니다."},
+        {"en": "Adding rainforest to ten percent more of the land cut the highest river flow by more than four percent.", "ko": "땅의 10퍼센트에 우림을 더 늘리자 가장 높은 강물 유량이 4퍼센트 넘게 줄었습니다."},
+        {"en": "If rainforest were restored widely across the area, the model shows flood peaks could drop by up to forty percent.", "ko": "이 일대에 우림을 널리 되살리면 홍수의 최대 규모가 많게는 40퍼센트까지 줄어들 수 있다고 모델은 보여 줍니다."},
+        {"en": "This is only a computer model, but it suggests rainforests could be a natural way to reduce floods.", "ko": "이것은 컴퓨터 모델일 뿐이지만, 우림이 홍수를 줄이는 자연적인 방법이 될 수 있음을 시사합니다."}
+      ],
+      "sources": [
+        "https://www.itv.com/news/2026-12-07/restoring-uks-temperate-rainforests-could-significantly-cut-flooding-study",
+        "https://www.watermagazine.co.uk/2026/12/08/rainforest-restoration-could-reduce-river-flood-peaks-by-up-to-40-study-finds/"
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "A lake returns to Death Valley",
