@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "days": [
+    {
+      "date": "2026-12-16",
+      "title": "Dionne Warwick retires from live shows",
+      "ko": "라이브 공연에서 은퇴하는 디온 워윅",
+      "items": [
+        {"en": "The famous singer Dionne Warwick has told fans she will stop performing live.", "ko": "유명 가수 디온 워윅이 팬들에게 앞으로 라이브 공연을 하지 않겠다고 밝혔습니다."},
+        {"en": "She shared the news in a short message on social media this week.", "ko": "그녀는 이번 주 소셜 미디어에 올린 짧은 글로 이 소식을 전했습니다."},
+        {"en": "Warwick is eighty-six years old, and she says she has performed for almost sixty-six years.", "ko": "워윅은 86세이며, 거의 66년 동안 무대에 서 왔다고 말합니다."},
+        {"en": "She gave a simple reason: her feet are getting a bit tired.", "ko": "그녀가 밝힌 이유는 간단합니다. 발이 조금씩 피곤해지고 있다는 것입니다."},
+        {"en": "She thanked her fans for their love and support, and her farewell tour ended in October.", "ko": "그녀는 팬들의 사랑과 응원에 감사를 전했고, 고별 투어는 10월에 끝났습니다."}
+      ],
+      "sources": [
+        "https://www.euronews.com/2026/12/15/soul-legend-dionne-warwick-announces-retirement-at-86-years-old-my-feet-are-getting-a-litt",
+        "https://qz.com/dionne-warwick-career"
+      ]
+    },
     {
       "date": "2026-12-15",
       "title": "Rainforests could help Britain fight floods",
