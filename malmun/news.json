@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "days": [
+    {
+      "date": "2026-12-17",
+      "title": "Scientists find a tiny new mammal",
+      "ko": "과학자들이 찾아낸 아주 작은 새 포유류",
+      "items": [
+        {"en": "Scientists in Colorado found a new kind of shrew, a tiny animal that looks a bit like a mouse.", "ko": "콜로라도의 과학자들이 생쥐를 조금 닮은 아주 작은 동물, 새로운 종류의 땃쥐를 발견했습니다."},
+        {"en": "It is about three inches long and weighs less than a nickel, one of the smallest mammals known.", "ko": "길이는 약 3인치(8센티미터 안팎)이고 무게는 미국 5센트 동전보다 가벼워, 알려진 포유류 가운데 가장 작은 축에 듭니다."},
+        {"en": "A team from the University of Colorado Boulder spent years studying tiny skulls and finally confirmed a new species.", "ko": "콜로라도대학교 볼더 캠퍼스 연구진은 작은 두개골을 몇 해 동안 연구한 끝에 새로운 종임을 확인했습니다."},
+        {"en": "Its name comes from the Ute word for tiny, and so far it is known only from southwest Colorado.", "ko": "이름은 '아주 작다'는 뜻의 유트족 말에서 따왔고, 지금까지는 콜로라도 남서부에서만 알려져 있습니다."},
+        {"en": "Researchers say it is the first new land mammal species found in the United States in almost ninety years.", "ko": "연구진은 미국에서 새로운 육상 포유류 종이 발견된 것이 거의 90년 만이라고 말합니다."}
+      ],
+      "sources": [
+        "https://www.denvergazette.com/outtherecolorado/2026/12/16/new-mammal-species-discovered-in-colorado-weighs-less-than-a-nickel/",
+        "https://dailygalaxy.com/2026/12/us-new-mammal-species-88-years-discovery/"
+      ]
+    },
     {
       "date": "2026-12-16",
       "title": "Dionne Warwick retires from live shows",
