@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "days": [
+    {
+      "date": "2026-12-18",
+      "title": "How much water do data centers use?",
+      "ko": "데이터센터는 물을 얼마나 쓸까?",
+      "items": [
+        {"en": "Scientists in Nevada studied how much water new data centers might need over the next ten years.", "ko": "네바다의 과학자들이 앞으로 10년 동안 새 데이터센터에 물이 얼마나 필요할지 연구했습니다."},
+        {"en": "Cooling the computers inside them could use about four billion gallons of water a year.", "ko": "그 안의 컴퓨터를 식히는 데만 해마다 약 40억 갤런(약 150억 리터)의 물이 쓰일 수 있습니다."},
+        {"en": "Making the electricity for them could use even more water, about what sixty-four thousand homes use in a year.", "ko": "그 전기를 만드는 데는 물이 더 많이 쓰일 수 있는데, 미국 6만 4천 가구가 1년 동안 쓰는 양쯤 됩니다."},
+        {"en": "In Nevada, data centers are a small part of power sales now, but that share could grow a lot.", "ko": "네바다에서 데이터센터는 지금은 전력 판매의 작은 부분이지만, 그 비율이 크게 늘어날 수 있습니다."},
+        {"en": "The researchers say communities should ask where the water and power will come from, and companies should share more data.", "ko": "연구진은 지역 사회가 물과 전기가 어디에서 올지 물어봐야 하고, 기업들은 자료를 더 많이 공개해야 한다고 말합니다."}
+      ],
+      "sources": [
+        "https://www.aspenpublicradio.org/2026-12-17/data-centers-electricity-demand-strain-western-water-new-study",
+        "https://www.eurekalert.org/news-releases/1152550"
+      ]
+    },
     {
       "date": "2026-12-17",
       "title": "Scientists find a tiny new mammal",
