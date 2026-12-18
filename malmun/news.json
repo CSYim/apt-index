@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "days": [
+    {
+      "date": "2026-12-19",
+      "title": "Japan tries brewing beer in space",
+      "ko": "우주에서 맥주를 빚어 보는 일본",
+      "items": [
+        {"en": "An astronaut on the International Space Station has started Japan's first experiment to brew beer in space.", "ko": "국제우주정거장의 우주비행사가 우주에서 맥주를 빚는 일본 최초의 실험을 시작했습니다."},
+        {"en": "Two companies sent yeast and a sugary liquid in five bottles, enough for only about one hundred milliliters of beer.", "ko": "두 회사가 효모와 당분이 많은 액체를 병 다섯 개에 담아 보냈는데, 맥주로는 100밀리리터 정도밖에 나오지 않습니다."},
+        {"en": "In the weightless station, the mixture cannot stir itself, so the astronaut shakes the bottles now and then.", "ko": "무중력 상태인 정거장에서는 혼합물이 저절로 섞이지 않아서, 우주비행사가 이따금 병을 흔들어 줍니다."},
+        {"en": "After about two weeks of fermenting, the bottles will be chilled and should return to Earth next spring.", "ko": "약 2주 동안 발효시킨 뒤 병들을 차갑게 보관하고, 내년 봄쯤 지구로 돌아올 예정입니다."},
+        {"en": "The companies want to use yeast grown in space to make a new beer and hope to sell it someday.", "ko": "두 회사는 우주에서 키운 효모로 새 맥주를 만들어 언젠가 팔고 싶어 합니다."}
+      ],
+      "sources": [
+        "https://www.thestar.com.my/news/world/2026/12/18/japan-takes-brewing-to-the-stars-with-039space-beer039",
+        "https://openthemagazine.com/world/japan-is-trying-to-brew-100-ml-of-beer-in-space-why-is-an-astronaut-shaking-the-bottles"
+      ]
+    },
     {
       "date": "2026-12-18",
       "title": "How much water do data centers use?",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.koreatimes.co.kr/world/20261201/slopaganda-is-oxfords-word-of-the-year-reflecting-concern-about-flood-of-ai-generated-content",
         "https://www.iflscience.com/you-have-seen-examples-of-the-2026-oxford-word-of-the-year-even-if-youve-never-heard-of-it-85340"
-      ]
-    },
-    {
-      "date": "2026-12-05",
-      "title": "A dancing robot visits New York",
-      "ko": "뉴욕에 나타난 춤추는 로봇",
-      "items": [
-        {"en": "A humanoid robot named Futurist drew big crowds on New York's Fifth Avenue this week.", "ko": "'퓨처리스트'라는 인간형 로봇이 이번 주 뉴욕 5번가에서 많은 사람들을 불러 모았습니다."},
-        {"en": "The robot danced on the sidewalk and posed for selfies with people passing by.", "ko": "로봇은 인도에서 춤을 추고 지나가는 사람들과 셀카를 찍었습니다."},
-        {"en": "It was built by an American company and costs about eighty-nine thousand dollars.", "ko": "이 로봇은 미국 회사가 만들었고 가격은 약 8만 9천 달러입니다."},
-        {"en": "The company says it can speak dozens of languages and could one day work at hotel front desks.", "ko": "회사는 로봇이 수십 개 언어로 대화할 수 있고 언젠가 호텔 프런트에서 일할 수도 있다고 말합니다."},
-        {"en": "Some people were amazed, but others worried that robots like this could take away jobs.", "ko": "감탄한 사람들도 있었지만, 이런 로봇이 일자리를 빼앗을 수 있다고 걱정하는 사람들도 있었습니다."}
-      ],
-      "sources": [
-        "https://www.euronews.com/video/2026/12/04/us-humanoid-robot-dances-and-takes-selfies-with-new-yorkers",
-        "https://www.africanews.com/2026/12/04/us-humanoid-robot-dances-and-takes-selfies-with-new-yorkers/"
       ]
     }
   ]
