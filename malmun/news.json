@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "days": [
+    {
+      "date": "2026-12-20",
+      "title": "A top journal honors AI in math",
+      "ko": "올해의 돌파구로 뽑힌 수학 분야의 AI",
+      "items": [
+        {"en": "The journal Science has named AI in mathematics its breakthrough of the year.", "ko": "학술지 사이언스가 수학 분야의 인공지능을 올해의 돌파구로 선정했습니다."},
+        {"en": "Today, AI systems are working on problems that experts have studied for many decades.", "ko": "오늘날 AI 시스템은 전문가들이 수십 년 동안 연구해 온 문제들에 도전하고 있습니다."},
+        {"en": "More than seven hundred papers made by AI have appeared online, and many are hard for people to follow.", "ko": "AI가 만든 논문이 700편 넘게 온라인에 올라왔는데, 사람이 따라가기 어려운 것이 많습니다."},
+        {"en": "Some proofs exist only as computer code, so mathematicians may need months to turn them into clear explanations.", "ko": "일부 증명은 컴퓨터 코드로만 존재해서, 수학자들이 이를 알기 쉬운 설명으로 바꾸려면 몇 달이 걸릴 수도 있습니다."},
+        {"en": "Experts say people must still check and understand these results, and some expect AI to reach other sciences someday.", "ko": "전문가들은 사람이 이 결과들을 직접 확인하고 이해해야 한다고 말하며, 일부는 언젠가 AI가 다른 과학 분야에도 퍼질 것으로 내다봅니다."}
+      ],
+      "sources": [
+        "https://www.bluewin.ch/en/lifestyle/science-names-ai-in-mathematics-the-breakthrough-of-the-year-li.3718235",
+        "https://mlq.ai/news/science-names-ais-transformation-of-math-its-2026-breakthrough-of-the-year/"
+      ]
+    },
     {
       "date": "2026-12-19",
       "title": "Japan tries brewing beer in space",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.techzine.eu/news/infrastructure/146313/wave-powered-floating-data-center-ready-for-open-sea-testing/",
         "https://www.gadgetreview.com/?p=436475"
-      ]
-    },
-    {
-      "date": "2026-12-06",
-      "title": "Oxford names its word of the year",
-      "ko": "옥스퍼드가 뽑은 올해의 단어",
-      "items": [
-        {"en": "Oxford University Press has picked slopaganda as its word of the year.", "ko": "옥스퍼드대학교 출판부가 '슬롭파간다'를 올해의 단어로 골랐습니다."},
-        {"en": "The word mixes slop, meaning poor-quality content made by AI, with propaganda.", "ko": "이 단어는 AI가 만든 질 낮은 콘텐츠를 뜻하는 '슬롭'에 '프로파간다(선전)'를 섞어 만든 말입니다."},
-        {"en": "It describes low-quality propaganda made with AI and shared widely on social media.", "ko": "이 말은 AI로 만들어져 소셜 미디어에서 널리 퍼지는 질 낮은 선전물을 가리킵니다."},
-        {"en": "Oxford says people used the word far more often this year than they did last year.", "ko": "옥스퍼드는 사람들이 올해 이 단어를 작년보다 훨씬 더 자주 썼다고 밝혔습니다."},
-        {"en": "Other words on the shortlist included doomerism and microdrama, a very short drama watched on a phone.", "ko": "최종 후보에는 '둠머리즘'과 휴대폰으로 보는 아주 짧은 드라마인 '마이크로드라마' 같은 단어도 있었습니다."}
-      ],
-      "sources": [
-        "https://www.koreatimes.co.kr/world/20261201/slopaganda-is-oxfords-word-of-the-year-reflecting-concern-about-flood-of-ai-generated-content",
-        "https://www.iflscience.com/you-have-seen-examples-of-the-2026-oxford-word-of-the-year-even-if-youve-never-heard-of-it-85340"
       ]
     }
   ]
