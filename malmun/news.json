@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "days": [
+    {
+      "date": "2026-12-21",
+      "title": "Apple's big bill shrinks to two dollars",
+      "ko": "애플의 배상금이 단 2달러로 줄었다",
+      "items": [
+        {"en": "An American judge has cut what Apple must pay in a patent case to just two dollars.", "ko": "미국의 한 판사가 특허 소송에서 애플이 내야 할 돈을 단 2달러로 줄였습니다."},
+        {"en": "A Spanish company said Apple used its phone technology without permission, so it went to court.", "ko": "한 스페인 회사가 애플이 자사의 휴대전화 기술을 허락 없이 썼다며 소송을 냈습니다."},
+        {"en": "Last year, a jury agreed and told Apple to pay more than one hundred ten million dollars.", "ko": "작년에 배심원단은 이에 동의하며 애플에 1억 1,000만 달러가 넘는 돈을 내라고 판단했습니다."},
+        {"en": "But the judge said the award was a guess, because it counted the value of more than one patent.", "ko": "하지만 판사는 이 금액이 추측에 불과하다고 했습니다. 특허 하나가 아니라 여러 특허의 가치를 합쳤기 때문입니다."},
+        {"en": "Apple was still found to have used the patent, but the company could not prove its true value.", "ko": "애플이 그 특허를 쓴 사실은 그대로 인정됐지만, 스페인 회사는 특허의 진짜 가치를 증명하지 못했습니다."}
+      ],
+      "sources": [
+        "https://macrumors.com/2026/12/18/apple-ordered-to-pay-2-dollars-in-legal-dispute",
+        "https://www.iclarified.com/104616/judge-cuts-apples-1107-million-patent-damages-to-2"
+      ]
+    },
     {
       "date": "2026-12-20",
       "title": "A top journal honors AI in math",
@@ -207,22 +223,6 @@
       "sources": [
         "https://electrek.co/2026/12/01/fully-electric-cars-just-outsold-gas-cars-over-a-year-in-an-eu-first/",
         "https://www.euronews.com/2026/12/02/fully-electric-cars-outsell-petrol-cars-in-the-eu-which-countries-are-leading-the-shift"
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "title": "Waves power a floating data center",
-      "ko": "파도로 움직이는 바다 위 데이터센터",
-      "items": [
-        {"en": "An American startup has built a giant floating data center that runs on the power of ocean waves.", "ko": "미국의 한 스타트업이 바다 위에 떠서 파도의 힘으로 움직이는 거대한 데이터센터를 만들었습니다."},
-        {"en": "Waves push seawater up a pipe, and the stored water then spins a turbine to make electricity.", "ko": "파도가 바닷물을 관 위로 밀어 올리면, 모아 둔 물이 터빈을 돌려 전기를 만듭니다."},
-        {"en": "The computers on board handle AI requests, and the answers are sent back by satellite.", "ko": "플랫폼에 실린 컴퓨터가 AI 요청을 처리하고, 그 답은 위성을 통해 돌려보냅니다."},
-        {"en": "The platform is about fifty meters long and is now going through final checks.", "ko": "이 플랫폼은 길이가 약 50미터이고, 지금 마지막 점검을 받고 있습니다."},
-        {"en": "After the checks, it will soon head out into the Pacific Ocean to be tested at sea.", "ko": "점검이 끝나면 곧 태평양으로 나가 바다에서 시험을 받을 예정입니다."}
-      ],
-      "sources": [
-        "https://www.techzine.eu/news/infrastructure/146313/wave-powered-floating-data-center-ready-for-open-sea-testing/",
-        "https://www.gadgetreview.com/?p=436475"
       ]
     }
   ]
