@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "days": [
+    {
+      "date": "2026-12-22",
+      "title": "Korea's exports jump on chip demand",
+      "ko": "반도체 수요에 껑충 뛴 한국의 수출",
+      "items": [
+        {"en": "South Korea sold about seventy-nine billion dollars of goods abroad in the first twenty days of December.", "ko": "한국은 12월 첫 20일 동안 약 790억 달러어치의 상품을 해외에 팔았습니다."},
+        {"en": "That is over eighty percent more than the same days last year.", "ko": "이는 작년 같은 기간보다 80퍼센트 넘게 늘어난 규모입니다."},
+        {"en": "It also beats the record set last month for the first twenty days of any month.", "ko": "또 지난달에 세워진, 한 달 중 첫 20일 기준 수출 기록도 넘어섰습니다."},
+        {"en": "Computer chips led the rise, and they made up nearly half of all the goods sold abroad.", "ko": "증가를 이끈 것은 반도체였고, 해외로 판 상품의 거의 절반을 차지했습니다."},
+        {"en": "Imports grew much more slowly, so the country ended up with a large trade surplus.", "ko": "수입은 훨씬 느리게 늘어, 한국은 큰 폭의 무역 흑자를 냈습니다."}
+      ],
+      "sources": [
+        "https://www.koreaherald.com/article/10976080",
+        "https://www.koreajoongangdaily.com/business/chip-boom-drives-record-december-exports/13032805"
+      ]
+    },
     {
       "date": "2026-12-21",
       "title": "Apple's big bill shrinks to two dollars",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.aljazeera.com/news/2026/12/8/brazilian-scientists-discover-worlds-largest-tropical-marine-forest",
         "https://www.natureworldnews.com/articles/74308/20261208/scientists-map-worlds-largest-known-tropical-marine-forest-off-brazil-covering-least-14500-km2.htm"
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "title": "Electric cars beat petrol in Europe",
-      "ko": "유럽에서 휘발유차를 앞선 전기차",
-      "items": [
-        {"en": "For the first time, the European Union sold more electric cars than petrol cars over a full year.", "ko": "유럽연합에서 처음으로, 1년 동안 전기차가 휘발유차보다 더 많이 팔렸습니다."},
-        {"en": "The numbers run to October, and electric cars now hold almost a quarter of new car sales.", "ko": "집계는 10월까지이며, 전기차는 이제 새 차 판매의 4분의 1 가까이를 차지합니다."},
-        {"en": "An energy research group says cheaper new models and high fuel prices are pushing more drivers to switch.", "ko": "에너지 연구 단체는 값이 더 싸진 새 모델과 높은 연료 가격이 더 많은 운전자를 전기차로 옮겨 가게 하고 있다고 말합니다."},
-        {"en": "A year ago only three countries led the way, and today many more countries have joined them.", "ko": "1년 전에는 세 나라만 앞서 있었지만, 지금은 훨씬 더 많은 나라가 그 뒤를 이었습니다."},
-        {"en": "Spain and Italy are lagging behind, because petrol cars still outsell electric ones in both countries.", "ko": "스페인과 이탈리아는 아직 뒤처져 있는데, 두 나라에서는 여전히 휘발유차가 전기차보다 더 많이 팔리기 때문입니다."}
-      ],
-      "sources": [
-        "https://electrek.co/2026/12/01/fully-electric-cars-just-outsold-gas-cars-over-a-year-in-an-eu-first/",
-        "https://www.euronews.com/2026/12/02/fully-electric-cars-outsell-petrol-cars-in-the-eu-which-countries-are-leading-the-shift"
       ]
     }
   ]
