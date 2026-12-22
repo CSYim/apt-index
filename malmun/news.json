@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "days": [
+    {
+      "date": "2026-12-23",
+      "title": "A supermoon arrives for Christmas Eve",
+      "ko": "크리스마스이브에 찾아오는 슈퍼문",
+      "items": [
+        {"en": "The biggest and brightest full moon of this year is arriving just before Christmas.", "ko": "올해 가장 크고 밝은 보름달이 크리스마스를 앞두고 찾아옵니다."},
+        {"en": "It is called a supermoon because the moon is full while it is very close to Earth.", "ko": "달이 지구에 아주 가까이 왔을 때 보름달이 되기 때문에 슈퍼문이라고 부릅니다."},
+        {"en": "It should look a little bigger and brighter than an ordinary full moon.", "ko": "보통의 보름달보다 조금 더 크고 밝게 보일 것입니다."},
+        {"en": "In Korea, the best time to enjoy it is on the evening of Christmas Eve.", "ko": "한국에서는 크리스마스이브 저녁이 이 달을 즐기기에 가장 좋은 때입니다."},
+        {"en": "Look for it near the horizon, where trees and buildings can make it seem even larger.", "ko": "지평선 가까이에 있을 때 찾아보세요. 나무나 건물과 어우러져 훨씬 더 커 보일 수 있습니다."}
+      ],
+      "sources": [
+        "https://www.wusf.org/science-space/2026-12-22/biggest-supermoon-2026-arrives-just-before-christmas",
+        "https://earthsky.org/tonight/december-full-moon-mimics-the-june-sun/"
+      ]
+    },
     {
       "date": "2026-12-22",
       "title": "Korea's exports jump on chip demand",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
         "https://cosmicherald.com/article/bepicolombo-mpo-mio-orbiters-separate-mercury-december-2026"
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "title": "A huge sea forest off Brazil",
-      "ko": "브라질 앞바다의 거대한 바다 숲",
-      "items": [
-        {"en": "Scientists in Brazil have mapped a giant forest of seaweed that grows on the sea floor.", "ko": "브라질의 과학자들이 바다 밑바닥에서 자라는 거대한 해조류 숲의 지도를 만들었습니다."},
-        {"en": "It covers more than fourteen thousand square kilometers, and the real size may be even bigger.", "ko": "이 숲은 1만 4천 제곱킬로미터가 넘고, 실제 크기는 그보다 더 클 수도 있습니다."},
-        {"en": "The forest lies in warm tropical water, off the eastern coast of Brazil.", "ko": "이 숲은 브라질 동쪽 해안 앞의 따뜻한 열대 바다에 있습니다."},
-        {"en": "A team from three Brazilian universities spent nearly ten years finding and mapping the forest.", "ko": "브라질의 대학 세 곳 연구진이 거의 10년을 들여 이 숲을 찾고 지도로 그렸습니다."},
-        {"en": "The researchers say ecosystems like this must be found first, so that people can then protect them.", "ko": "연구진은 이런 생태계를 먼저 찾아내야 사람들이 지킬 수 있다고 말합니다."}
-      ],
-      "sources": [
-        "https://www.aljazeera.com/news/2026/12/8/brazilian-scientists-discover-worlds-largest-tropical-marine-forest",
-        "https://www.natureworldnews.com/articles/74308/20261208/scientists-map-worlds-largest-known-tropical-marine-forest-off-brazil-covering-least-14500-km2.htm"
       ]
     }
   ]
