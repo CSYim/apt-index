@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "days": [
+    {
+      "date": "2026-12-24",
+      "title": "Tracking Santa on Christmas Eve",
+      "ko": "크리스마스이브의 산타 추적 작전",
+      "items": [
+        {"en": "This Christmas Eve, families around the world can follow Santa's busy journey online.", "ko": "이번 크리스마스이브에는 전 세계 가족들이 산타의 바쁜 여정을 온라인으로 따라가 볼 수 있습니다."},
+        {"en": "An air defense team run by the United States and Canada tracks him every year.", "ko": "미국과 캐나다가 함께 운영하는 방공 사령부가 해마다 산타를 추적합니다."},
+        {"en": "The tradition began more than seventy years ago, when a child called the wrong number.", "ko": "이 전통은 70여 년 전, 한 아이가 전화를 잘못 걸면서 시작되었습니다."},
+        {"en": "The officer who answered played along and asked his team to help track Santa.", "ko": "전화를 받은 장교는 장단을 맞춰 주며 부하들에게 산타를 함께 추적해 달라고 했습니다."},
+        {"en": "This year, more than a thousand volunteers will answer calls from excited children.", "ko": "올해는 천 명이 넘는 자원봉사자가 들뜬 아이들의 전화를 받을 예정입니다."}
+      ],
+      "sources": [
+        "https://www.norfolktoday.ca/2026/12/23/wheres-santa-norfolk-families-can-follow-his-christmas-eve-journey-with-norad/",
+        "https://www.cpr.org/2026/12/22/where-is-santa-norad-tracker/"
+      ]
+    },
     {
       "date": "2026-12-23",
       "title": "A supermoon arrives for Christmas Eve",
@@ -207,22 +223,6 @@
       "sources": [
         "https://snowbrains.com/noaa-el-nino-update-december-2026/",
         "https://rollingout.com/2026/12/10/super-el-nino-2027-tornado-south/"
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "title": "Two probes prepare to split at Mercury",
-      "ko": "수성에서 둘로 갈라질 준비를 하는 탐사선",
-      "items": [
-        {"en": "Two space probes that flew to Mercury together were set to split apart late on December ninth.", "ko": "수성까지 함께 날아간 우주 탐사선 두 대가 12월 9일 늦은 밤(유럽 시간)에 서로 분리될 예정이었습니다."},
-        {"en": "One probe belongs to the European Space Agency, and the other belongs to Japan's space agency.", "ko": "한 대는 유럽우주국 소속이고, 다른 한 대는 일본 우주기관 소속입니다."},
-        {"en": "For about eight years, the two probes had traveled as one spacecraft.", "ko": "약 8년 동안 두 탐사선은 하나의 우주선처럼 함께 이동해 왔습니다."},
-        {"en": "To separate them, a blade cuts the wires that hold them together, and a spring pushes them apart.", "ko": "분리하려면 칼날이 둘을 붙잡고 있는 전선을 자르고, 스프링이 둘을 밀어냅니다."},
-        {"en": "If the plan works, this will be the first mission with two spacecraft circling Mercury at once.", "ko": "계획이 성공하면, 수성 둘레를 두 대의 우주선이 동시에 도는 첫 임무가 됩니다."}
-      ],
-      "sources": [
-        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
-        "https://cosmicherald.com/article/bepicolombo-mpo-mio-orbiters-separate-mercury-december-2026"
       ]
     }
   ]
