@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "days": [
+    {
+      "date": "2026-12-25",
+      "title": "A baby hippo arrives before Christmas",
+      "ko": "크리스마스를 앞두고 태어난 아기 하마",
+      "items": [
+        {"en": "A rare baby hippo was born at a zoo in Virginia just before Christmas.", "ko": "크리스마스를 며칠 앞두고 미국 버지니아의 한 동물원에서 희귀한 아기 하마가 태어났습니다."},
+        {"en": "He is a pygmy hippo, a much smaller cousin of the common hippo.", "ko": "이 아기는 흔히 보는 하마보다 훨씬 작은 친척인 피그미하마입니다."},
+        {"en": "The little boy weighed about thirteen pounds, or roughly six kilograms, at his first checkup.", "ko": "이 작은 수컷은 첫 건강 검진 때 몸무게가 13파운드, 약 6킬로그램이었습니다."},
+        {"en": "For now, he is bonding with his mother away from the eyes of visitors.", "ko": "지금은 관람객의 눈길이 닿지 않는 곳에서 엄마와 정을 쌓고 있습니다."},
+        {"en": "His birth is good news because these endangered animals are very rare in the wild.", "ko": "멸종 위기에 놓인 이 동물은 야생에 아주 드물어서, 이번 탄생은 반가운 소식입니다."}
+      ],
+      "sources": [
+        "https://abcnews.com/US/pygmy-hippo-poppy-gets-new-baby-brother-christmas/story?id=139171200",
+        "https://www.wtvr.com/news/local-news/baby-pygmy-hippo-born-dec-24-2026"
+      ]
+    },
     {
       "date": "2026-12-24",
       "title": "Tracking Santa on Christmas Eve",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
         "https://space.com/stargazing/meteor-showers/the-geminid-meteor-shower-has-begun-what-to-expect-from-one-of-the-best-shooting-star-displays-of-2026"
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "title": "El Niño remains strong this winter",
-      "ko": "올겨울에도 강하게 이어지는 엘니뇨",
-      "items": [
-        {"en": "On Thursday, American weather forecasters said a very strong El Niño is still happening in the Pacific Ocean.", "ko": "목요일, 미국 기상 예보관들은 매우 강한 엘니뇨가 태평양에서 여전히 이어지고 있다고 밝혔습니다."},
-        {"en": "El Niño means a large part of the Pacific is warmer than usual, which can change weather worldwide.", "ko": "엘니뇨는 태평양의 넓은 지역이 평소보다 따뜻해지는 현상으로, 전 세계 날씨를 바꿀 수 있습니다."},
-        {"en": "They also say there is more than an eighty percent chance that it will stay strong through March.", "ko": "또 내년 3월까지 강한 상태로 이어질 가능성이 80퍼센트를 넘는다고 말합니다."},
-        {"en": "Experts once thought it would probably break the record, but they now say the chance is about one in four.", "ko": "전문가들은 한때 기록을 깰 가능성이 높다고 봤지만, 지금은 그 가능성이 약 4분의 1이라고 말합니다."},
-        {"en": "It should peak within a month or two, and the ocean is likely to return to normal by late spring.", "ko": "엘니뇨는 한두 달 안에 정점을 찍고, 늦은 봄에는 바다가 평소 상태로 돌아올 가능성이 큽니다."}
-      ],
-      "sources": [
-        "https://snowbrains.com/noaa-el-nino-update-december-2026/",
-        "https://rollingout.com/2026/12/10/super-el-nino-2027-tornado-south/"
       ]
     }
   ]
