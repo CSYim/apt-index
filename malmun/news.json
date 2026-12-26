@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "days": [
+    {
+      "date": "2026-12-27",
+      "title": "New Year's Eve plans in Seoul",
+      "ko": "서울의 새해맞이 행사 미리 보기",
+      "items": [
+        {"en": "Seoul is getting ready to welcome the New Year with lights, music and fireworks.", "ko": "서울이 빛과 음악, 불꽃놀이로 새해를 맞이할 준비를 하고 있습니다."},
+        {"en": "On New Year's Eve, about twenty-eight thousand fireworks will light up the sky around Lotte World Tower.", "ko": "12월 31일 밤에는 약 2만 8천 발의 불꽃이 롯데월드타워 주변 하늘을 환하게 밝힐 예정입니다."},
+        {"en": "At Dongdaemun Design Plaza, the building itself will become a giant screen for a light show.", "ko": "동대문디자인플라자에서는 건물 자체가 거대한 화면이 되어 빛의 쇼가 펼쳐집니다."},
+        {"en": "In Myeongdong, people can enjoy a street parade first and then watch fireworks at midnight.", "ko": "명동에서는 먼저 거리 퍼레이드를 즐긴 뒤, 자정에 불꽃놀이를 볼 수 있습니다."},
+        {"en": "That night, the ice rink in front of City Hall will stay open until one in the morning.", "ko": "이날 밤 서울시청 앞 스케이트장은 새벽 1시까지 문을 엽니다."}
+      ],
+      "sources": [
+        "https://www.koreaherald.com/article/10979596",
+        "https://en.sedaily.com/culture/2026/12/26/fireworks-and-123rd-floor-sunrise-mark-new-year-in-seoul"
+      ]
+    },
     {
       "date": "2026-12-26",
       "title": "A sharp cold wave grips Korea",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995",
         "https://newsweek.com/satellite-images-show-death-valleys-lake-reappearing-after-historic-rain-12808332"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "title": "Dog breeds have medieval roots",
-      "ko": "중세까지 거슬러 올라가는 개 품종의 뿌리",
-      "items": [
-        {"en": "Scientists studied DNA from ancient dogs that lived in Spain, Germany, and Hungary over thousands of years.", "ko": "과학자들이 스페인, 독일, 헝가리에서 수천 년에 걸쳐 살았던 고대 개들의 DNA를 연구했습니다."},
-        {"en": "For a very long time, dogs across Europe had very similar DNA, with no clear groups like today's breeds.", "ko": "아주 오랫동안 유럽 전역의 개들은 DNA가 매우 비슷했고, 오늘날의 품종 같은 뚜렷한 무리는 없었습니다."},
-        {"en": "About eight hundred years ago, though, the family lines behind some modern breeds began to appear.", "ko": "그런데 약 800년 전부터 일부 현대 품종의 바탕이 된 혈통들이 나타나기 시작했습니다."},
-        {"en": "A dog from medieval Barcelona had DNA close to the modern Spanish greyhound.", "ko": "중세 바르셀로나의 개는 오늘날의 스페인 그레이하운드와 가까운 DNA를 가지고 있었습니다."},
-        {"en": "Today's breeds were formed much later, in the nineteenth century, but their roots are far older.", "ko": "오늘날의 품종은 훨씬 나중인 19세기에 만들어졌지만, 그 뿌리는 훨씬 더 오래되었습니다."}
-      ],
-      "sources": [
-        "https://press.uni-mainz.de/genetic-roots-of-todays-dog-breeds-reach-back-to-the-middle-ages/",
-        "https://www.yahoo.com/news/science/articles/roots-modern-dog-breeds-back-160000420.html"
       ]
     }
   ]
