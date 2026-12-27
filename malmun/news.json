@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "days": [
+    {
+      "date": "2026-12-28",
+      "title": "Rocket Lab ends a record year",
+      "ko": "로켓랩, 최다 발사 기록으로 한 해 마무리",
+      "items": [
+        {"en": "A space company called Rocket Lab has just finished the busiest year in its history.", "ko": "로켓랩이라는 우주 기업이 창사 이래 가장 바빴던 한 해를 마무리했습니다."},
+        {"en": "Its last rocket of the year lifted off from New Zealand, carrying a satellite that watches Earth.", "ko": "올해 마지막 로켓은 지구 관측 위성을 싣고 뉴질랜드에서 날아올랐습니다."},
+        {"en": "The company launched twenty-six times this year, and every single mission was a success.", "ko": "이 회사는 올해 스물여섯 차례 발사에 나섰고, 모든 임무에 성공했습니다."},
+        {"en": "This is the fifth year in a row that Rocket Lab has broken its own record.", "ko": "로켓랩이 자체 연간 발사 기록을 깬 것은 이번이 5년 연속입니다."},
+        {"en": "The company's main rocket, called Electron, is built to carry small satellites into space.", "ko": "이 회사의 주력 로켓인 '일렉트론'은 작은 위성을 우주로 보내도록 만들어졌습니다."}
+      ],
+      "sources": [
+        "https://rocketlabcorp.com/updates/mission-success-rocket-lab-closes-out-record-breaking-2026-with-105th-electron-launch-and-nbsp/",
+        "https://mlq.ai/news/rocket-lab-ends-2026-with-26th-electron-launch-a-fifth-straight-record/"
+      ]
+    },
     {
       "date": "2026-12-27",
       "title": "New Year's Eve plans in Seoul",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.itv.com/news/2026-12-07/restoring-uks-temperate-rainforests-could-significantly-cut-flooding-study",
         "https://www.watermagazine.co.uk/2026/12/08/rainforest-restoration-could-reduce-river-flood-peaks-by-up-to-40-study-finds/"
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "title": "A lake returns to Death Valley",
-      "ko": "데스밸리에 다시 나타난 호수",
-      "items": [
-        {"en": "In early December, a big storm brought heavy rain to Death Valley, one of the driest places in America.", "ko": "12월 초, 큰 폭풍이 미국에서 가장 건조한 곳 중 하나인 데스밸리에 많은 비를 내렸습니다."},
-        {"en": "In just two days, the park received about eighty percent of its usual rain for a whole year.", "ko": "단 이틀 만에 이 공원에는 보통 1년 동안 내리는 비의 약 80퍼센트가 내렸습니다."},
-        {"en": "The water flowed into Badwater Basin, and an ancient lake called Lake Manly appeared again.", "ko": "물이 배드워터 분지로 흘러들면서 맨리 호수라는 고대의 호수가 다시 나타났습니다."},
-        {"en": "The lake is very shallow, so it may shrink in dry weather or grow if more rain comes.", "ko": "호수는 아주 얕아서 날씨가 건조하면 줄어들 수 있고, 비가 더 오면 커질 수 있습니다."},
-        {"en": "The park has reopened the road to Badwater Basin, but many other roads are still closed.", "ko": "공원 측은 배드워터 분지로 가는 도로를 다시 열었지만, 다른 많은 도로는 아직 닫혀 있습니다."}
-      ],
-      "sources": [
-        "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995",
-        "https://newsweek.com/satellite-images-show-death-valleys-lake-reappearing-after-historic-rain-12808332"
       ]
     }
   ]
