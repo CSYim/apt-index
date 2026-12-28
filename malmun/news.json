@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "days": [
+    {
+      "date": "2026-12-29",
+      "title": "Korea's big trends for next year",
+      "ko": "빅데이터로 내다본 2027년 트렌드",
+      "items": [
+        {"en": "Korea's culture ministry has just named seven trends that could shape life next year.", "ko": "한국 문화체육관광부가 내년의 삶에 영향을 줄 수 있는 일곱 가지 트렌드를 발표했습니다."},
+        {"en": "To find them, it studied about five hundred million pieces of online data from this year.", "ko": "이를 위해 올해 온라인에 올라온 데이터 약 5억 건을 분석했습니다."},
+        {"en": "Artificial intelligence topped the list, and people brought it up much more than a year ago.", "ko": "인공지능이 첫손에 꼽혔고, 1년 전보다 훨씬 더 자주 언급됐습니다."},
+        {"en": "According to the ministry, more people now care about checking AI answers and deciding for themselves.", "ko": "문화부에 따르면, AI의 답변을 확인하고 스스로 판단하는 데 신경 쓰는 사람이 늘고 있습니다."},
+        {"en": "Money was the fastest-growing theme, and many people talked about getting good value.", "ko": "돈은 가장 빠르게 늘어난 주제였고, 많은 사람이 가성비를 이야기했습니다."}
+      ],
+      "sources": [
+        "https://www.koreaherald.com/article/10981633",
+        "https://www.koreajoongangdaily.com/lifestyle/the-more-korea-talks-about-ai-the-more-it-talks-about-humans/13041860"
+      ]
+    },
     {
       "date": "2026-12-28",
       "title": "Rocket Lab ends a record year",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.euronews.com/2026/12/15/soul-legend-dionne-warwick-announces-retirement-at-86-years-old-my-feet-are-getting-a-litt",
         "https://qz.com/dionne-warwick-career"
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "title": "Rainforests could help Britain fight floods",
-      "ko": "우림이 영국의 홍수를 줄여 줄 수 있다",
-      "items": [
-        {"en": "Researchers at the University of Leeds studied whether bringing back Britain's rainforests could help reduce river floods.", "ko": "리즈대학교 연구진은 영국의 우림을 되살리면 강 홍수를 줄이는 데 도움이 될지 알아보았습니다."},
-        {"en": "They made a computer model of the River Duddon area in the Lake District to test this idea.", "ko": "연구진은 이 생각을 시험하려고 레이크 디스트릭트에 있는 더던강 일대의 컴퓨터 모델을 만들었습니다."},
-        {"en": "Adding rainforest to ten percent more of the land cut the highest river flow by more than four percent.", "ko": "땅의 10퍼센트에 우림을 더 늘리자 가장 높은 강물 유량이 4퍼센트 넘게 줄었습니다."},
-        {"en": "If rainforest were restored widely across the area, the model shows flood peaks could drop by up to forty percent.", "ko": "이 일대에 우림을 널리 되살리면 홍수의 최대 규모가 많게는 40퍼센트까지 줄어들 수 있다고 모델은 보여 줍니다."},
-        {"en": "This is only a computer model, but it suggests rainforests could be a natural way to reduce floods.", "ko": "이것은 컴퓨터 모델일 뿐이지만, 우림이 홍수를 줄이는 자연적인 방법이 될 수 있음을 시사합니다."}
-      ],
-      "sources": [
-        "https://www.itv.com/news/2026-12-07/restoring-uks-temperate-rainforests-could-significantly-cut-flooding-study",
-        "https://www.watermagazine.co.uk/2026/12/08/rainforest-restoration-could-reduce-river-flood-peaks-by-up-to-40-study-finds/"
       ]
     }
   ]
