@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "days": [
+    {
+      "date": "2026-12-31",
+      "title": "A wild year for Korean stocks",
+      "ko": "롤러코스터 같았던 올해 증시의 마무리",
+      "items": [
+        {"en": "Korea's stock market has just finished a year that felt like a roller coaster.", "ko": "한국 증시가 롤러코스터 같았던 한 해를 막 마무리했습니다."},
+        {"en": "In June, the main index climbed above nine thousand points for the first time.", "ko": "6월에는 코스피 지수가 사상 처음으로 9천 선을 넘어섰습니다."},
+        {"en": "Later, worries about the computer chip business and high interest rates pushed prices down.", "ko": "이후 반도체 업황에 대한 걱정과 높은 금리가 주가를 끌어내렸습니다."},
+        {"en": "Even so, the index ended the year about twenty-three percent higher than it started.", "ko": "그래도 지수는 연초보다 약 23% 오른 채 한 해를 마쳤습니다."},
+        {"en": "The market takes a break on New Year's Eve and opens again on January fourth.", "ko": "증시는 12월 31일에 쉬고 1월 4일에 다시 문을 엽니다."}
+      ],
+      "sources": [
+        "https://en.sedaily.com/market/2026/12/30/kospi-ends-2026-at-517780-after-topping-9000",
+        "https://financefeeds.com/kospi-slides-on-final-day-of-2026/"
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "New rules for recycling milk cartons",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.aspenpublicradio.org/2026-12-17/data-centers-electricity-demand-strain-western-water-new-study",
         "https://www.eurekalert.org/news-releases/1152550"
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Scientists find a tiny new mammal",
-      "ko": "과학자들이 찾아낸 아주 작은 새 포유류",
-      "items": [
-        {"en": "Scientists in Colorado found a new kind of shrew, a tiny animal that looks a bit like a mouse.", "ko": "콜로라도의 과학자들이 생쥐를 조금 닮은 아주 작은 동물, 새로운 종류의 땃쥐를 발견했습니다."},
-        {"en": "It is about three inches long and weighs less than a nickel, one of the smallest mammals known.", "ko": "길이는 약 3인치(8센티미터 안팎)이고 무게는 미국 5센트 동전보다 가벼워, 알려진 포유류 가운데 가장 작은 축에 듭니다."},
-        {"en": "A team from the University of Colorado Boulder spent years studying tiny skulls and finally confirmed a new species.", "ko": "콜로라도대학교 볼더 캠퍼스 연구진은 작은 두개골을 몇 해 동안 연구한 끝에 새로운 종임을 확인했습니다."},
-        {"en": "Its name comes from the Ute word for tiny, and so far it is known only from southwest Colorado.", "ko": "이름은 '아주 작다'는 뜻의 유트족 말에서 따왔고, 지금까지는 콜로라도 남서부에서만 알려져 있습니다."},
-        {"en": "Researchers say it is the first new land mammal species found in the United States in almost ninety years.", "ko": "연구진은 미국에서 새로운 육상 포유류 종이 발견된 것이 거의 90년 만이라고 말합니다."}
-      ],
-      "sources": [
-        "https://www.denvergazette.com/outtherecolorado/2026/12/16/new-mammal-species-discovered-in-colorado-weighs-less-than-a-nickel/",
-        "https://dailygalaxy.com/2026/12/us-new-mammal-species-88-years-discovery/"
       ]
     }
   ]
