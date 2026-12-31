@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "days": [
+    {
+      "date": "2027-01-01",
+      "title": "Old classics become free to use",
+      "ko": "1931년 명작들, 이제 누구나 자유롭게",
+      "items": [
+        {"en": "On New Year's Day, many famous works from nineteen thirty-one become free to use in America.", "ko": "새해 첫날부터 1931년에 나온 여러 유명 작품을 미국에서 자유롭게 이용할 수 있게 됩니다."},
+        {"en": "They include the classic horror movies Dracula and Frankenstein, and Charlie Chaplin's City Lights.", "ko": "고전 공포 영화 ‘드라큘라’와 ‘프랑켄슈타인’, 찰리 채플린의 ‘시티 라이트’가 여기에 포함됩니다."},
+        {"en": "The list also has Pearl Buck's novel The Good Earth and the song As Time Goes By.", "ko": "펄 벅의 소설 ‘대지’와 노래 ‘애즈 타임 고즈 바이’도 목록에 있습니다."},
+        {"en": "In the United States, copyright on works like these lasts for ninety-five years.", "ko": "미국에서 이런 작품들의 저작권은 95년 동안 유지됩니다."},
+        {"en": "Now anyone can share the originals or build new stories on them, though later versions stay protected.", "ko": "이제 누구나 원작을 공유하거나 그것으로 새 이야기를 만들 수 있지만, 이후에 나온 버전은 계속 보호됩니다."}
+      ],
+      "sources": [
+        "https://www.yahoo.com/entertainment/movies/articles/stream-dracula-frankenstein-free-starting-151100642.html",
+        "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/"
+      ]
+    },
     {
       "date": "2026-12-31",
       "title": "A wild year for Korean stocks",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.thestar.com.my/news/world/2026/12/18/japan-takes-brewing-to-the-stars-with-039space-beer039",
         "https://openthemagazine.com/world/japan-is-trying-to-brew-100-ml-of-beer-in-space-why-is-an-astronaut-shaking-the-bottles"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "title": "How much water do data centers use?",
-      "ko": "데이터센터는 물을 얼마나 쓸까?",
-      "items": [
-        {"en": "Scientists in Nevada studied how much water new data centers might need over the next ten years.", "ko": "네바다의 과학자들이 앞으로 10년 동안 새 데이터센터에 물이 얼마나 필요할지 연구했습니다."},
-        {"en": "Cooling the computers inside them could use about four billion gallons of water a year.", "ko": "그 안의 컴퓨터를 식히는 데만 해마다 약 40억 갤런(약 150억 리터)의 물이 쓰일 수 있습니다."},
-        {"en": "Making the electricity for them could use even more water, about what sixty-four thousand homes use in a year.", "ko": "그 전기를 만드는 데는 물이 더 많이 쓰일 수 있는데, 미국 6만 4천 가구가 1년 동안 쓰는 양쯤 됩니다."},
-        {"en": "In Nevada, data centers are a small part of power sales now, but that share could grow a lot.", "ko": "네바다에서 데이터센터는 지금은 전력 판매의 작은 부분이지만, 그 비율이 크게 늘어날 수 있습니다."},
-        {"en": "The researchers say communities should ask where the water and power will come from, and companies should share more data.", "ko": "연구진은 지역 사회가 물과 전기가 어디에서 올지 물어봐야 하고, 기업들은 자료를 더 많이 공개해야 한다고 말합니다."}
-      ],
-      "sources": [
-        "https://www.aspenpublicradio.org/2026-12-17/data-centers-electricity-demand-strain-western-water-new-study",
-        "https://www.eurekalert.org/news-releases/1152550"
       ]
     }
   ]
