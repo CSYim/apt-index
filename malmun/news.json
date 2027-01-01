@@ -1,6 +1,22 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "days": [
+    {
+      "date": "2027-01-02",
+      "title": "Korea's exports set a huge record",
+      "ko": "반도체 호황에 사상 최대를 기록한 한국 수출",
+      "items": [
+        {"en": "South Korea sold more goods to other countries last year than ever before.", "ko": "한국은 지난해 역대 어느 때보다 많은 상품을 해외에 팔았습니다."},
+        {"en": "Exports reached about one point two trillion dollars, almost seventy percent more than the year before.", "ko": "수출액은 약 1조 2천억 달러로, 전년보다 70퍼센트 가까이 늘었습니다."},
+        {"en": "Computer chips led the way, as artificial intelligence created strong demand for them.", "ko": "인공지능 때문에 컴퓨터 칩 수요가 크게 늘면서 반도체가 성장을 이끌었습니다."},
+        {"en": "Chip exports more than tripled and made up nearly half of the total.", "ko": "반도체 수출은 세 배 넘게 늘어 전체의 절반 가까이를 차지했습니다."},
+        {"en": "Korea is also expected to become the world's fourth largest exporter for the first time.", "ko": "또한 한국은 처음으로 세계 4위 수출국에 오를 것으로 예상됩니다."}
+      ],
+      "sources": [
+        "https://en.sedaily.com/economy/2027/01/01/koreas-2026-exports-hit-record-119-trillion-on-chip-boom",
+        "https://www.ajupress.com/view/20270101094709051"
+      ]
+    },
     {
       "date": "2027-01-01",
       "title": "Old classics become free to use",
@@ -207,22 +223,6 @@
       "sources": [
         "https://www.bluewin.ch/en/lifestyle/science-names-ai-in-mathematics-the-breakthrough-of-the-year-li.3718235",
         "https://mlq.ai/news/science-names-ais-transformation-of-math-its-2026-breakthrough-of-the-year/"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Japan tries brewing beer in space",
-      "ko": "우주에서 맥주를 빚어 보는 일본",
-      "items": [
-        {"en": "An astronaut on the International Space Station has started Japan's first experiment to brew beer in space.", "ko": "국제우주정거장의 우주비행사가 우주에서 맥주를 빚는 일본 최초의 실험을 시작했습니다."},
-        {"en": "Two companies sent yeast and a sugary liquid in five bottles, enough for only about one hundred milliliters of beer.", "ko": "두 회사가 효모와 당분이 많은 액체를 병 다섯 개에 담아 보냈는데, 맥주로는 100밀리리터 정도밖에 나오지 않습니다."},
-        {"en": "In the weightless station, the mixture cannot stir itself, so the astronaut shakes the bottles now and then.", "ko": "무중력 상태인 정거장에서는 혼합물이 저절로 섞이지 않아서, 우주비행사가 이따금 병을 흔들어 줍니다."},
-        {"en": "After about two weeks of fermenting, the bottles will be chilled and should return to Earth next spring.", "ko": "약 2주 동안 발효시킨 뒤 병들을 차갑게 보관하고, 내년 봄쯤 지구로 돌아올 예정입니다."},
-        {"en": "The companies want to use yeast grown in space to make a new beer and hope to sell it someday.", "ko": "두 회사는 우주에서 키운 효모로 새 맥주를 만들어 언젠가 팔고 싶어 합니다."}
-      ],
-      "sources": [
-        "https://www.thestar.com.my/news/world/2026/12/18/japan-takes-brewing-to-the-stars-with-039space-beer039",
-        "https://openthemagazine.com/world/japan-is-trying-to-brew-100-ml-of-beer-in-space-why-is-an-astronaut-shaking-the-bottles"
       ]
     }
   ]
